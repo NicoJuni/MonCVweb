@@ -229,10 +229,10 @@ function CompassRose() {
           return (
             <line
               key={i}
-              x1={46 + Math.sin(a) * (long ? 30 : 38)}
-              y1={46 - Math.cos(a) * (long ? 30 : 38)}
-              x2={46 + Math.sin(a) * 44}
-              y2={46 - Math.cos(a) * 44}
+              x1={(46 + Math.sin(a) * (long ? 30 : 38)).toFixed(3)}
+              y1={(46 - Math.cos(a) * (long ? 30 : 38)).toFixed(3)}
+              x2={(46 + Math.sin(a) * 44).toFixed(3)}
+              y2={(46 - Math.cos(a) * 44).toFixed(3)}
               stroke="#94815b"
               strokeWidth={long ? 0.9 : 0.4}
             />
