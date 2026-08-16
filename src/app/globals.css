@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colors */
+  --color-bg: #f3ede0;
+  --color-bg2: #ece4d2;
+  --color-fg: #19140d;
+  --color-accent: #d96b2c;
+  --color-accent2: #b85528;
+
+  /* Fonts — Archivo partout (police du Manifeste) */
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-serif: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-archivo), system-ui, sans-serif;
+
+  /* Brand shadows — philosophie Apple : un seul niveau d'ombre, jamais sur les boutons */
+  --shadow-brand: 0 1px 3px rgba(25,20,13,.06), 0 1px 2px rgba(25,20,13,.04);
+  --shadow-brand-md: 0 4px 16px rgba(25,20,13,.09), 0 1px 4px rgba(25,20,13,.05);
+  --shadow-brand-lg: 0 8px 32px rgba(25,20,13,.11), 0 2px 8px rgba(25,20,13,.06);
+}
+
+/* Border beam animation (Magic UI) */
+@keyframes border-beam {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* Non-theme custom properties */
+:root {
+  --line: rgba(25,20,13,.08);
+  --fg2: rgba(25,20,13,.60);
+  --fg3: rgba(25,20,13,.40);
+  --card: rgba(255,255,255,.62);
+  --accent-tint: rgba(217,107,44,.10);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Tracking display — négatif à la Apple pour les gros titres */
+  --tracking-display: -0.025em;
+  --tracking-tight: -0.018em;
+}
+
+::selection {
+  background: #d96b2c;
+  color: #fff;
+}
+
+/* Base body typography — Archivo 500 (poids du Manifeste) pour cohérence sur tout le site */
+body {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.5;
+}
+
+/* Texte courant : tracking serré façon Manifeste (weight hérité de body) */
+p, li {
+  letter-spacing: -0.018em;
+}
+
+/* Titres display — Archivo en poids 800 pour garder la hiérarchie visuelle */
+.font-display {
+  font-weight: 800;
+  letter-spacing: var(--tracking-display);
+}
+
+/* Boutons — micro-interaction scale Apple */
+button, a[class*="rounded-full"], a[class*="px-"] {
+  transform-origin: center;
+}
+
+/* Transitions uniformes */
+* {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Grain overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: .065;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Marquee */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-animate {
+  animation: marquee-scroll 22s linear infinite;
+  will-change: transform;
+}
+
+.logos-animate {
+  animation: marquee-scroll 25s linear infinite;
+  will-change: transform;
+}
+
+.logos-animate:hover {
+  animation-play-state: paused;
+}
+
+/* Section border helper */
+.section-border {
+  border-top: 1px solid var(--line);
+}
+
+/* Préserver les retours à la ligne (\n) — utilisable sur n'importe quel élément texte */
+.preserve-newlines {
+  white-space: pre-line;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Parcours · badge "IN PROGRESS" — point pulsant */
+@keyframes parcours-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.7);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+ * Brand Takeover · @property pour interpoler les CSS variables
+ * Permet à background-color / color / border-color de transitionner
+ * automatiquement quand --color-bg, --color-fg, --color-accent changent.
+ * ────────────────────────────────────────────────────────────────────────── */
+@property --color-bg     { syntax: '<color>'; inherits: true; initial-value: #f3ede0; }
+@property --color-bg2    { syntax: '<color>'; inherits: true; initial-value: #ece4d2; }
+@property --color-fg     { syntax: '<color>'; inherits: true; initial-value: #19140d; }
+@property --color-accent { syntax: '<color>'; inherits: true; initial-value: #d96b2c; }
+@property --color-accent2{ syntax: '<color>'; inherits: true; initial-value: #b85528; }
+@property --fg2          { syntax: '<color>'; inherits: true; initial-value: rgba(25, 20, 13, 0.60); }
+@property --fg3          { syntax: '<color>'; inherits: true; initial-value: rgba(25, 20, 13, 0.40); }
+@property --line         { syntax: '<color>'; inherits: true; initial-value: rgba(25, 20, 13, 0.08); }
+@property --card         { syntax: '<color>'; inherits: true; initial-value: rgba(255, 255, 255, 0.62); }
+@property --chip         { syntax: '<color>'; inherits: true; initial-value: rgba(25, 20, 13, 0.06); }
+@property --accent-tint  { syntax: '<color>'; inherits: true; initial-value: rgba(217, 107, 44, 0.10); }
+
+/* Easing & timing du takeover
+ * Texte/accents/bordures → 0.1s (instantané, supprime la sensation de latence)
+ * Fonds/cards            → 0.35s (sweet spot nerveux & pro)
+ */
+.brand-theme-root {
+  --takeover-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --takeover-bg:   0.25s;
+  --takeover-fast: 0.08s;
+  transition:
+    --color-bg      var(--takeover-bg)   var(--takeover-ease),
+    --color-bg2     var(--takeover-bg)   var(--takeover-ease),
+    --card          var(--takeover-bg)   var(--takeover-ease),
+    --color-fg      var(--takeover-fast) var(--takeover-ease),
+    --color-accent  var(--takeover-fast) var(--takeover-ease),
+    --color-accent2 var(--takeover-fast) var(--takeover-ease),
+    --fg2           var(--takeover-fast) var(--takeover-ease),
+    --fg3           var(--takeover-fast) var(--takeover-ease),
+    --line          var(--takeover-fast) var(--takeover-ease),
+    --chip          var(--takeover-fast) var(--takeover-ease),
+    --accent-tint   var(--takeover-fast) var(--takeover-ease);
+}
+
+/* Lissage des changements typographiques · alignés sur 0.35s */
+.brand-theme-root .font-display,
+.brand-theme-root h1,
+.brand-theme-root h2,
+.brand-theme-root h3,
+.brand-theme-root p,
+.brand-theme-root li,
+.brand-theme-root span,
+.brand-theme-root a {
+  transition: letter-spacing 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              font-weight 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Titres display reprennent le poids dicté par la marque */
+.brand-theme-root .font-display {
+  font-weight: var(--display-weight, 800);
+}
+
+/* Sélection adapte à la marque */
+.brand-theme-root ::selection {
+  background: var(--selection-bg, #d96b2c);
+  color: var(--selection-fg, #fff);
+}
+
+/* Border-radius adoucit aussi (pour M6 notamment) */
+.brand-theme-root [class*="rounded"] {
+  transition: border-radius 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── M6 · force border-radius: 8px sur tous les éléments UI ───────────── */
+.brand-theme-root[data-brand="m6"] [class*="rounded-full"],
+.brand-theme-root[data-brand="m6"] [class*="rounded-card"],
+.brand-theme-root[data-brand="m6"] [class*="rounded-xl"],
+.brand-theme-root[data-brand="m6"] [class*="rounded-2xl"],
+.brand-theme-root[data-brand="m6"] [class*="rounded-[18px]"],
+.brand-theme-root[data-brand="m6"] [class*="rounded-[20px]"],
+.brand-theme-root[data-brand="m6"] [class*="rounded-[14px]"] {
+  border-radius: 8px !important;
+}
+
+/* ── adidas · rectangles francs, pas d'arrondi ──────────────────────────── */
+.brand-theme-root[data-brand="adidas"] [class*="rounded-full"],
+.brand-theme-root[data-brand="adidas"] [class*="rounded-card"],
+.brand-theme-root[data-brand="adidas"] [class*="rounded-xl"],
+.brand-theme-root[data-brand="adidas"] [class*="rounded-2xl"],
+.brand-theme-root[data-brand="adidas"] [class*="rounded-[18px]"],
+.brand-theme-root[data-brand="adidas"] [class*="rounded-[20px]"],
+.brand-theme-root[data-brand="adidas"] [class*="rounded-[14px]"] {
+  border-radius: 0 !important;
+}
+
+/* ── Lacoste · arrondis très discrets ───────────────────────────────────── */
+.brand-theme-root[data-brand="lacoste"] [class*="rounded-card"],
+.brand-theme-root[data-brand="lacoste"] [class*="rounded-xl"],
+.brand-theme-root[data-brand="lacoste"] [class*="rounded-2xl"],
+.brand-theme-root[data-brand="lacoste"] [class*="rounded-[18px]"],
+.brand-theme-root[data-brand="lacoste"] [class*="rounded-[20px]"],
+.brand-theme-root[data-brand="lacoste"] [class*="rounded-[14px]"] {
+  border-radius: 2px !important;
+}
+
+/* ── Sportfive · arrondis techniques ────────────────────────────────────── */
+.brand-theme-root[data-brand="sportfive"] [class*="rounded-card"],
+.brand-theme-root[data-brand="sportfive"] [class*="rounded-xl"],
+.brand-theme-root[data-brand="sportfive"] [class*="rounded-2xl"],
+.brand-theme-root[data-brand="sportfive"] [class*="rounded-[18px]"],
+.brand-theme-root[data-brand="sportfive"] [class*="rounded-[20px]"],
+.brand-theme-root[data-brand="sportfive"] [class*="rounded-[14px]"] {
+  border-radius: 4px !important;
+}
+
+/* ── Nav · l'UI globale reste TOUJOURS en pill, quelle que soit la marque
+ *      (override les règles brand spécifiques ci-dessus via specificité) ── */
+.brand-theme-root[data-brand] nav [class*="rounded-full"],
+.brand-theme-root[data-brand] nav ul,
+.brand-theme-root[data-brand] nav li {
+  border-radius: 9999px !important;
+}
+
+/* ── Adidas Clear Space · respiration autour du bloc logo ────────────────── */
+.brand-theme-root[data-brand="adidas"] [data-brand-logo] {
+  padding: 0.5em;
+}
+
+/* ── Adidas · subtle glow sur les éléments accent (badges, indicateurs) ─── */
+.brand-theme-root[data-brand="adidas"] .bg-accent,
+.brand-theme-root[data-brand="adidas"] [class*="bg-accent"] {
+  box-shadow: 0 0 24px rgba(0, 81, 186, 0.32), 0 0 2px rgba(0, 81, 186, 0.4);
+}
+
+/* ── Adidas · ombre douce sous les gros titres sur fond cinématique ──── */
+.brand-theme-root[data-brand="adidas"] .font-display {
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Lacoste · text-shadow plus discret ─────────────────────────────────── */
+.brand-theme-root[data-brand="lacoste"] .font-display,
+.brand-theme-root[data-brand="sportfive"] .font-display,
+.brand-theme-root[data-brand="m6"] .font-display {
+  text-shadow: 0 1px 18px rgba(255, 255, 255, 0.35);
+}
+
+/* Le grain global de body est neutralisé pendant le takeover
+   (chaque image porte déjà son propre grain) */
+.brand-theme-root[data-brand]:not([data-brand="default"]) ~ * body::after,
+body:has(.brand-theme-root[data-brand]:not([data-brand="default"]))::after {
+  opacity: 0.025;
+}
+
+/* Liquid Glass — pill / panel utilisé dans l'Intro ScrollExpandMedia.
+ * Teinte noire très douce + blur + saturate : reste neutre quelle que soit
+ * la couleur de la vidéo derrière, tout en gardant le texte blanc lisible. */
+.liquid-glass {
+  background: rgba(15, 12, 8, 0.28);
+  backdrop-filter: blur(14px) saturate(160%) brightness(1.05);
+  -webkit-backdrop-filter: blur(14px) saturate(160%) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+/* Reduced motion · coupe les transitions longues */
+@media (prefers-reduced-motion: reduce) {
+  .brand-theme-root,
+  .brand-theme-root *,
+  .brand-theme-root [class*="rounded"] {
+    transition: none !important;
+  }
+}
