@@ -278,21 +278,21 @@ export const content = {
       {
         years: '2025 — 2027',
         logo: '/assets/logos/dauphine-psl.png',
-        name: 'Master Management Telecom et Médias — Paris Dauphine PSL',
+        name: 'Master Management Telecom et Médias - Paris Dauphine PSL',
         detail: 'Data Management · Digital Strategy · Media Economics',
         href: '/parcours#dauphine-paris',
       },
       {
         years: '2024',
         logo: '/assets/logos/Logo CBS sans fond.png',
-        name: 'Copenhagen Business School — Échange',
+        name: 'Copenhagen Business School - Échange',
         detail: 'Cross-Cultural Communication · Nordic Strategy',
         href: '/parcours#cbs-copenhague',
       },
       {
         years: '2023',
         logo: '/assets/logos/essec.png',
-        name: 'ESSEC Rabat — Mobilité Intercampus',
+        name: 'ESSEC Rabat - Mobilité Intercampus',
         detail: 'Première immersion hors Europe',
         href: '/parcours#essec-rabat',
       },
@@ -485,7 +485,7 @@ export const content = {
           tagline: `Sportfive : L'école de l'agence`,
           stats: [
             { value: '20 M€', label: 'pipeline commercial' },
-            { value: '80+',   label: 'commerciaux outillés' },
+            { value: '60+',   label: 'commerciaux outillés' },
             { value: '6',     label: 'ayants droits : OL · LOSC · RC Lens · TFC · FFHB · FFSki' },
           ],
           story: [
@@ -499,8 +499,8 @@ export const content = {
               body: `Conception de reportings stratégiques pour des acteurs majeurs comme l'OL, le LOSC ou le RC Lens afin d'orienter au mieux leurs décisions partenariales.`,
             },
             {
-              title: 'Salesforce, vraiment',
-              body: `Gestion et optimisation du CRM Salesforce pour plus de 80 collaborateurs. Un rôle central de coordination quotidienne avec les équipes internes (Finance, Marketing) et internationales pour fluidifier les ventes de sponsoring et d'hospitalités.`,
+              title: 'Salesforce',
+              body: `Gestion et optimisation du CRM Salesforce pour plus de 60 collaborateurs. Un rôle central de coordination quotidienne avec les équipes internes (Finance, Marketing) et internationales pour fluidifier les ventes de sponsoring et d'hospitalités.`,
             },
             {
               title: 'Dynamique Commerciale',
@@ -525,7 +525,7 @@ export const content = {
             { value: '6 mois',       label: `d'immersion consumer` },
           ],
           story: [
-            `Dans le cadre de ma formation à l'ESSEC, nous avons eu l'occasion de travailler en collaboration avec plusieurs entreprises partenaires dans le cadre d'une mission de consulting de 6mois. 
+            `Dans le cadre de ma formation à l'ESSEC, nous avons eu l'occasion de travailler en collaboration avec plusieurs entreprises partenaires dans le cadre d'une mission de consulting de 6 mois. 
             Du coté d'Adidas, le brief était simple : comment adidas peut redevenir la 2ème marque de training en terme de vente et d'influence derrière Nike ?`,
             `Notre équipe s'est divisé en deux groupes : la partie retail et consommateur. Nous avons alors fait un choix radical : arrêter de regarder les grandes tendances mondiales (qu'Adidas connait déjà) pour se concentrer sur les communautés locales. On a opté pour moins de bruit mais plus d'analyses concrètes.`,
             `Notre analyse s'est donc reposée sur ce pillier local et national avec un but claire : comprendre le positionnement de la marque dans l'esprit du consommateur mais aussi dans les principaux magasins de sport français. Cette analyse a donc mené à une serie de recommandations et d'idées d'activation pour rendre la marque plus efficiente dans son rapport au consommateur.`,
@@ -626,8 +626,8 @@ export const content = {
       back: `Retour à l'accueil`,
       introLabel: 'Parcours académique · 2021 — 2027',
       personName: 'Nicolas Jan-Correia',
-      headingLine1: 'Quatre villes,',
-      headingLine2: 'une formation.',
+      headingLine1: 'Apprendre ici,',
+      headingLine2: 'et ailleurs.',
       description: `Cet onglet de mon CV web met à l'honneur les formations que j'ai eu la chance de suivre durant mon parcours académique. \n Le but, au delà de décrire les diplomes, est de vous montrer le coté international de mon profil. J'ai toujours essayé d'aligner mes choix d'études avec une ouverture internationale poussée et variée.`,
       leftReadoutIntro: 'Parcours · 2021 — 2027',
       leftReadoutOutro: 'Cap suivant',
@@ -639,7 +639,7 @@ export const content = {
       cityInfoCpLabel: 'CP ·',
       tabParcours: 'Parcours',
       tabCours: 'Cours',
-      tabReperes: 'Repères',
+      tabReperes: 'Classement',
       coursesLabel: 'Cours suivis',
       rankingLabel: 'Classement',
       metricLabel: 'Fait marquant',
@@ -785,36 +785,32 @@ export const content = {
       globeLabel: '↻ Ma map monde personelle',
       globeHeadingLine1: `Là où j'ai déjà`,
       globeHeadingLine2: 'posé le sac',
-      globeDescPre: 'Glissez pour faire tourner la Terre. J\'ai déjà ',
-      globeDescAccent: 'eu la chance',
+      globeDescPre: 'Glissez pour faire tourner la Terre. J\'ai déjà eu la chance',
       globeDescPost: ` de visiter les pays colorés !`,
 
       /* Voyages section */
-      voyagesSectionLabel: `① — L'Édition Horizontale`,
-      voyagesSectionSub: 'Photographie — instants bruts · scroll-pinned',
+      voyagesSectionLabel: `① L'Édition Horizontale`,
+      voyagesSectionSub: 'Photographie',
       voyagesPhotoCopyright: '© Nicolas Jan-Correia · photographies personnelles',
       voyagesPhotoTaglineAccent: 'Photographie ',
       voyagesPhotoTaglinePost: `Quelques photos personelles prises tout au long de mes voyages`,
       voyagesPhotosCountSuffix: 'clichés personnels →',
-      voyagesClosingLabel: 'Fin des carnets de photos',
       voyagesClosingCta: 'On continue ↓',
 
       /* Sport section */
-      sportSectionLabel: '② — La Chronophotographie',
+      sportSectionLabel: '② La Chronophotographie',
       sportHeading: 'Sport',
-      sportDescription: `Ma grande passion : c'est le sport. Je le pratique, le suis avec assuidité et ne cesse de m'émerveiller devant son pouvoir fédérateur. Depuis tout petit, je joue au football et au tennis. Mais j'ai pratiqué tout un tas d'autres disciplines : Vélo, Judo, musculation et training...`,
-      sportPhotoCredit: 'Photographies personnelles — © Nicolas Jan-Correia',
+      sportDescription: `Ma grande passion : c'est le sport. Je le pratique, le suis avec assuidité et ne cesse de m'émerveiller devant son pouvoir fédérateur. Depuis tout petit, je joue au football et au tennis. Mais j'ai pratiqué tout un tas d'autres disciplines : Vélo, Judo, badminton, training...`,
+      sportPhotoCredit: 'Photographies personnelles © Nicolas Jan-Correia',
 
       /* Journalisme section */
-      journalismeSectionLabel: '③ — Le Manifeste Typographique',
+      journalismeSectionLabel: '③ Le Manifeste Typographique',
       journalismeOnAir: 'On air',
       journalismeHeadingLine1: 'Mon rêve de gosse :',
       journalismeHeadingLine2: 'journaliste sportif.',
       journalismeQuote: `Petit, je voulais être journaliste sportif. C'était mon rêve de gosse, et même si mon parcours a pris d'autres chemins, je n'ai jamais lâché cette envie de suivre l'actualité et faire vivre des émotions. Ajourd'hui, c'est devenu un petit passe temps.`,
-      journalismeDescPre: `« Au micro - Concours Canal+ », au `,
-      journalismeDescEm: 'Journal Des Étudiants',
-      journalismeDescPost: ` : Petit, j'étais bercé par le son de la radio quand je m'endormais. Sans chaines de télé payantes, la radio était mon seul moyen de suivre les matchs. Le son et la voix du commentateur deviennent notre boussolle, j'ai appris tot à ressentir un moment autrement qu'a travers un écran. Je pense que ces moments ne sont pas sans conséquence quant à ma passion du commentateur sportif.`,
-      journalismeMarquee: `Journaliste sportif · « Au micro - Canal +» · Le Journal Des Étudiants · Raconter le réel · `,
+      journalismeDescPost: `Enfant, j'étais bercé par le son de la radio quand je m'endormais. Sans chaines de télé payantes, la radio était mon seul moyen de suivre les matchs. Le son et la voix du commentateur deviennent notre boussolle, j'ai appris tot à ressentir un moment autrement qu'a travers un écran. Je pense que ces moments ne sont pas sans conséquence quant à ma passion du commentateur sportif.`,
+      journalismeMarquee: `Journaliste sportif · « Au micro - Canal +» · Le Journal Des Étudiants · `,
       journalismeSignalLabel: 'Signal',
       journalismeFreq: '103.10 FM',
       journalismeCards: [
@@ -854,7 +850,7 @@ export const content = {
           name: 'Japon',
           cities: 'Tokyo · Osaka · Kyoto',
           lede: 'Mon premier grand départ.',
-          body: `La première fois que je partais aussi loin. Je suis partis rejoindre des amis qui vivent la bas. Après plusieurs mois de préparation, me voila plongé dans une culture et une région du monde que je connais à 0%. Ce qui m'a marqué, c'est le changement total de repères. On retombe un peu en enfance : chaque sortie, chaque panneau, chaque geste du quotidien devient une découverte. Ce sentiment de nouveauté permanente, réapprendre à regarder les choses avec des yeux neufs, c'est une sensation magnifique !. Ce séjour est d'autant plus exceptionnel que j'ai pu le faire avec des amis qui connaissent les lieux, les bonnes adresses, les coutumes et la culture pour une immersion parfaite !`,
+          body: `La première fois que je partais aussi loin. Je suis partis rejoindre des amis qui vivent la bas. Après plusieurs mois de préparation, me voila plongé dans une culture et une région du monde que je connais à 0%. Ce qui m'a marqué, c'est le changement total de repères. On retombe un peu en enfance : chaque sortie, chaque panneau, chaque geste du quotidien devient une découverte. Ce sentiment de nouveauté permanente, réapprendre à regarder les choses avec des yeux neufs, c'est une sensation magnifique! Ce séjour est d'autant plus exceptionnel que j'ai pu le faire avec des amis qui connaissent les lieux, les bonnes adresses, les coutumes et la culture pour une immersion parfaite !`,
           photos: [
             'japan/Tradition et modernité Japan.JPG',
             'japan/Tokyo .jpg',
@@ -868,7 +864,6 @@ export const content = {
             'japan/Chateau Osaka.jpg',
             'japan/Rue Osaka .jpg',
             'japan/Tokyo parc.JPG',
-            'japan/58737636-9537-4cef-ae29-4a8727b721d4.JPG',
           ].map(A),
         },
         {
