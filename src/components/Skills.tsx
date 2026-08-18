@@ -1,12 +1,12 @@
 'use client'
 
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/FadeIn'
-import { content } from '@/lib/content'
-
-const c = content.skills
-const skills = c.items
+import { useLanguage } from '@/lib/language-context'
 
 export default function Skills() {
+  const { content } = useLanguage()
+  const c = content.skills
+  const skills = c.items
   return (
     <section id="skills" className="section-border py-[clamp(96px,10vw,160px)] px-7">
       <div className="max-w-[1500px] mx-auto">

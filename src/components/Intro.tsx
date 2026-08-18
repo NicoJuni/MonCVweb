@@ -2,13 +2,16 @@
 
 import { useEffect } from 'react'
 import ScrollExpandMedia from '@/components/ui/scroll-expansion-hero'
-import { content } from '@/lib/content'
-
-const c = content.intro
+import { useLanguage } from '@/lib/language-context'
 
 export default function Intro() {
+  const { content } = useLanguage()
+  const c = content.intro
+
   useEffect(() => {
-    window.scrollTo(0, 0)
+    if (!window.location.hash) {
+      window.scrollTo(0, 0)
+    }
   }, [])
 
   return (

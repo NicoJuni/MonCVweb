@@ -7,11 +7,12 @@ import Nav from '@/components/Nav'
 import { FadeIn } from '@/components/ui/FadeIn'
 import { BrandThemeProvider, useBrandTheme } from '@/components/BrandThemeProvider'
 import type { BrandKey } from '@/lib/brand-themes'
-import { content } from '@/lib/content'
+import { useLanguage } from '@/lib/language-context'
 import type { PageExperience } from '@/lib/content'
 
-const c = content.pages.experiences
-const experiences = c.items
+function useExperiencesContent() {
+  return useLanguage().content.pages.experiences
+}
 
 // ────────────────────────────────────────────────────────────────────────────
 // AnimatedStat · compteur 0 → valeur quand le bloc entre dans le viewport
@@ -52,6 +53,8 @@ function AnimatedStat({ value }: { value: string }) {
 // ────────────────────────────────────────────────────────────────────────────
 
 function PageHeader() {
+  const c = useExperiencesContent()
+  const experiences = c.items
   return (
     <header className="relative px-7 pt-28 md:pt-32 pb-16 md:pb-24">
       <div className="max-w-[1500px] mx-auto">
@@ -113,6 +116,8 @@ function PageHeader() {
 }
 
 function ExperienceBlock({ exp, index, total }: { exp: PageExperience; index: number; total: number }) {
+  const { content, lang } = useLanguage()
+  const c = content.pages.experiences
   const sectionRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -222,7 +227,9 @@ function ExperienceBlock({ exp, index, total }: { exp: PageExperience; index: nu
               className="inline-block w-1.5 h-1.5 rounded-full bg-accent"
               style={{ opacity: isActive ? 1 : 0.4 }}
             />
-            {isActive ? `Univers ${exp.brandKey} actif` : c.brandCueInactive}
+            {isActive
+              ? (lang === 'fr' ? `Univers ${exp.brandKey} actif` : `${exp.brandKey} universe active`)
+              : c.brandCueInactive}
           </p>
         </aside>
 
@@ -285,6 +292,7 @@ function ExperienceBlock({ exp, index, total }: { exp: PageExperience; index: nu
 }
 
 function PageFooter() {
+  const c = useExperiencesContent()
   const f = c.footer
   return (
     <section className="section-border px-7 py-[clamp(80px,9vw,140px)]">
@@ -331,6 +339,7 @@ function PageFooter() {
 // ────────────────────────────────────────────────────────────────────────────
 
 export default function ExperiencesPage() {
+  const experiences = useExperiencesContent().items
   return (
     <BrandThemeProvider>
       <Nav />

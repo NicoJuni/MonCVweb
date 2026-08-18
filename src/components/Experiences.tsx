@@ -3,12 +3,12 @@
 import Link from 'next/link'
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/FadeIn'
 import { BorderBeam } from '@/components/ui/border-beam'
-import { content } from '@/lib/content'
-
-const c = content.experiences
-const experiences = c.items
+import { useLanguage } from '@/lib/language-context'
 
 export default function Experiences() {
+  const { content } = useLanguage()
+  const c = content.experiences
+  const experiences = c.items
   return (
     <section id="experiences" className="section-border pt-[clamp(96px,10vw,160px)] pb-[clamp(60px,6vw,96px)]">
       {/* Header */}

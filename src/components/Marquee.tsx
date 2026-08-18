@@ -1,9 +1,11 @@
-import { content } from '@/lib/content'
+'use client'
 
-const BASE_ITEMS = content.marquee.items
-const ITEMS = [...BASE_ITEMS, ...BASE_ITEMS, ...BASE_ITEMS, ...BASE_ITEMS]
+import { useLanguage } from '@/lib/language-context'
 
 export default function Marquee() {
+  const { content } = useLanguage()
+  const baseItems = content.marquee.items
+  const ITEMS = [...baseItems, ...baseItems, ...baseItems, ...baseItems]
   return (
     <div className="overflow-hidden border-t border-b border-[var(--line)] py-4">
       <div className="marquee-animate flex gap-0 w-max">

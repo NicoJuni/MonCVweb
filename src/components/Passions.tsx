@@ -4,12 +4,12 @@ import Link from 'next/link'
 import { Mic } from 'lucide-react'
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/FadeIn'
 import { BorderBeam } from '@/components/ui/border-beam'
-import { content } from '@/lib/content'
-
-const c = content.passions
-const blocks = c.items
+import { useLanguage } from '@/lib/language-context'
 
 export default function Passions() {
+  const { content } = useLanguage()
+  const c = content.passions
+  const blocks = c.items
   return (
     <section
       id="passions"

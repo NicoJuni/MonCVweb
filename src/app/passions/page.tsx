@@ -11,10 +11,14 @@ import Link from 'next/link'
 import Nav from '@/components/Nav'
 import { ImageTrail } from '@/components/ui/image-trail'
 import { BorderBeam } from '@/components/ui/border-beam'
-import { content, A } from '@/lib/content'
+import { A } from '@/lib/content'
 import type { Destination, Speed, SportItem } from '@/lib/content'
+import { useLanguage } from '@/lib/language-context'
 
-const c = content.pages.passions
+function usePassionsContent() {
+  return useLanguage().content.pages.passions
+}
+
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 /* Pool généreux pour la traînée d'images — toutes les photos locales,
@@ -101,6 +105,7 @@ function Reveal({
 
 /* Page-titre d'une destination (pleine largeur dans le rail épinglé) */
 function VoyageIntro({ d }: { d: Destination }) {
+  const c = usePassionsContent()
   return (
     <section
       aria-label={d.name}
@@ -173,6 +178,8 @@ function VoyagePhoto({
 /* Section épinglée — au scroll vertical, tout le rail défile horizontalement.
    Aucun overflow interne : un seul geste, aucune photo rognée. */
 function VoyagesSection() {
+  const { content, lang } = useLanguage()
+  const c = content.pages.passions
   const sectionRef = useRef<HTMLElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: sectionRef })
@@ -208,7 +215,7 @@ function VoyagesSection() {
     <section
       id="voyage"
       ref={sectionRef}
-      aria-label="Voyages"
+      aria-label={lang === 'fr' ? 'Voyages' : 'Travel'}
       className={secH ? 'relative' : 'relative h-[420vh]'}
       style={secH ? { height: secH } : undefined}
     >
@@ -257,7 +264,7 @@ function VoyagesSection() {
           {/* slide de clôture */}
           <div className="flex h-screen w-screen shrink-0 flex-col items-center justify-center px-8 text-center">
             <p className="font-mono text-[11px] tracking-[.26em] uppercase text-[var(--fg3)]">
-              {c.voyagesClosingLabel}
+              {c.voyagesSectionLabel}
             </p>
             <p className="mt-4 font-display uppercase leading-[.85] tracking-[-0.03em] text-[clamp(36px,6vw,90px)]">
               {c.voyagesClosingCta}
@@ -291,6 +298,7 @@ function SportCard({
   item: SportItem
   y: MotionValue<number>
 }) {
+  const { lang } = useLanguage()
   return (
     <motion.div
       style={{ y }}
@@ -308,7 +316,7 @@ function SportCard({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <motion.img
           src={item.src}
-          alt={`${item.title} — photographie de Nicolas Jan-Correia`}
+          alt={lang === 'fr' ? `${item.title} — photographie de Nicolas Jan-Correia` : `${item.title} — photograph by Nicolas Jan-Correia`}
           draggable={false}
           initial={false}
           whileHover={{ scale: 1.08, y: '-2.5%' }}
@@ -346,6 +354,7 @@ function SportCard({
 }
 
 function SportSection() {
+  const c = usePassionsContent()
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -431,6 +440,7 @@ function AudioWave() {
 }
 
 function JournalismeSection() {
+  const c = usePassionsContent()
   return (
     <section
       id="journalisme"
@@ -507,8 +517,6 @@ function JournalismeSection() {
 
             <Reveal delay={0.2}>
               <p className="mt-10 max-w-[640px] text-[clamp(15px,1.4vw,18px)] leading-relaxed tracking-[-0.016em] text-fg/65">
-                {c.journalismeDescPre}
-                <em className="not-italic text-fg">{c.journalismeDescEm}</em>
                 {c.journalismeDescPost}
               </p>
             </Reveal>
@@ -597,9 +605,11 @@ function JournalismeSection() {
  * Clôture — remerciement + renvoi vers les coordonnées (bas de la home)
  * ════════════════════════════════════════════════════════════════════ */
 function MerciSection() {
+  const { content, lang } = useLanguage()
+  const c = content.pages.passions
   return (
     <section
-      aria-label="Merci"
+      aria-label={lang === 'fr' ? 'Merci' : 'Thank you'}
       className="section-border relative overflow-hidden bg-bg px-7 py-[clamp(96px,12vw,180px)]"
     >
       <div className="mx-auto max-w-[960px]">
@@ -893,9 +903,11 @@ function InteractiveGlobe() {
 }
 
 function GlobeSection() {
+  const { lang } = useLanguage()
+  const c = usePassionsContent()
   return (
     <section
-      aria-label="Le globe des escales"
+      aria-label={lang === 'fr' ? 'Le globe des escales' : 'The travel globe'}
       className="section-border relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-bg px-7 py-24"
     >
       <Reveal>
@@ -918,7 +930,6 @@ function GlobeSection() {
       <Reveal delay={0.18}>
         <p className="mt-12 max-w-[460px] text-center text-[clamp(14px,1.3vw,17px)] leading-relaxed tracking-[-0.016em] text-fg/65">
           {c.globeDescPre}
-          <span className="text-accent">{c.globeDescAccent}</span>
           {c.globeDescPost}
         </p>
       </Reveal>
@@ -929,6 +940,7 @@ function GlobeSection() {
 /* ════════════════════════════════════════════════════════════════════ */
 
 export default function PassionsPage() {
+  const c = usePassionsContent()
   const heroRef = useRef<HTMLElement>(null)
 
   // Deep-link depuis la landing (/passions#sport …). La hauteur de la page

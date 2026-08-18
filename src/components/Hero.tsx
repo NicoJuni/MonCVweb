@@ -3,9 +3,7 @@
 import { motion } from 'framer-motion'
 import type { Variants } from 'framer-motion'
 import Link from 'next/link'
-import { content } from '@/lib/content'
-
-const c = content.hero
+import { useLanguage } from '@/lib/language-context'
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
@@ -20,6 +18,8 @@ const item: Variants = {
 }
 
 export default function Hero() {
+  const { content } = useLanguage()
+  const c = content.hero
   return (
     <section
       id="top"

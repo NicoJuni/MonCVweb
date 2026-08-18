@@ -43,9 +43,12 @@ const ScrollExpandMedia = ({
   const sectionRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    setScrollProgress(0);
-    setShowContent(false);
-    setMediaFullyExpanded(false);
+    // Si on arrive avec une ancre cible (ex: /#contact depuis une sous-page),
+    // on saute l'animation d'intro pour ne pas bloquer le scroll vers la cible.
+    const hasHash = typeof window !== 'undefined' && !!window.location.hash;
+    setScrollProgress(hasHash ? 1 : 0);
+    setShowContent(hasHash);
+    setMediaFullyExpanded(hasHash);
   }, [mediaType]);
 
   useEffect(() => {

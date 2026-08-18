@@ -1,9 +1,7 @@
 'use client'
 
 import { FadeIn } from '@/components/ui/FadeIn'
-import { content } from '@/lib/content'
-
-const c = content.clients
+import { useLanguage } from '@/lib/language-context'
 
 type Logo = { src: string; alt: string; height: string }
 
@@ -22,6 +20,8 @@ const LOGOS: Logo[] = [
 ]
 
 export default function Clients() {
+  const { content } = useLanguage()
+  const c = content.clients
   // Duplication × 2 pour un défilement parfaitement bouclé avec translateX(-50%)
   const loop = [...LOGOS, ...LOGOS]
 

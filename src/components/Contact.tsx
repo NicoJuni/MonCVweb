@@ -2,9 +2,7 @@
 
 import { FadeIn } from '@/components/ui/FadeIn'
 import { BorderBeam } from '@/components/ui/border-beam'
-import { content } from '@/lib/content'
-
-const c = content.contact
+import { useLanguage } from '@/lib/language-context'
 
 function LinkedInIcon({ className }: { className?: string }) {
   return (
@@ -20,6 +18,8 @@ function LinkedInIcon({ className }: { className?: string }) {
 }
 
 export default function Contact() {
+  const { content } = useLanguage()
+  const c = content.contact
   return (
     <section id="contact" className="section-border py-[clamp(56px,7vw,96px)] px-7">
       <div className="max-w-[960px] mx-auto">

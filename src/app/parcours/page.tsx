@@ -14,11 +14,12 @@ import {
   makeCamera,
   WORLD_CAMERA,
 } from '@/lib/world-map'
-import { content } from '@/lib/content'
+import { useLanguage } from '@/lib/language-context'
 import type { School, Status } from '@/lib/content'
 
-const c = content.pages.parcours
-const schools = c.items
+function useParcoursContent() {
+  return useLanguage().content.pages.parcours
+}
 
 const INTRO_CAM = WORLD_CAMERA
 const OUTRO_CAM = makeCamera(3, 44, 1.9)
@@ -60,6 +61,7 @@ function legPath(a: School, b: School) {
 // ────────────────────────────────────────────────────────────────────────────
 
 function WorldMap({ active }: { active: number }) {
+  const schools = useParcoursContent().items
   const gRef = useRef<SVGGElement>(null)
   const camRef = useRef({ ...INTRO_CAM })
 
@@ -260,6 +262,9 @@ function CompassRose() {
 // ────────────────────────────────────────────────────────────────────────────
 
 function LeftReadout({ active }: { active: number }) {
+  const { content, lang } = useLanguage()
+  const c = content.pages.parcours
+  const schools = c.items
   const intro = active < 0
   const outro = active >= schools.length
   const s = !intro && !outro ? schools[active] : null
@@ -270,7 +275,13 @@ function LeftReadout({ active }: { active: number }) {
         className="text-[11px] tracking-[.22em] uppercase mb-4"
         style={{ fontFamily: MONO, color: 'var(--fg3)' }}
       >
-        {intro ? c.leftReadoutIntro : outro ? c.leftReadoutOutro : `Escale ${s!.num} / ${String(schools.length).padStart(2, '0')}`}
+        {intro
+          ? c.leftReadoutIntro
+          : outro
+            ? c.leftReadoutOutro
+            : lang === 'fr'
+              ? `Escale ${s!.num} / ${String(schools.length).padStart(2, '0')}`
+              : `Stop ${s!.num} / ${String(schools.length).padStart(2, '0')}`}
       </div>
 
       <motion.h2
@@ -333,8 +344,6 @@ function LeftReadout({ active }: { active: number }) {
 // Bloc texte (droite) — transparent, onglets Parcours / Cours / Repères
 // ────────────────────────────────────────────────────────────────────────────
 
-const STATUS_LABEL = c.statusLabels
-
 function ObserveBlock({
   index,
   id,
@@ -371,6 +380,7 @@ function SchoolBlock({
   index: number
   onActive: (i: number) => void
 }) {
+  const c = useParcoursContent()
   const live = school.status === 'IN PROGRESS'
   const [tab, setTab] = useState<Tab>('parcours')
 
@@ -426,7 +436,7 @@ function SchoolBlock({
                 animation: live ? 'parcours-pulse 1.6s ease-in-out infinite' : 'none',
               }}
             />
-            {STATUS_LABEL[school.status]}
+            {c.statusLabels[school.status]}
           </span>
         </div>
 
@@ -586,6 +596,8 @@ function SchoolBlock({
 // ────────────────────────────────────────────────────────────────────────────
 
 export default function ParcoursPage() {
+  const c = useParcoursContent()
+  const schools = c.items
   const [active, setActive] = useState(-1)
 
   // Deep-link depuis la landing (/parcours#essec-rabat …)

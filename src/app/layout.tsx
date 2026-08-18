@@ -7,6 +7,7 @@ import {
   JetBrains_Mono,
   Montserrat,
 } from 'next/font/google'
+import { LanguageProvider } from '@/lib/language-context'
 import './globals.css'
 
 const anton = Anton({
@@ -65,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${anton.variable} ${archivo.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${montserrat.variable} ${inter.variable} scroll-smooth`}
     >
       <body className="bg-bg text-fg font-sans antialiased overflow-x-hidden">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   )

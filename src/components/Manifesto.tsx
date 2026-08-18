@@ -2,11 +2,11 @@
 
 import { FadeIn } from '@/components/ui/FadeIn'
 import { TextRevealByWord } from '@/components/ui/text-reveal'
-import { content } from '@/lib/content'
-
-const c = content.manifesto
+import { useLanguage } from '@/lib/language-context'
 
 export default function Manifesto() {
+  const { content } = useLanguage()
+  const c = content.manifesto
   return (
     <section id="manifeste" className="py-[clamp(96px,10vw,160px)] px-7">
       <div className="max-w-[1500px] mx-auto grid grid-cols-1 md:grid-cols-[1fr_4fr_1fr] gap-5 items-start">

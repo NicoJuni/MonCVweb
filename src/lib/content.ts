@@ -357,7 +357,7 @@ export const content = {
 
   /* ── Passions — home section (Passions.tsx) ── */
   passions: {
-    label: '③ Hors CV — Passions',
+    label: '⑤ Hors CV — Passions',
     headingLine1: `Ce qui n'apparaît`,
     headingLine2: 'jamais sur un CV.',
     description: `Ce qui nourrit mon quotidien et m'aide à garder un regard curieux sur ce qui m'entoure`,
@@ -697,7 +697,7 @@ export const content = {
         {
           id: 'essec-rabat',
           num: '02',
-          institution: 'ESSEC — MBS Campus',
+          institution: 'ESSEC — Rabat Campus',
           city: 'Rabat',
           country: 'Maroc',
           lat: 34.021111,
@@ -775,7 +775,7 @@ export const content = {
     /* ── Passions page (passions/page.tsx) ── */
     passions: {
       /* Hero */
-      heroLabel: '③ Hors CV — Passions',
+      heroLabel: '⑤ Hors CV — Passions',
       heroHeadingLine1: `Ce qui n'apparaît`,
       heroHeadingLine2: 'jamais sur',
       heroHeadingLine2Accent: 'un CV',

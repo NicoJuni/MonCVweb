@@ -5,15 +5,15 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
 
-import { content } from '@/lib/content'
-
-const baseLinks = content.nav.links
+import { useLanguage } from '@/lib/language-context'
 
 type Pos = { left: number; width: number; opacity: number }
 
 export default function Nav() {
   const pathname = usePathname()
   const onSubpage = pathname !== '/'
+  const { lang, toggleLang, content } = useLanguage()
+  const baseLinks = content.nav.links
 
   const links = baseLinks.map((l) => {
     if (l.hash === 'experiences') return { ...l, href: '/experiences' }
@@ -59,7 +59,7 @@ export default function Nav() {
 
   return (
     <nav
-      className={`fixed top-3.5 left-1/2 z-50 -translate-x-1/2 transition-all duration-500
+      className={`fixed top-3.5 left-1/2 z-50 -translate-x-1/2 flex items-center gap-2 transition-all duration-500
                  ${visible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-3 pointer-events-none'}`}
     >
       <ul
@@ -97,6 +97,20 @@ export default function Nav() {
           style={{ backgroundColor: 'var(--color-accent)' }}
         />
       </ul>
+
+      <button
+        type="button"
+        onClick={toggleLang}
+        aria-label={lang === 'fr' ? 'Switch to English' : 'Passer en français'}
+        className="cursor-pointer rounded-full px-3 py-1.5 md:px-4 md:py-2 text-[10.5px] md:text-[12px] font-mono uppercase tracking-[.08em] text-white/70 hover:text-white backdrop-blur-xl transition-colors duration-200"
+        style={{
+          backgroundColor: 'color-mix(in srgb, var(--color-fg) 78%, transparent)',
+          boxShadow:
+            '0 8px 28px rgba(0,0,0,.28), 0 2px 8px rgba(0,0,0,.18), inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 50%, transparent)',
+        }}
+      >
+        {lang === 'fr' ? 'EN' : 'FR'}
+      </button>
     </nav>
   )
 }
