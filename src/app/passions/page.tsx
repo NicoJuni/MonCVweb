@@ -129,7 +129,7 @@ function VoyageIntro({ d }: { d: Destination }) {
         <p className="mt-7 text-[clamp(19px,2vw,28px)] font-semibold leading-snug tracking-[-0.02em] text-fg">
           {d.lede}
         </p>
-        <p className="mt-5 text-[clamp(14px,1.15vw,17px)] leading-relaxed tracking-[-0.016em] text-fg/65">
+        <p className="mt-5 text-[clamp(14px,1.15vw,17px)] leading-relaxed tracking-[-0.016em] text-fg/65 text-justify [hyphens:auto]">
           {d.body}
         </p>
         <p className="mt-8 font-mono text-[10px] tracking-[.22em] uppercase text-[var(--fg3)]">
@@ -387,7 +387,7 @@ function SportSection() {
           </h2>
         </Reveal>
         <Reveal delay={0.12}>
-          <p className="mt-8 max-w-[560px] text-[clamp(15px,1.4vw,19px)] leading-relaxed tracking-[-0.018em] text-fg/70">
+          <p className="mt-8 max-w-[560px] text-[clamp(15px,1.4vw,19px)] leading-relaxed tracking-[-0.018em] text-fg/70 text-justify [hyphens:auto]">
             {c.sportDescription}
           </p>
         </Reveal>
@@ -516,7 +516,7 @@ function JournalismeSection() {
             </Reveal>
 
             <Reveal delay={0.2}>
-              <p className="mt-10 max-w-[640px] text-[clamp(15px,1.4vw,18px)] leading-relaxed tracking-[-0.016em] text-fg/65">
+              <p className="mt-10 max-w-[640px] text-[clamp(15px,1.4vw,18px)] leading-relaxed tracking-[-0.016em] text-fg/65 text-justify [hyphens:auto]">
                 {c.journalismeDescPost}
               </p>
             </Reveal>
@@ -540,10 +540,10 @@ function JournalismeSection() {
                 <br />
                 {c.journalismeCards[0].headingLine2}
               </h3>
-              <p className="mt-5 text-[clamp(14px,1.15vw,16px)] leading-relaxed tracking-[-0.014em] text-fg/70">
+              <p className="mt-5 text-[clamp(14px,1.15vw,16px)] leading-relaxed tracking-[-0.014em] text-fg/70 text-justify [hyphens:auto]">
                 {c.journalismeCards[0].body}
               </p>
-              <p className="mt-5 border-t border-[var(--line)] pt-5 text-[clamp(13px,1vw,15px)] leading-relaxed tracking-[-0.012em] text-fg/55">
+              <p className="mt-5 border-t border-[var(--line)] pt-5 text-[clamp(13px,1vw,15px)] leading-relaxed tracking-[-0.012em] text-fg/55 text-justify [hyphens:auto]">
                 {c.journalismeCards[0].footer}
               </p>
             </article>
@@ -568,10 +568,10 @@ function JournalismeSection() {
                 <br />
                 <span className="text-accent">{c.journalismeCards[1].headingLine2}</span>
               </h3>
-              <p className="mt-5 text-[clamp(14px,1.15vw,16px)] leading-relaxed tracking-[-0.014em] text-fg/70">
+              <p className="mt-5 text-[clamp(14px,1.15vw,16px)] leading-relaxed tracking-[-0.014em] text-fg/70 text-justify [hyphens:auto]">
                 {c.journalismeCards[1].body}
               </p>
-              <p className="mt-5 border-t border-[var(--line)] pt-5 text-[clamp(13px,1vw,15px)] leading-relaxed tracking-[-0.012em] text-fg/55">
+              <p className="mt-5 border-t border-[var(--line)] pt-5 text-[clamp(13px,1vw,15px)] leading-relaxed tracking-[-0.012em] text-fg/55 text-justify [hyphens:auto]">
                 {c.journalismeCards[1].footer}
               </p>
             </article>
@@ -641,7 +641,7 @@ function MerciSection() {
               <span className="text-accent">{c.merciHeadingLine2}</span>
             </h2>
 
-            <p className="mt-8 max-w-[560px] text-[clamp(15px,1.5vw,19px)] leading-relaxed tracking-[-0.018em] text-fg/70">
+            <p className="mt-8 max-w-[560px] text-[clamp(15px,1.5vw,19px)] leading-relaxed tracking-[-0.018em] text-fg/70 text-justify [hyphens:auto]">
               {c.merciDescription}
             </p>
 

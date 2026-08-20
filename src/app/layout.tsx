@@ -63,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="fr"
+      data-scroll-behavior="smooth"
       className={`${anton.variable} ${archivo.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${montserrat.variable} ${inter.variable} scroll-smooth`}
     >
       <body className="bg-bg text-fg font-sans antialiased overflow-x-hidden">

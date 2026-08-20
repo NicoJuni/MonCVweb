@@ -506,7 +506,7 @@ function SchoolBlock({
               <p className="text-[clamp(16px,1.5vw,19px)] leading-snug italic" style={{ color: '#9B8E7A' }}>
                 «&nbsp;{school.quote}&nbsp;»
               </p>
-              <p className="mt-5 text-[15px] leading-[1.7] text-fg/80 whitespace-pre-line">{school.body}</p>
+              <p className="mt-5 text-[15px] leading-[1.7] text-fg/80 whitespace-pre-line text-justify [hyphens:auto]">{school.body}</p>
               <ul className="mt-6 flex flex-wrap gap-2">
                 {school.tags.map((t) => (
                   <li
@@ -654,7 +654,7 @@ export default function ParcoursPage() {
               </h1>
             </FadeIn>
             <FadeIn delay={0.18}>
-              <p className="mt-8 max-w-[460px] text-[clamp(15px,1.4vw,18px)] leading-snug text-fg/75 whitespace-pre-line">
+              <p className="mt-8 max-w-[460px] text-[clamp(15px,1.4vw,18px)] leading-snug text-fg/75 whitespace-pre-line text-justify [hyphens:auto]">
                 {c.description}
               </p>
             </FadeIn>
@@ -695,7 +695,7 @@ export default function ParcoursPage() {
               </h2>
             </FadeIn>
             <FadeIn delay={0.12}>
-              <p className="mx-auto mb-9 max-w-[440px] text-[clamp(15px,1.4vw,18px)] leading-snug text-fg/70">
+              <p className="mx-auto mb-9 max-w-[440px] text-[clamp(15px,1.4vw,18px)] leading-snug text-fg/70 text-justify [hyphens:auto]">
                 {c.outro.description}
               </p>
             </FadeIn>

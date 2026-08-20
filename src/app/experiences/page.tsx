@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { animate, motion, useInView, useScroll, useTransform } from 'framer-motion'
+import { animate, motion, useScroll, useTransform } from 'framer-motion'
 import Nav from '@/components/Nav'
 import { FadeIn } from '@/components/ui/FadeIn'
 import { BrandThemeProvider, useBrandTheme } from '@/components/BrandThemeProvider'
@@ -20,7 +20,26 @@ function useExperiencesContent() {
 
 function AnimatedStat({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const [inView, setInView] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || inView) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setInView(true)
+      },
+      // Marge verticale uniquement : un rootMargin à valeur unique s'applique
+      // aussi à gauche/droite, ce qui excluait à tort les statistiques de la
+      // première colonne dont le texte initial ("0", sans suffixe) est trop
+      // étroit pour dépasser cette marge horizontalement — elles restaient
+      // alors bloquées à "0" indéfiniment.
+      { rootMargin: '-80px 0px' },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [inView])
 
   // Détecte un nombre en début de string et son suffixe (" M€", "+", "°", etc.)
   const match = value.match(/^(\d+)(.*)$/)
@@ -106,7 +125,7 @@ function PageHeader() {
         </FadeIn>
 
         <FadeIn delay={0.22}>
-          <p className="mt-10 max-w-[640px] text-[clamp(16px,1.45vw,19px)] text-fg/80 leading-snug tracking-[-0.018em] whitespace-pre-line">
+          <p className="mt-10 max-w-[640px] text-[clamp(16px,1.45vw,19px)] text-fg/80 leading-snug tracking-[-0.018em] whitespace-pre-line text-justify [hyphens:auto]">
             {c.intro}
           </p>
         </FadeIn>
@@ -246,7 +265,7 @@ function ExperienceBlock({ exp, index, total }: { exp: PageExperience; index: nu
           <div className="flex flex-col gap-6">
             {exp.story.map((para, i) => (
               <FadeIn key={i} delay={i * 0.05}>
-                <p className="text-[clamp(16px,1.3vw,18px)] leading-relaxed text-[color:var(--color-fg)]/85 tracking-[-0.015em]">
+                <p className="text-[clamp(16px,1.3vw,18px)] leading-relaxed text-[color:var(--color-fg)]/85 tracking-[-0.015em] text-justify [hyphens:auto]">
                   {para}
                 </p>
               </FadeIn>
@@ -266,7 +285,7 @@ function ExperienceBlock({ exp, index, total }: { exp: PageExperience; index: nu
                       {h.title}
                     </h3>
                   </div>
-                  <p className="pl-[calc(2ch+1rem)] text-[14px] md:text-[15px] text-[var(--fg2)] leading-relaxed">
+                  <p className="pl-[calc(2ch+1rem)] text-[14px] md:text-[15px] text-[var(--fg2)] leading-relaxed text-justify [hyphens:auto]">
                     {h.body}
                   </p>
                 </div>
@@ -280,7 +299,7 @@ function ExperienceBlock({ exp, index, total }: { exp: PageExperience; index: nu
               <p className="font-mono text-[10px] tracking-[.14em] uppercase text-accent mb-3">
                 {c.takeawayLabel}
               </p>
-              <p className="text-[clamp(16px,1.4vw,19px)] leading-snug text-[color:var(--color-fg)] tracking-[-0.018em]">
+              <p className="text-[clamp(16px,1.4vw,19px)] leading-snug text-[color:var(--color-fg)] tracking-[-0.018em] text-justify [hyphens:auto]">
                 {exp.takeaway}
               </p>
             </div>
@@ -309,7 +328,7 @@ function PageFooter() {
           </h2>
         </FadeIn>
         <FadeIn delay={0.12}>
-          <p className="max-w-[560px] mx-auto text-[clamp(15px,1.4vw,18px)] text-fg/80 leading-snug mb-10">
+          <p className="max-w-[560px] mx-auto text-[clamp(15px,1.4vw,18px)] text-fg/80 leading-snug mb-10 text-justify [hyphens:auto]">
             {f.description}
           </p>
         </FadeIn>

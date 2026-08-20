@@ -26,7 +26,7 @@ export default function Experiences() {
             </h2>
           </FadeIn>
           <FadeIn delay={0.12}>
-            <p className="max-w-[420px] text-fg/80 text-[clamp(15px,1.4vw,18px)] pb-14 leading-snug tracking-[-0.018em] whitespace-pre-line">
+            <p className="max-w-[420px] text-fg/80 text-[clamp(15px,1.4vw,18px)] pb-14 leading-snug tracking-[-0.018em] whitespace-pre-line text-justify [hyphens:auto]">
               {c.description}
             </p>
           </FadeIn>
