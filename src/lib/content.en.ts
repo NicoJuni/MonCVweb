@@ -44,7 +44,7 @@ export const content = {
     label: '① Portfolio · 2026 — Paris',
     firstName: 'Nicolas',
     lastName: 'Jan-Correia',
-    tagline: `A journey shaped by sport, media and data analysis.`,
+    tagline: `A journey shaped by sport and media.`,
     subTagline: `ESSEC Alumni · Now studying at Dauphine PSL — Master's in SIREN`,
     ctas: {
       experiences: 'My experience',
@@ -622,7 +622,7 @@ export const content = {
           quote: `Immersed in Danish and Nordic culture.`,
           body: `My semester 7 was at CBS in Copenhagen. I chose it for one clear reason: to discover a completely different way of life from the one I'd found in Morocco. Over there, everything runs on a different rhythm — the day starts earlier to make the most of short daylight hours, everyone gets around by bike whenever the weather allows, and design sits behind every decision, so that each room or object stays simple and useful. The Scandinavian mindset changed the way I live and think: taking your time while still chasing what's essential and efficient. It's also where I first started taking a real interest in new technology and how it shapes our everyday lives.`,
           tags: ['Business Strategy', 'Data-driven thinking', 'International', 'Sustainability'],
-          metric: '32 nationalities · 1 cohort',
+          metric: '32 nationalities in 1 cohort',
           cam: makeCamera(12.586, 55.69, 5.2),
           cityInfo: { population: '≈ 660,000 inhabitants', postal: '1050 — 2450', region: 'Capital of Denmark' },
           ranking: '#1 business school in Denmark · #50 worldwide — Financial Times',

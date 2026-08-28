@@ -156,7 +156,7 @@ export const content = {
     label: '① Portfolio · 2026 — Paris',
     firstName: 'Nicolas',
     lastName: 'Jan-Correia',
-    tagline: `Un parcours guidé par le sport, les médias et l'analyse de données.`,
+    tagline: `Un parcours guidé par le sport et les médias.`,
     subTagline: 'Alumni ESSEC · Étudiant à Dauphine PSL - Master SIREN',
     ctas: {
       experiences: 'Mes expériences',
@@ -490,7 +490,7 @@ export const content = {
           ],
           story: [
             `Cette expérience a marqué ma première immersion de longue durée en entreprise, là où je le souhaitais le plus : au cœur d'une agence de marketing sportif. C’est le lieu idéal pour comprendre la stratégie des ayants droit. En agence, on apprend vite que l'on est la vitrine de l'entreprise devant les partenaites. Cela impose une rigueur absolue, une grande réactivité et une culture fine de l'analyse de données.`,
-            `Mon vrai sujet, c'est Salesforce. 80 commerciaux qui tapent des données chacun à leur sauce, un pipeline de plusieurs millions à fiabiliser, et des décisions de direction qui s'appuient là-dessus. J'ai passé des semaines à comprendre la donnée avant d'oser proposer quoi que ce soit.`,
+            `Mon vrai sujet, c'est Salesforce. 60 commerciaux qui tapent des données chacun à leur sauce, un pipeline de plusieurs millions à fiabiliser, et des décisions de direction qui s'appuient là-dessus. J'ai passé des semaines à comprendre la donnée avant d'oser proposer quoi que ce soit.`,
             `À côté, je construis des decks stratégiques, des reportings d'activités et de performances commerciales pour les clubs et fédérations partenaires.`,
           ],
           highlights: [
@@ -522,7 +522,7 @@ export const content = {
           stats: [
             { value: '3',            label: 'livrables remis à Adidas Marketing France' },
             { value: 'Oliver Wyman', label: 'cabinet superviseur' },
-            { value: '6 mois',       label: `d'immersion consumer` },
+            { value: '6 mois',       label: `d'immersion` },
           ],
           story: [
             `Dans le cadre de ma formation à l'ESSEC, nous avons eu l'occasion de travailler en collaboration avec plusieurs entreprises partenaires dans le cadre d'une mission de consulting de 6 mois. 
@@ -537,7 +537,7 @@ export const content = {
             },
             {
               title: 'La méthode',
-              body: `Mise en place de questionnaires qualitatifs et quantitatifs, de veilles social media et concurentielles, de .`,
+              body: `Mise en place de questionnaires qualitatifs et quantitatifs, de veilles social media et concurentielles et de recommandations stratégiques.`,
             },
             {
               title: 'Le rendu',
@@ -734,7 +734,7 @@ export const content = {
           quote: `Immersion dans la culture danoise et nordique .`,
           body: `Mon semestre 7 se réalise quant à lui CBS à Copenhague. Ce choix a été motivé en amont par une raison bien précise : celle de découvrir un tout autre mode de vie que celui découvert au Maroc. La bas, la vie est orchestrée différemment : tout se passe plus tot pour s'adapter aux jounées courtes, tout le monde sort et se déplace en vélo pour profiter du beau temps, le design est au centre de chaque décision pour rendre chaque pièce ou objet utile et simple. Le modèle scandinave m'a influencé sur ma façon de vivre et de penser : prendre le temps tout en cherchant l'essentiel et l'efficience. C'est également ici que j'ai commencé à m'intéresser plus profondemment aux nouvelles technologies et à la façon dont elles impactent notre quotidien`,
           tags: ['Business Strategy', 'Data-driven thinking', 'International', 'Sustainability'],
-          metric: '32 nationalités · 1 promotion',
+          metric: '32 nationalités en 1 promotion',
           cam: makeCamera(12.586, 55.69, 5.2),
           cityInfo: { population: '≈ 660 000 hab.', postal: '1050 — 2450', region: 'Capitale du Danemark' },
           ranking: '#1 business school du Danemark · #50 mondial — Financial Times',
@@ -753,7 +753,7 @@ export const content = {
           degree: 'Master MTM — Management des Télécoms et des Médias',
           yearLabel: '2025 — 2027',
           quote: `De retour à Paris pour me spécialiser.`,
-          body: `Je n'ai pas perdu de vue mon objectif professionel : relier le monde des médias et du Sport dans ma future actvité. Au moment de cherchcer mon futur master, je recherchais donc une formation qui traite ces thématiques. Convaincu que la partie sport sera plus un choix d'expérience pro que de formation, j'ai cherché un master qui traitait du monde des médias et de ses mutations. C'est comme ca que mon choix s'est porté sur le master MTM de Dauphine qui couvre à la fois l'étude du monde médiatique mais aussi les volets transformation digitale et nouvelles technologies devenus indispensables aujourd'hui. Moin choix était aussi motivé par l'idée de changer d'environnement : après plusieurs années en école de commerce, je souhaitais me plonger dans l'ambiance différente des universités`,
+          body: `Je n'ai pas perdu de vue mon objectif professionel : relier le monde des médias et du Sport dans ma future actvité. Au moment de cherchcer mon futur master, je recherchais donc une formation qui traite ces thématiques. Convaincu que la partie sport sera plus un choix d'expérience pro que de formation, j'ai cherché un master qui traitait du monde des médias et de ses mutations. C'est comme ca que mon choix s'est porté sur le master MTM de Dauphine qui couvre à la fois l'étude du monde médiatique mais aussi les volets transformation digitale et nouvelles technologies devenus indispensables aujourd'hui. Mon choix était aussi motivé par l'idée de changer d'environnement : après plusieurs années en école de commerce, je souhaitais me plonger dans l'ambiance différente des universités`,
           tags: ['Data Management', 'Digital Strategy', 'Médias', 'Transformation Digitale'],
           metric: 'En cours · 2027',
           cam: makeCamera(2.351944, 48.856667, 6.6),
@@ -905,7 +905,7 @@ export const content = {
 
       /* Sport data */
       sport: [
-        { src: A('sport/roland-garros.jpg'),               title: 'Roland-Garros',      tag: 'Tennis',    year: '2024', note: `Roland Garros 2023 — Ma découverte de cet évènement .`,                  span: 'md:col-span-7', h: 'h-[66vh]', pos: 'center 38%', speed: 'fast'   as Speed },
+        { src: A('sport/roland-garros.jpg'),               title: 'Roland-Garros',      tag: 'Tennis',    year: '2024', note: `Roland Garros 2023.`,                  span: 'md:col-span-7', h: 'h-[66vh]', pos: 'center 38%', speed: 'fast'   as Speed },
         { src: A('sport/Roland Garros 4.jpg'),             title: 'Court Philipe Chatrier',       tag: 'Tennis',    year: '2024', note: `L'ambiance des grands évènements.`,                   span: 'md:col-span-5', h: 'h-[66vh]', pos: 'center 42%', speed: 'slower' as Speed },
         { src: A('sport/Loge Parc OL.jpg'),                title: 'En loge',            tag: 'Football',  year: '2025', note: `Le parc OL vu de l'intérieur avec Sportfive.`,           span: 'md:col-span-5', h: 'h-[60vh]', pos: 'center 35%', speed: 'slow'   as Speed },
         { src: A('sport/stade-parc-ol.jpg'),               title: 'L\'Olympique Lyonnais' ,            tag: 'Football',  year: '2025', note: `Mon club de coeur, c'est à travers lui que j'ai appris à aimer le sport.`,                span: 'md:col-span-7', h: 'h-[60vh]', pos: 'center 30%', speed: 'fast'   as Speed },
