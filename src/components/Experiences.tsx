@@ -26,7 +26,7 @@ export default function Experiences() {
             </h2>
           </FadeIn>
           <FadeIn delay={0.12}>
-            <p className="max-w-[420px] text-fg/80 text-[clamp(15px,1.4vw,18px)] pb-14 leading-snug tracking-[-0.018em] whitespace-pre-line text-justify [hyphens:auto]">
+            <p className="max-w-[420px] text-fg/80 text-[clamp(15px,1.4vw,18px)] pb-4 md:pb-14 leading-snug tracking-[-0.018em] whitespace-pre-line text-justify [hyphens:auto]">
               {c.description}
             </p>
           </FadeIn>
@@ -62,7 +62,7 @@ export default function Experiences() {
             <Link
               href={`/experiences#${exp.id}`}
               aria-label={`Voir le détail · ${exp.company} — ${exp.role}`}
-              className={`h-full flex flex-col gap-[18px] p-8 md:p-9 rounded-[18px]
+              className={`h-full flex flex-col gap-[18px] p-6 md:p-9 rounded-[18px]
                 bg-[var(--card)] backdrop-blur-sm border transition-all duration-300
                 hover:-translate-y-1 hover:shadow-brand-lg group cursor-pointer
                 ${exp.future
@@ -77,6 +77,8 @@ export default function Experiences() {
                   src={exp.logo}
                   alt={exp.company}
                   className="h-9 w-auto max-w-[120px] object-contain mix-blend-multiply grayscale-[20%] group-hover:grayscale-0 transition-all duration-300"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span
                   className={`font-mono text-[10px] tracking-[.08em] uppercase px-3 py-1 rounded-full

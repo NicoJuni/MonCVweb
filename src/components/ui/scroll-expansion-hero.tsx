@@ -323,18 +323,18 @@ const ScrollExpandMedia = ({
               </div>
 
               <div
-                className={`flex items-center justify-center text-center gap-4 w-full relative z-10 transition-none flex-col ${
+                className={`flex items-center justify-center text-center gap-4 w-full px-5 md:px-0 relative z-10 transition-none flex-col ${
                   textBlend ? 'mix-blend-difference' : 'mix-blend-normal'
                 }`}
               >
                 <motion.h2
-                  className='font-display text-5xl md:text-6xl lg:text-7xl font-extrabold uppercase tracking-[-0.028em] text-white transition-none'
+                  className='font-display text-[34px] md:text-6xl lg:text-7xl font-extrabold uppercase tracking-[-0.028em] text-white transition-none'
                   style={{ transform: `translateX(-${textTranslateX}vw)` }}
                 >
                   {firstWord}
                 </motion.h2>
                 <motion.h2
-                  className='font-display text-5xl md:text-6xl lg:text-7xl font-extrabold uppercase tracking-[-0.028em] text-center text-white transition-none'
+                  className='font-display text-[34px] md:text-6xl lg:text-7xl font-extrabold uppercase tracking-[-0.028em] text-center text-white transition-none'
                   style={{ transform: `translateX(${textTranslateX}vw)` }}
                 >
                   {restOfTitle}

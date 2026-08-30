@@ -176,7 +176,7 @@ function WorldMap({ active }: { active: number }) {
       </svg>
 
       <div
-        className="pointer-events-none absolute inset-0"
+        className="parcours-scrim pointer-events-none absolute inset-0"
         style={{
           background:
             'radial-gradient(120% 100% at 78% 50%, rgba(243,237,224,.86) 0%, rgba(243,237,224,.5) 38%, rgba(243,237,224,.12) 70%)',
@@ -194,7 +194,7 @@ function CenterCross({ visible }: { visible: boolean }) {
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2"
+      className="pointer-events-none fixed left-1/2 top-1/2 z-10 hidden -translate-x-1/2 -translate-y-1/2 md:block"
       animate={{ opacity: visible ? 1 : 0, scale: visible ? 1 : 0.6 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
@@ -395,14 +395,14 @@ function SchoolBlock({
       index={index}
       id={school.id}
       onActive={onActive}
-      className="lg:snap-center flex min-h-[100dvh] items-center justify-end px-6 lg:px-16 py-24 scroll-mt-24"
+      className="lg:snap-center flex min-h-[100dvh] items-center justify-end px-5 md:px-6 lg:px-16 py-24 scroll-mt-24"
     >
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ amount: 0.4, once: false }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-[560px] rounded-[20px] p-8 md:p-10"
+        className="w-full max-w-[560px] rounded-[20px] p-6 md:p-10"
         style={{
           background: 'rgba(243,237,224,.62)',
           border: '1px solid rgba(25,20,13,.1)',
@@ -443,7 +443,13 @@ function SchoolBlock({
         <div className="mt-7 flex items-center gap-4">
           <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/90 border border-[color:var(--line)] shadow-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={school.logo} alt={school.institution} className="h-9 w-9 object-contain" />
+            <img
+              src={school.logo}
+              alt={school.institution}
+              className="h-9 w-9 object-contain"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div>
             <p
@@ -465,6 +471,41 @@ function SchoolBlock({
           {school.degree}
         </h2>
 
+        {/* Mobile · le relevé latéral gauche (pays, coordonnées GPS, repères de
+            la ville) est masqué sous 768px faute de place à l'écran. On le
+            réintègre ici pour que le mobile ne perde aucune information : mêmes
+            données, même vocabulaire, simplement rapatriés dans la carte.
+            `md:hidden` ⇒ strictement invisible sur desktop. */}
+        <div
+          className="mt-6 grid grid-cols-2 gap-x-4 gap-y-1 rounded-2xl px-4 py-4 md:hidden"
+          style={{ background: 'rgba(25,20,13,.04)', border: '1px solid rgba(25,20,13,.07)' }}
+        >
+          <div>
+            <p
+              className="text-[10px] tracking-[.16em] uppercase"
+              style={{ fontFamily: MONO, color: 'var(--color-accent)' }}
+            >
+              {school.country}
+            </p>
+            <p
+              className="mt-2 text-[11px] leading-[1.6] tracking-[.04em]"
+              style={{ fontFamily: MONO, color: 'var(--fg2)' }}
+            >
+              {dms(school.lat, 'lat')}
+              <br />
+              {dms(school.lon, 'lon')}
+            </p>
+          </div>
+          <div
+            className="text-[10px] leading-[1.7]"
+            style={{ fontFamily: MONO, color: 'var(--fg3)' }}
+          >
+            <p>{c.cityInfoPopLabel} {school.cityInfo.population}</p>
+            <p>{c.cityInfoCpLabel} {school.cityInfo.postal}</p>
+            <p>{school.cityInfo.region}</p>
+          </div>
+        </div>
+
         {/* Onglets */}
         <div
           className="mt-7 flex gap-1 rounded-full p-1"
@@ -477,7 +518,7 @@ function SchoolBlock({
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className="relative flex-1 rounded-full px-3 py-2 text-[11px] tracking-[.12em] uppercase transition-colors duration-200"
+                className="relative flex-1 rounded-full px-2 py-2.5 text-[10px] tracking-[.04em] uppercase transition-colors duration-200 md:px-3 md:py-2 md:text-[11px] md:tracking-[.12em]"
                 style={{ fontFamily: MONO, color: on ? '#fff' : 'var(--fg2)' }}
               >
                 {on && (
@@ -624,7 +665,7 @@ export default function ParcoursPage() {
         <ObserveBlock
           index={-1}
           onActive={setActive}
-          className="lg:snap-start flex min-h-[100dvh] items-center justify-end px-6 lg:px-16 py-24"
+          className="lg:snap-start flex min-h-[100dvh] items-center justify-end px-5 md:px-6 lg:px-16 py-24"
         >
           <div className="w-full max-w-[600px]">
             <FadeIn>
@@ -671,7 +712,7 @@ export default function ParcoursPage() {
           className="lg:snap-start flex min-h-[100dvh] items-center justify-center px-6 py-24 text-center"
         >
           <div
-            className="w-full max-w-[560px] rounded-[20px] p-10"
+            className="w-full max-w-[560px] rounded-[20px] p-7 md:p-10"
             style={{
               background: 'rgba(243,237,224,.62)',
               border: '1px solid rgba(25,20,13,.1)',

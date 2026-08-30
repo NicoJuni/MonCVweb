@@ -36,7 +36,7 @@ export default function Skills() {
           {skills.map((sk) => (
             <StaggerItem key={sk.title}>
               <div
-                className="h-full flex flex-col gap-3.5 p-7 md:p-8 rounded-[18px] min-h-[220px]
+                className="h-full flex flex-col gap-3.5 p-6 md:p-8 rounded-[18px] min-h-[200px] md:min-h-[220px]
                            bg-[var(--card)] backdrop-blur-sm border border-[rgba(25,20,13,.08)]
                            hover:bg-bg2/70 hover:border-[rgba(25,20,13,.16)] transition-all duration-300"
               >
@@ -46,6 +46,8 @@ export default function Skills() {
                     src={sk.icon}
                     alt={sk.title}
                     className="w-9 h-9 object-contain mix-blend-multiply grayscale-[10%]"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <h3 className="text-[clamp(18px,1.6vw,24px)] font-bold tracking-[-0.018em] leading-tight">

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import {
   Anton,
   Archivo,
@@ -9,6 +9,8 @@ import {
 } from 'next/font/google'
 import { LanguageProvider } from '@/lib/language-context'
 import './globals.css'
+// Chargé APRÈS globals.css : ne contient que des règles < 768px (cf. en-tête du fichier)
+import './mobile.css'
 
 const anton = Anton({
   weight: '400',
@@ -57,6 +59,15 @@ export const metadata: Metadata = {
   title: 'Nicolas Jan-Correia · Portfolio 2026',
   description:
     "Portfolio de Nicolas Jan-Correia — Étudiant ESSEC · Dauphine PSL — Master SIREN. À l'intersection du sport, de la stratégie de marque, des médias et de la data.",
+}
+
+/* Mobile · couleur de la barre d'adresse (Safari iOS / Chrome Android) alignée
+ * sur le fond crème du site. `maximumScale` volontairement laissé libre pour ne
+ * pas bloquer le zoom d'accessibilité. */
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#f3ede0',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

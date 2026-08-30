@@ -31,7 +31,7 @@ export default function Contact() {
         </FadeIn>
 
         <FadeIn delay={0.07}>
-          <div className="relative overflow-hidden rounded-card bg-bg2/40 backdrop-blur-sm p-8 md:p-12 shadow-brand">
+          <div className="relative overflow-hidden rounded-card bg-bg2/40 backdrop-blur-sm p-6 md:p-12 shadow-brand">
             <BorderBeam
               size={140}
               duration={9}

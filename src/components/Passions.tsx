@@ -5,6 +5,7 @@ import { Mic } from 'lucide-react'
 import { FadeIn, StaggerContainer, StaggerItem } from '@/components/ui/FadeIn'
 import { BorderBeam } from '@/components/ui/border-beam'
 import { useLanguage } from '@/lib/language-context'
+import { responsivePhoto } from '@/lib/photo-srcset'
 
 export default function Passions() {
   const { content } = useLanguage()
@@ -70,9 +71,11 @@ export default function Passions() {
                   {b.visual === 'photo' && (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
-                      src={b.src}
+                      {...responsivePhoto(b.src)}
                       alt={b.title}
                       className="h-full w-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                      loading="lazy"
+                      decoding="async"
                     />
                   )}
                   {b.visual === 'icon' && (
@@ -83,7 +86,7 @@ export default function Passions() {
                 </div>
 
                 {/* Corps */}
-                <div className="flex flex-1 flex-col gap-3 p-8">
+                <div className="flex flex-1 flex-col gap-3 p-6 md:p-8">
                   <span className="font-mono text-[11px] tracking-[.2em] uppercase text-accent">
                     {b.num}
                   </span>

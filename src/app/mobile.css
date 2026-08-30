@@ -1,0 +1,81 @@
+/* ══════════════════════════════════════════════════════════════════════════
+ * mobile.css — Optimisations réservées au mobile.
+ *
+ * RÈGLE ABSOLUE DE CE FICHIER :
+ * tout ce qui est écrit ici vit à l'intérieur d'une media query
+ * `max-width: 767px` (ou d'une requête de capacité tactile). Le rendu
+ * desktop / tablette large est donc rigoureusement identique à avant.
+ *
+ * Ce fichier est chargé APRÈS globals.css (voir layout.tsx) afin de pouvoir
+ * surcharger les utilitaires Tailwind (règles hors @layer > règles layered).
+ *
+ * Pour tout annuler : supprimer la ligne `import './mobile.css'` de layout.tsx.
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+/* ──────────────────────────────────────────────────────────────────────────
+ * 1 · Socle — comportements natifs mobiles
+ * ────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  /* iOS gonfle automatiquement la typo en rotation paysage : on l'en empêche,
+     sinon la hiérarchie typographique du site saute. */
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Le flash gris d'iOS au tap casse l'identité (fond crème + accent orange).
+     Les états :active des boutons prennent le relais. */
+  a,
+  button,
+  [role='button'] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Filet de sécurité : aucun mot long (« JAN-CORREIA », « académique. »)
+     ne doit pouvoir dépasser la largeur de l'écran. */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    overflow-wrap: break-word;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+ * 2 · Respiration — les marges pensées pour 1440px étouffent sur 375px
+ * ────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  /* px-7 = 28px de chaque côté, soit 56px perdus sur 375px de large.
+     20px suffisent et rendent ~16px de colonne de texte à chaque section. */
+  .px-7 {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+ * 3 · Lisibilité — la justification crée des « rivières » en colonne étroite
+ * ────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  /* En dessous de ~45 caractères par ligne, le texte justifié produit des
+     espaces inter-mots béants. Le fer à gauche est la seule mise au point
+     typographiquement correcte à cette largeur. La césure reste active. */
+  .text-justify {
+    text-align: left;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+ * 4 · /parcours — le voile radial est calé pour un texte à droite (desktop).
+ *     Sur mobile la carte est pleine largeur : on recentre le voile.
+ * ────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .parcours-scrim {
+    background: radial-gradient(
+      130% 78% at 50% 55%,
+      rgba(243, 237, 224, 0.82) 0%,
+      rgba(243, 237, 224, 0.58) 45%,
+      rgba(243, 237, 224, 0.2) 100%
+    ) !important;
+  }
+}

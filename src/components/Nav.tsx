@@ -4,10 +4,24 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
+import { Briefcase, Compass, GraduationCap, House, Mail } from 'lucide-react'
 
 import { useLanguage } from '@/lib/language-context'
 
 type Pos = { left: number; width: number; opacity: number }
+
+/* Mobile · sous 768px les libellés sont masqués faute de place : la pilule
+ * n'affichait plus que « 00 01 02 03 04 », illisible pour un visiteur.
+ * Une icône par destination rétablit le sens sans élargir la pilule.
+ * Au-delà de 768px, rien ne change : l'icône est masquée (`md:hidden`) et
+ * le couple numéro + libellé reprend exactement sa place d'origine. */
+const NAV_ICONS: Record<string, typeof House> = {
+  top: House,
+  experiences: Briefcase,
+  parcours: GraduationCap,
+  passions: Compass,
+  contact: Mail,
+}
 
 export default function Nav() {
   const pathname = usePathname()
@@ -71,29 +85,43 @@ export default function Nav() {
             '0 8px 28px rgba(0,0,0,.28), 0 2px 8px rgba(0,0,0,.18), inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 50%, transparent)',
         }}
       >
-        {links.map(({ href, num, label }) => (
-          <li
-            key={label}
-            ref={(el) => {
-              tabsRef.current[href] = el
-            }}
-            onMouseEnter={() => moveTo(href)}
-            className="relative z-10"
-          >
-            <Link
-              href={href}
-              className="flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-[10.5px] uppercase text-white mix-blend-difference md:px-4 md:py-2 md:text-[12px] tracking-[.08em]"
+        {links.map(({ href, hash, num, label }) => {
+          const Icon = NAV_ICONS[hash]
+          return (
+            <li
+              key={label}
+              ref={(el) => {
+                tabsRef.current[href] = el
+              }}
+              onMouseEnter={() => moveTo(href)}
+              className="relative z-10"
             >
-              <em className="not-italic text-[9px] tracking-[.12em] opacity-75">{num}</em>
-              <span className="hidden md:inline">{label}</span>
-            </Link>
-          </li>
-        ))}
+              <Link
+                href={href}
+                aria-label={label}
+                className="flex cursor-pointer items-center gap-1.5 px-3.5 py-2.5 text-[10.5px] uppercase text-white mix-blend-difference md:px-4 md:py-2 md:text-[12px] tracking-[.08em]"
+              >
+                {/* Mobile : icône seule — desktop : numéro + libellé (inchangé) */}
+                {Icon && (
+                  <Icon
+                    aria-hidden
+                    className="h-4 w-4 md:hidden"
+                    strokeWidth={1.75}
+                  />
+                )}
+                <em className="not-italic text-[9px] tracking-[.12em] opacity-75 hidden md:inline">
+                  {num}
+                </em>
+                <span className="hidden md:inline">{label}</span>
+              </Link>
+            </li>
+          )
+        })}
 
         <motion.li
           animate={position}
           transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-          className="absolute z-0 h-6 rounded-full md:h-9"
+          className="absolute z-0 h-9 rounded-full"
           style={{ backgroundColor: 'var(--color-accent)' }}
         />
       </ul>
@@ -102,7 +130,7 @@ export default function Nav() {
         type="button"
         onClick={toggleLang}
         aria-label={lang === 'fr' ? 'Switch to English' : 'Passer en français'}
-        className="cursor-pointer rounded-full px-3 py-1.5 md:px-4 md:py-2 text-[10.5px] md:text-[12px] font-mono uppercase tracking-[.08em] text-white/70 hover:text-white backdrop-blur-xl transition-colors duration-200"
+        className="cursor-pointer rounded-full px-3.5 py-2.5 md:px-4 md:py-2 text-[10.5px] md:text-[12px] font-mono uppercase tracking-[.08em] text-white/70 hover:text-white backdrop-blur-xl transition-colors duration-200"
         style={{
           backgroundColor: 'color-mix(in srgb, var(--color-fg) 78%, transparent)',
           boxShadow:

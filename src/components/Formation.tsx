@@ -46,21 +46,23 @@ export default function Formation() {
               <Link
                 href={f.href}
                 aria-label={`Voir le détail · ${f.name}`}
-                className={`flex items-center gap-6 md:gap-10 py-7 transition-colors duration-200 hover:bg-bg2/50 rounded-xl px-2 -mx-2 cursor-pointer group
+                className={`flex flex-wrap md:flex-nowrap items-center gap-x-4 gap-y-2 md:gap-10 py-7 transition-colors duration-200 hover:bg-bg2/50 rounded-xl px-2 -mx-2 cursor-pointer group
                   ${i < formations.length - 1 ? 'border-b border-[rgba(25,20,13,.08)]' : ''}`}
               >
-                <span className="font-mono text-[11px] tracking-[.1em] uppercase text-[var(--fg3)] min-w-[100px] shrink-0">
+                <span className="font-mono text-[11px] tracking-[.1em] uppercase text-[var(--fg3)] basis-full md:basis-auto min-w-0 md:min-w-[100px] shrink-0">
                   {f.years}
                 </span>
-                <div className="w-16 shrink-0 flex items-center justify-center">
+                <div className="w-12 md:w-16 shrink-0 flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={f.logo}
                     alt={f.name}
-                    className="h-10 w-auto max-w-[64px] object-contain mix-blend-multiply"
+                    className="h-9 md:h-10 w-auto max-w-[48px] md:max-w-[64px] object-contain mix-blend-multiply"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <p className="font-bold text-[clamp(15px,1.3vw,18px)] leading-tight mb-1">{f.name}</p>
                   <p className="text-[13px] text-[var(--fg2)]">{f.detail}</p>
                 </div>

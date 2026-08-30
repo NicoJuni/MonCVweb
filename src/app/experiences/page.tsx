@@ -8,10 +8,31 @@ import { FadeIn } from '@/components/ui/FadeIn'
 import { BrandThemeProvider, useBrandTheme } from '@/components/BrandThemeProvider'
 import type { BrandKey } from '@/lib/brand-themes'
 import { useLanguage } from '@/lib/language-context'
+import { responsivePhoto } from '@/lib/photo-srcset'
 import type { PageExperience } from '@/lib/content'
 
 function useExperiencesContent() {
   return useLanguage().content.pages.experiences
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// useCoarsePointer · vrai sur un appareil sans survol (doigt).
+// Sert uniquement à choisir le déclencheur du Brand Takeover : survol sur
+// desktop (inchangé), position de lecture sur mobile.
+// ────────────────────────────────────────────────────────────────────────────
+
+function useCoarsePointer() {
+  const [coarse, setCoarse] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: none)')
+    const sync = () => setCoarse(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
+
+  return coarse
 }
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -92,9 +113,10 @@ function PageHeader() {
               <div className="relative h-[68px] w-[68px] md:h-[84px] md:w-[84px] rounded-full overflow-hidden border border-[color:var(--line)] shadow-brand">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={c.personPhoto}
+                  {...responsivePhoto(c.personPhoto)}
                   alt={c.personName}
                   className="h-full w-full object-cover"
+                  decoding="async"
                 />
               </div>
             </FadeIn>
@@ -118,7 +140,7 @@ function PageHeader() {
         </div>
 
         <FadeIn delay={0.16}>
-          <h1 className="mt-12 md:mt-16 font-display uppercase leading-[.92] tracking-[-0.028em] text-[clamp(48px,7vw,108px)]">
+          <h1 className="mt-12 md:mt-16 font-display uppercase leading-[.92] tracking-[-0.028em] text-[clamp(34px,7vw,108px)]">
             {c.headingLine1}<br />
             <span className="text-accent">{c.headingLine2}</span>
           </h1>
@@ -145,13 +167,47 @@ function ExperienceBlock({ exp, index, total }: { exp: PageExperience; index: nu
   const progress = useTransform(scrollYProgress, [0.1, 0.85], [0, 1])
   const { setBrand, hoveredBrand } = useBrandTheme()
   const isActive = hoveredBrand === exp.brandKey
+  const coarsePointer = useCoarsePointer()
+  const ownsBrand = useRef(false)
+
+  // Mobile · au doigt, `pointerenter` / `pointerleave` se déclenchent à chaque
+  // geste de défilement : l'univers de marque clignotait. On le pilote donc à
+  // la position de lecture — la marque s'installe quand le bloc occupe le
+  // centre de l'écran, et rend la main quand on remonte au-dessus de lui.
+  // Sur desktop cet effet est inactif : le survol reste seul maître.
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!coarsePointer || !el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          ownsBrand.current = true
+          setBrand(exp.brandKey)
+        } else if (ownsBrand.current) {
+          ownsBrand.current = false
+          // En descendant, c'est le bloc suivant qui reprend la main : on ne
+          // repasse au thème par défaut que si l'on est remonté au-dessus.
+          if (entry.boundingClientRect.top > 0) setBrand(null)
+        }
+      },
+      // Bande de lecture = les 10 % centraux du viewport.
+      { rootMargin: '-45% 0px -45% 0px' },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [coarsePointer, exp.brandKey, setBrand])
 
   return (
     <section
       ref={sectionRef}
       id={exp.id}
-      onPointerEnter={() => setBrand(exp.brandKey)}
-      onPointerLeave={() => setBrand(null)}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== 'touch') setBrand(exp.brandKey)
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== 'touch') setBrand(null)
+      }}
       onFocus={() => setBrand(exp.brandKey)}
       onBlur={() => setBrand(null)}
       data-active={isActive ? 'true' : 'false'}
@@ -183,6 +239,8 @@ function ExperienceBlock({ exp, index, total }: { exp: PageExperience; index: nu
                 src={exp.logo}
                 alt={exp.company}
                 className="h-10 w-10 md:h-11 md:w-11 object-contain mix-blend-multiply"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="min-w-0">
@@ -208,17 +266,17 @@ function ExperienceBlock({ exp, index, total }: { exp: PageExperience; index: nu
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-3 gap-3 mb-7">
+          <div className="grid grid-cols-3 gap-2 md:gap-3 mb-7">
             {exp.stats.map((s) => (
               <div
                 key={s.label}
                 data-stat-card
-                className="p-4 rounded-2xl bg-[var(--card)] border border-[color:var(--line)] backdrop-blur-md"
+                className="p-3 md:p-4 rounded-2xl bg-[var(--card)] border border-[color:var(--line)] backdrop-blur-md"
               >
                 <p
                   className="font-display leading-none mb-2 text-accent"
                   style={{
-                    fontSize: 'clamp(24px, 2.2vw, 34px)',
+                    fontSize: 'clamp(21px, 2.2vw, 34px)',
                     fontWeight: 800,
                     letterSpacing: '-0.02em',
                   }}
@@ -276,7 +334,7 @@ function ExperienceBlock({ exp, index, total }: { exp: PageExperience; index: nu
           <div className="flex flex-col gap-3">
             {exp.highlights.map((h, i) => (
               <FadeIn key={h.title} delay={i * 0.05}>
-                <div className="group p-6 md:p-7 rounded-[18px] bg-[var(--card)] border border-[color:var(--line)] backdrop-blur-sm hover:border-[color:var(--color-fg)]/30 hover:-translate-y-0.5 hover:shadow-brand-md transition-all duration-300">
+                <div className="group p-5 md:p-7 rounded-[18px] bg-[var(--card)] border border-[color:var(--line)] backdrop-blur-sm hover:border-[color:var(--color-fg)]/30 hover:-translate-y-0.5 hover:shadow-brand-md transition-all duration-300">
                   <div className="flex items-baseline gap-4 mb-2">
                     <span className="font-mono text-[10px] tracking-[.14em] uppercase text-accent shrink-0">
                       {String(i + 1).padStart(2, '0')}
@@ -313,8 +371,27 @@ function ExperienceBlock({ exp, index, total }: { exp: PageExperience; index: nu
 function PageFooter() {
   const c = useExperiencesContent()
   const f = c.footer
+  const { setBrand } = useBrandTheme()
+  const coarsePointer = useCoarsePointer()
+  const ref = useRef<HTMLElement>(null)
+
+  // Mobile · symétrique du déclencheur des blocs : arrivé au pied de page,
+  // on retrouve l'identité du portfolio plutôt que la dernière marque vue.
+  useEffect(() => {
+    const el = ref.current
+    if (!coarsePointer || !el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setBrand(null)
+      },
+      { rootMargin: '-30% 0px 0px 0px' },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [coarsePointer, setBrand])
+
   return (
-    <section className="section-border px-7 py-[clamp(80px,9vw,140px)]">
+    <section ref={ref} className="section-border px-7 py-[clamp(80px,9vw,140px)]">
       <div className="max-w-[1100px] mx-auto text-center">
         <FadeIn>
           <p className="font-mono text-[11px] tracking-[.14em] uppercase text-[var(--fg3)] mb-5">

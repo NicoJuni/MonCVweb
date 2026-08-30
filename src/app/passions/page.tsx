@@ -14,6 +14,7 @@ import { BorderBeam } from '@/components/ui/border-beam'
 import { A } from '@/lib/content'
 import type { Destination, Speed, SportItem } from '@/lib/content'
 import { useLanguage } from '@/lib/language-context'
+import { responsivePhoto } from '@/lib/photo-srcset'
 
 function usePassionsContent() {
   return useLanguage().content.pages.passions
@@ -122,7 +123,7 @@ function VoyageIntro({ d }: { d: Destination }) {
         <p className="font-mono text-[11px] tracking-[.26em] uppercase text-[var(--fg3)]">
           {d.idx} / 03 · {d.year} — {d.cities}
         </p>
-        <h3 className="mt-5 font-display uppercase leading-[.8] tracking-[-0.04em] text-[clamp(56px,10vw,160px)]">
+        <h3 className="mt-5 font-display uppercase leading-[.8] tracking-[-0.04em] text-[clamp(38px,10vw,160px)]">
           {d.name}
         </h3>
         <div className="mt-7 h-px w-16 bg-accent" />
@@ -160,7 +161,7 @@ function VoyagePhoto({
       <div className="relative h-full overflow-hidden rounded-[8px] bg-bg2 shadow-brand-lg ring-1 ring-fg/10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={src}
+          {...responsivePhoto(src)}
           alt=""
           decoding="async"
           draggable={false}
@@ -226,7 +227,7 @@ function VoyagesSection() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1, ease: EASE }}
-          className="pointer-events-none absolute left-8 top-10 z-30 md:left-16"
+          className="pointer-events-none absolute left-5 top-20 z-30 md:left-16 md:top-10"
         >
           <p className="font-mono text-[11px] tracking-[.28em] uppercase text-[var(--fg3)]">
             {c.voyagesSectionLabel}
@@ -315,13 +316,15 @@ function SportCard({
             au survol (léger zoom/décalage pour dévoiler les zones masquées) */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <motion.img
-          src={item.src}
+          {...responsivePhoto(item.src)}
           alt={lang === 'fr' ? `${item.title} — photographie de Nicolas Jan-Correia` : `${item.title} — photograph by Nicolas Jan-Correia`}
           draggable={false}
           initial={false}
           whileHover={{ scale: 1.08, y: '-2.5%' }}
           transition={{ duration: 0.85, ease: EASE }}
           style={{ objectPosition: item.pos }}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full select-none object-cover grayscale-[0.65] contrast-[1.05]
                      transition-[filter] duration-[500ms] ease-out
                      will-change-transform group-hover:grayscale-0"
@@ -862,6 +865,7 @@ function InteractiveGlobe() {
     canvas.addEventListener('pointerdown', onDown)
     window.addEventListener('pointermove', onMove)
     window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onUp)
 
     return () => {
       cancelAnimationFrame(raf)
@@ -869,6 +873,7 @@ function InteractiveGlobe() {
       canvas.removeEventListener('pointerdown', onDown)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
     }
   }, [])
 
@@ -895,7 +900,7 @@ function InteractiveGlobe() {
       >
         <canvas
           ref={canvasRef}
-          className="h-full w-full cursor-grab touch-none select-none rounded-full"
+          className="h-full w-full cursor-grab touch-pan-y select-none rounded-full md:touch-none"
         />
       </div>
     </div>
@@ -999,9 +1004,10 @@ export default function PassionsPage() {
                   {/* Photos locales uniquement — aucune image IA / web */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={src}
+                    {...responsivePhoto(src)}
                     alt=""
                     draggable={false}
+                    decoding="async"
                     className="w-full h-full object-cover select-none"
                   />
                 </div>

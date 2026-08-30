@@ -23,7 +23,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="min-h-screen flex flex-col justify-center px-10 md:px-20 pt-20 pb-20"
+      className="min-h-screen flex flex-col justify-center px-6 md:px-20 pt-20 pb-20"
     >
       <motion.div
         variants={container}
@@ -43,7 +43,7 @@ export default function Hero() {
         {/* Display name */}
         <motion.div
           variants={item}
-          className="font-display uppercase leading-[.95] text-[clamp(52px,7.5vw,112px)] select-none tracking-[-0.028em]"
+          className="font-display uppercase leading-[.95] text-[clamp(40px,7.5vw,112px)] select-none tracking-[-0.028em]"
         >
           <div>{c.firstName}</div>
           <div className="text-accent">{c.lastName}</div>
@@ -69,10 +69,10 @@ export default function Hero() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3 flex-shrink-0">
+          <div className="flex flex-wrap gap-3 flex-shrink-0 w-full sm:w-auto">
             <Link
               href="#experiences"
-              className="relative group inline-flex items-center gap-2 px-7 py-3.5 bg-fg text-bg font-mono text-[11px] tracking-[.1em] uppercase rounded-full border border-transparent
+              className="relative group inline-flex w-full sm:w-auto justify-center items-center gap-2 px-7 py-3.5 bg-fg text-bg font-mono text-[11px] tracking-[.1em] uppercase rounded-full border border-transparent
                          hover:-translate-y-0.5 hover:bg-accent hover:border-fg/30 active:scale-95 transition-all duration-200"
             >
               <span aria-hidden className="pointer-events-none absolute inset-x-0 top-px h-px w-3/4 mx-auto bg-gradient-to-r from-transparent via-white to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out" />
@@ -81,7 +81,7 @@ export default function Hero() {
             </Link>
             <Link
               href="#contact"
-              className="relative group inline-flex items-center gap-2 px-7 py-3.5 bg-accent/[.04] text-fg font-mono text-[11px] tracking-[.1em] uppercase
+              className="relative group inline-flex w-full sm:w-auto justify-center items-center gap-2 px-7 py-3.5 bg-accent/[.04] text-fg font-mono text-[11px] tracking-[.1em] uppercase
                          border border-accent/20 rounded-full
                          hover:bg-accent/[.0] hover:border-accent/40 active:scale-95 transition-all duration-300"
             >
@@ -93,7 +93,7 @@ export default function Hero() {
               href="/assets/Resume_Nicolas_Jan_Correia_2026.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="relative group inline-flex items-center gap-2 px-7 py-3.5 bg-accent/[.04] text-fg font-mono text-[11px] tracking-[.1em] uppercase
+              className="relative group inline-flex w-full sm:w-auto justify-center items-center gap-2 px-7 py-3.5 bg-accent/[.04] text-fg font-mono text-[11px] tracking-[.1em] uppercase
                          border border-accent/20 rounded-full
                          hover:bg-accent/[.0] hover:border-accent/40 active:scale-95 transition-all duration-300"
             >
