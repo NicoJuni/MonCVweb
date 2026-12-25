@@ -67,6 +67,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .petit #tete nav a{font:600 min(12.4vw,8.6vh)/1.05 Clash;letter-spacing:-.02em;padding:.08em 0;text-decoration-thickness:.07em}
 .petit #tete .langue{margin:.5em 0 0;font-size:min(7vw,5vh)!important}
 
+#haltes{position:absolute;top:0;left:0;width:0;pointer-events:none}#haltes i{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}#haltes .fort{scroll-snap-stop:always}#haltes .quitte{scroll-snap-align:none}.sonde{position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
+@media (pointer:coarse) and (prefers-reduced-motion:no-preference){html.js.lire{scroll-snap-type:y proximity}html.js.scene{scroll-snap-type:y mandatory}}
 .page{position:relative;z-index:1;transition:opacity .28s}.page.part{opacity:0}
 .colle{position:sticky;top:0;height:calc(100vh - var(--bb));height:calc(100svh - var(--bb));overflow:clip}
 section{position:relative}
@@ -85,7 +87,7 @@ section{position:relative}
 .ouv h1{position:absolute;inset:var(--hh) 0 0;font:900 8.6vw/.88 Mattone;letter-spacing:-.05em}
 .ouv h1 span{position:absolute;will-change:transform}
 .ouv .g{right:59.4vw;top:3.5vh}.ouv .d{left:59.4vw;bottom:4.5vh}
-.petit .ouv h1{font-size:14.6vw}.petit .ouv .g{right:auto;left:var(--m);top:4vh}.petit .ouv .d{left:auto;right:var(--m);bottom:9vh;text-align:right}
+.petit .ouv{height:260vh}.petit .villes{height:500vh}.petit .ouv h1{font-size:14.6vw}.petit .ouv .g{right:auto;left:var(--m);top:4vh}.petit .ouv .d{left:auto;right:var(--m);bottom:9vh;text-align:right}
 .ouv-mot{position:absolute;left:var(--m);bottom:5vh;max-width:9.5em;font:600 clamp(44px,7.6vw,132px)/.95 Clash;letter-spacing:-.02em;color:#fff;opacity:0}
 
 /* la présentation : la fenêtre passe d'un mot à l'autre */

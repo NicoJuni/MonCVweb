@@ -2,6 +2,7 @@
 const calme = matchMedia('(prefers-reduced-motion:reduce)').matches, BASE = document.documentElement.dataset.base || '';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const borne = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t;
+const tactile = matchMedia('(pointer:coarse)').matches;
 const doux = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2, sort = t => 1 - (1 - t) ** 4;
 const petit = () => innerWidth < 760 || innerWidth / innerHeight < .85;
 var page = null;
@@ -93,7 +94,8 @@ const Bande = {
   },
 
   image(t) {
-    const cible = scrollY; this.y = calme || Math.abs(cible - this.y) > innerHeight * 3 ? cible : mix(this.y, cible, .2); if (Math.abs(cible - this.y) < .3) this.y = cible;
+    const cible = scrollY, dt = Math.min(50, t - (this.t || t - 16)), suivi = 1 - Math.exp(-dt / (tactile ? 115 : 75)); this.t = t; // la même souplesse sur tous les écrans, un peu plus lente au doigt
+    this.y = calme || Math.abs(cible - this.y) > innerHeight * 3 ? cible : mix(this.y, cible, suivi); if (Math.abs(cible - this.y) < .3) this.y = cible;
     if (this.force) { const F = this.force, p = borne((t - F.t0) / F.d), q = doux(p); this.rendre({ b: F.de.map((v, j) => mix(v, F.a[j], q)), a: F.i0, z: F.i1 == F.i0 ? null : F.i1, p: F.glisse ? q : 1, v: mix(F.v0, F.v1, q), f: F.f0, g: F.f1, q }); if (p >= 1) { const f = F.fin; if (!F.tenir) this.force = null; if (f) { F.fin = null; f() } } return }
     const e = this.etat(this.y); this.rendre(this.dernier = this.survol ? { ...e, ...this.survol(e) } : e)
   },

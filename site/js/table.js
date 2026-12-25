@@ -14,11 +14,12 @@ const Table = {
     el.addEventListener('pointermove', e => {
       if (e.pointerType == 'mouse') { this.penche.cx = e.clientX / innerWidth - .5; this.penche.cy = e.clientY / innerHeight - .5 }
       if (!g || e.pointerId != g.id) return; if (!bouge && Math.hypot(e.clientX - g.x0, e.clientY - g.y0) < 7) return;
+      if (!bouge && e.pointerType == 'touch' && Math.abs(e.clientY - g.y0) > Math.abs(e.clientX - g.x0)) { g = null; return } // un doigt qui monte ou descend fait défiler, il n'attrape rien
       if (!bouge) { bouge = true; el.setPointerCapture(e.pointerId); el.classList.add('prise'); if (g.o) g.o.z = ++this.ordre; g.x = e.clientX; g.y = e.clientY; g.t = performance.now(); return }
       const t = performance.now(), dt = Math.max(4, t - g.t), z = this.cam.z, mx = (e.clientX - g.x) / z, my = (e.clientY - g.y) / z; g.x = e.clientX; g.y = e.clientY; g.t = t;
       const o = g.o || this.off, k = g.o ? 1 : -1; o.tenu = true; if (g.o) { o.dx += mx; o.dy += my; o.dr += borne(mx * z * .06, -2, 2) } else { o.x -= mx; o.y -= my } o.vx = mix(o.vx, k * mx / dt, .4); o.vy = mix(o.vy, k * my / dt, .4)
     });
-    const fin = () => { if (!g) return; const o = g.o || this.off; o.tenu = false; if (performance.now() - g.t > 90) o.vx = o.vy = 0; if (g.o) g.o.vr = borne(g.o.vx * 2.4, -4, 4); g = null; el.classList.remove('prise') };
+    const fin = e => { if (!g) return; const annule = e.type == 'pointercancel'; const o = g.o || this.off; o.tenu = false; if (annule || performance.now() - g.t > 90) o.vx = o.vy = 0; if (g.o) g.o.vr = borne(g.o.vx * 2.4, -4, 4); g = null; el.classList.remove('prise') };
     el.addEventListener('pointerup', fin); el.addEventListener('pointercancel', fin);
     el.addEventListener('click', e => { const b = e.target.closest('button'); if (bouge) { bouge = false; return } if (!b) return; const i = +b.dataset.i; i == this.foyer && this.net > .8 ? this.ouvrir(i, b) : this.voler(i) });
     el.addEventListener('focusin', e => { const b = e.target.closest('button'); if (b && b.matches(':focus-visible') && +b.dataset.i != this.foyer) this.voler(+b.dataset.i) });
@@ -51,7 +52,7 @@ const Table = {
   chemin(u) { const n = this.pas.length - 1, i = Math.min(n - 1, Math.floor(u)), q = doux(borne((u - i - .2) / .6)), a = this.lieu(i), b = this.lieu(i + 1), deux = this.pas[i].o && this.pas[i + 1].o, d = Math.min(1, Math.hypot(a.x - b.x, a.y - b.y) / this.u), recul = i > 1 ? 1 - (deux ? .4 : .22) * d * Math.sin(Math.PI * q) : 1; return { x: mix(a.x, b.x, q), y: mix(a.y, b.y, q), z: mix(a.z, b.z, q) * recul } },
 
   arriver() { this.t0 = performance.now() + 420; this.off.x = this.off.y = 0; this.vol = null },
-  aller(k) { if (!this.S) return; k = borne(k, 0, this.pas.length - 1); const y = this.arret(k), p = this.pas[k]; this.vise = p.o ? p.o.i : -1; this.vol = calme ? null : { de: { ...this.cam }, t0: performance.now(), d: 950 }; Object.assign(this.off, { x: 0, y: 0, vx: 0, vy: 0 }); scrollTo(0, y); Bande.y = y },
+  aller(k) { if (!this.S) return; k = borne(k, 0, this.pas.length - 1); const y = this.arret(k), p = this.pas[k]; this.vise = p.o ? p.o.i : -1; this.vol = calme ? null : { de: { ...this.cam }, t0: performance.now(), d: 950 }; Object.assign(this.off, { x: 0, y: 0, vx: 0, vy: 0 }); document.documentElement.classList.remove('scene', 'lire'); scrollTo(0, y); Bande.y = y },
   voler(i, court) { if (court && i == this.foyer) return; this.aller(this.etape(i)) },
   teinte() { if (!this.S) return '#ffffff'; if (this.foyer >= 0) return this.L[this.foyer].c || '#ffffff'; const p = this.pas[Math.round(this.pos)]; return p && p.f && !p.o ? p.f.c : p && p.f ? p.f.c : '#ffffff' },
 
