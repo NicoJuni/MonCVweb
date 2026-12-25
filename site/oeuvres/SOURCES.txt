@@ -7,11 +7,20 @@ Cleveland Museum of Art, licence CC0 (https://www.clevelandart.org/open-access)
   milton      Henri de Toulouse-Lautrec, May Milton, 1895 (1952.10)
   fischer     Paul Fischer, Affiche pour Vilhelm Söborg, vers 1895 (2009.581)
   poker       Félix Vallotton, Le Poker, 1896 (1959.303)
+  hammershoi  Vilhelm Hammershøi, Soleil à Strandgade, vers 1906 (2023.38)
+  bindesboll  Thorvald Bindesbøll, Vase en argent, Copenhague, 1900 (2001.94)
+  chefchaouen Textile brodé, Chefchaouen, XVIIe ou XVIIIe siècle (1918.43)
+  sale        Modèle de broderie, Salé, XIXe siècle (1929.841)
+  ceinture    Fragment de ceinture (hizam), Maroc, XIXe siècle (1918.192)
+
+National Gallery of Art, Washington, licence CC0
+  bellows     George Bellows, Tennis Tournament, 1920 (NGA 61355, via Wikimedia Commons)
 
 The Metropolitan Museum of Art, licence CC0 (https://www.metmuseum.org/art/collection/search/751901)
   inca        Tunique en damier, Empire inca, entre 1400 et 1535 (2017.674)
 
 Wikimedia Commons, domaine public
+  liebermann  Max Liebermann, Joueurs de tennis au bord de la mer, 1901 (fichier « Max Liebermann - Tennisspieler am Meer.jpg »)
   rousseau    Henri Rousseau, Les Joueurs de football, 1908 (fichier « Henri Rousseau - The Football Players.jpg »)
   giersing    Harald Giersing, Joueurs de football, 1917 (fichier « Fodboldspillere. Sofus header..jpg »)
   versacrum   Koloman Moser, Affiche de la XIIIe Sécession, 1902 (fichier « Ver Sacrum V Jahn, XIII Ausstellung.

@@ -25,7 +25,7 @@ Nicolas Jan-Correia
 
 # Le résumé que montrent Google et LinkedIn quand on partage le lien.
 @description
-Étudiant à Dauphine au master Management des Médias et alternant chez adidas. Mes expériences, mon parcours, mes passions et les images qui m'inspirent.
+Étudiant à Dauphine au master Management des Médias et alternant chez adidas. Mes expériences, mon parcours, mes passions et quelques œuvres que j'aime.
 
 
 [menu]
@@ -57,10 +57,13 @@ Contact
 @accroche
 Un parcours guidé par le sport et les médias.
 
+# Une ligne vide sépare les deux paragraphes.
 # Les mots entre *étoiles* s'allument l'un après l'autre : garde-en quatre.
 # Les trois derniers mènent aux compétences, aux expériences et aux passions.
 @manifeste
-Bonjour, je m'appelle *Nicolas Jan-Correia* et je suis actuellement étudiant à Dauphine au master Management des Médias, en alternance chez adidas. Ce CV web a pour but de présenter *mes compétences*, *mon parcours professionnel* mais aussi *mes passions et hobbies*, afin d'aller un peu plus loin que sur un CV classique !
+Bonjour, je m'appelle *Nicolas Jan-Correia* et je suis actuellement étudiant à Dauphine au master Management des Médias, en alternance chez adidas.
+
+Ce CV web a pour but de présenter *mes compétences*, *mon parcours professionnel* mais aussi *mes passions et hobbies*, afin d'aller un peu plus loin que sur un CV classique !
 
 @experiences-titre
 Un aperçu de mes expériences.
@@ -101,6 +104,10 @@ Capter l'attention
 Comprendre pourquoi on s'arrête sur une image plutôt qu'une autre. Étudier les mécaniques de l'attention, les formats narratifs et les comportements des publics.
 Comportement du consommateur, analyse d'audience, storytelling
 
+Travailler en équipe
+M'adapter aux gens avec qui je travaille et avancer avec eux, même dans des contextes qui bougent.
+Écoute, adaptation, esprit d'équipe
+
 Project Management
 Faire le lien entre différentes équipes et s'assurer qu'un projet avance au bon rythme.
 Travail transverse, coordination d'équipe, gestion de projet
@@ -132,7 +139,7 @@ Raconter
 Le concours Au Micro, le JDE de l'ESSEC : raconter le sport et la culture, tenir un angle, défendre une idée. J'ai toujours aimé écrire et raconter des histoires.
 
 Regarder
-Depuis que je m'intéresse au design graphique, je garde les images sur lesquelles je m'arrête et j'essaie de comprendre pourquoi elles me parlent.
+J'ai toujours aimé m'intéresser à l'art dans sa globalité. J'ai donc gardé pour la fin quelques œuvres qui rejoignent mes passions et mes expériences.
 
 
 [contact]
@@ -319,6 +326,10 @@ Ce que j'en retire : une immersion passionnante au sein d'une entreprise qui nou
 
 @nom
 M6
+
+# Le nom écrit dans la bande de l'accueil (facultatif : sans lui, c'est @nom).
+@bandeau
+M6 PUBLICITÉ
 
 @annee
 2024
@@ -684,27 +695,38 @@ Ce que j'aime
 regarder
 
 @intro
-Aucune de ces images n'est de moi ! Depuis que j'ai commencé à m'intéresser au design graphique, je mets de côté celles sur lesquelles je m'arrête et j'essaie de comprendre pourquoi elles me parlent. En les rassemblant, j'ai remarqué qu'elles ramenaient presque toutes aux mêmes sujets que le reste de ce site.
+J'ai toujours aimé m'intéresser à l'art dans sa globalité, sans être un expert pour autant. Je profite donc de la fin de ce site pour faire défiler quelques œuvres qui rejoignent mes passions et mes expériences. Aucune n'est de moi !
 
-# Un bloc par famille : le grand mot, pourquoi ça me parle, puis le lien.
+# Un bloc par famille : le grand mot, une phrase, puis le lien.
 @football
 Football
-C'est à travers le foot, et l'OL en particulier, que j'ai appris à aimer le sport. Forcément, je m'arrête dès qu'un peintre essaie de faire tenir un match dans un cadre.
+Quelques footballeurs vus par des peintres, et une tunique inca qui aurait fait un très beau maillot.
 Voir ma passion pour le sport
+
+@tennis
+Tennis
+Du tennis sur gazon et au bord de la mer, loin de la terre battue de Roland-Garros.
+Voir mon expérience à Roland-Garros
 
 @japon
 Japon
-Depuis mon voyage, je cherche dans ces estampes le même sentiment : réapprendre à regarder les choses avec des yeux neufs.
+Depuis mon voyage, je prends encore plus de plaisir à regarder des estampes japonaises.
 Voir mon voyage au Japon
 
-@affiches
-Affiches
-Comprendre pourquoi on s'arrête sur une image plutôt qu'une autre, c'est ce qui me plaît dans mon métier. Une affiche n'a que quelques secondes pour y arriver.
-Voir mes compétences
+@danemark
+Danemark
+Un peu de l'art de vivre danois que j'ai découvert pendant mon semestre à Copenhague.
+Voir mon semestre à Copenhague
 
-@contraste
-Contraste
-C'est la première chose que j'ai apprise en suivant des formations de design, et depuis je le vois partout : du noir contre du blanc, un vide contre un plein.
+@maroc
+Maroc
+Des textiles marocains, dont un de Chefchaouen et un de Salé, juste en face de Rabat où j'ai étudié.
+Voir mon voyage au Maroc
+
+@medias
+Médias
+Des affiches et une gravure, du temps où tout passait par le papier. Mon stage chez M6 est arrivé un peu après !
+Voir mon stage chez M6
 
 @merci-titre
 Merci d'avoir
@@ -729,20 +751,31 @@ On se parle ?
 rousseau = Henri Rousseau, 1908
 giersing = Harald Giersing, 1917
 malevitch = Kazimir Malevitch, 1915
+inca = Empire inca, entre 1400 et 1535
+
+@tennis
+bellows = George Bellows, 1920
+liebermann = Max Liebermann, 1901
 
 @japon
 averse = Utagawa Hiroshige, 1857
 raijin = Kamisaka Sekka, 1909
 ryogoku = Utagawa Hiroshige, 1858
 
-@affiches
-milton = Henri de Toulouse-Lautrec, 1895
+@danemark
+hammershoi = Vilhelm Hammershøi, vers 1906
+bindesboll = Thorvald Bindesbøll, 1900
 fischer = Paul Fischer, vers 1895
-versacrum = Koloman Moser, 1902
 
-@contraste
+@maroc
+chefchaouen = Chefchaouen, XVIIe ou XVIIIe siècle
+sale = Salé, XIXe siècle
+ceinture = Maroc, XIXe siècle
+
+@medias
+milton = Henri de Toulouse-Lautrec, 1895
+versacrum = Koloman Moser, 1902
 poker = Félix Vallotton, 1896
-inca = Empire inca, entre 1400 et 1535
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -800,6 +833,9 @@ suisse-trophees = Séminaire en Suisse avec la chaire Sport
 
 # Les petits mots des boutons.
 [boutons]
+
+@logos
+Entreprises et écoles
 
 @menu
 Menu

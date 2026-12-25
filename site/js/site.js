@@ -13,7 +13,7 @@ const veille = new IntersectionObserver(L => L.forEach(o => { // les photos d'un
 
 function preparer() {
   oeil.disconnect(); veille.disconnect(); tifo = null; tifoJoue = false; Bande.survol = null;
-  const T = (c) => $$(c, page); E = { raies: T('.raies a'), villes: T('.ville'), coupes: T('.coupes a'), fig: T('.tunnel figure'), fac: T('.facades figure'), marches: T('.pente figure'), cri: T('.cri i'), traces: $('.traces', page), bloc: $('.m-bloc', page), blanc: $('.m-blanc', page), noir: $('.m-noir', page), voir: $('.s-blanc', page) };
+  const T = (c) => $$(c, page); E = { raies: T('.raies a'), rangs: T('.p-rang'), villes: T('.ville'), coupes: T('.coupes a'), fig: T('.tunnel figure'), fac: T('.facades figure'), marches: T('.pente figure'), cri: T('.cri i'), traces: $('.traces', page), bloc: $('.m-bloc', page), blanc: $('.m-blanc', page), noir: $('.m-noir', page), voir: $('.s-blanc', page) };
   if (E.voir) E.pas = T('.s-pas').map((c, i) => ({ L: [$$('.s-l', c), $$('.s-l', E.voir.children[i])], t: $('.s-texte', c), h: [$('h2,h3', c), E.voir.children[i]] }));
   T('.gros,.m2 h3,.e2 h3,.journal>h2,.cols h3,.lieu .cle,.terre h2').forEach(h => { enMots(h, (m, n) => `<span class="mot"><i style="--n:${n}">${m}</i></span>`); oeil.observe(h) });
   if (E.noir) { enMots(E.noir, m => `<span class="w">${m}</span>`); E.w = $$('.w', E.noir); E.rang = [0, 1, 2, 3].map(k => { const f = $$('.f' + k + ' .w', E.noir); return E.w.indexOf(f.at(-1)) }); E.traits = [1, 2, 3].map(k => $('.f' + k, E.noir)) }
@@ -56,7 +56,7 @@ function ajuster() {
   for (const b of $$('.raies b', page)) { b.style.fontSize = '100px'; const z = P ? b.offsetWidth : b.offsetHeight, a = b.parentElement, dispo = P ? W - 36 : a.offsetHeight - 40; b.style.fontSize = Math.min(dispo / z * 100, P ? a.offsetHeight * .74 : W / 5 * .84) + 'px' }
   for (const v of $$('.v-nom', page)) { v.style.fontSize = '100px'; v.style.fontSize = Math.min((W - 2 * m) / v.offsetWidth * 100, H * (P ? .17 : bas ? .27 : .4)) + 'px' }
   if (E.voir) { // les mots géants des compétences, tous de la même taille
-    const L = E.pas.slice(1).flatMap(c => c.L[0]), T = E.pas.slice(1).flatMap(c => c.h); T.forEach(h => h.style.fontSize = '100px'); const max = Math.max(...L.map(l => l.offsetWidth)), f = Math.min((W - 2 * m) / max * 100, H * (P ? .15 : bas ? .2 : .29)); T.forEach(h => h.style.fontSize = f + 'px')
+    const L = E.pas.slice(1).flatMap(c => c.L[0]), T = E.pas.slice(1).flatMap(c => c.h); T.forEach(h => h.style.fontSize = '100px'); const max = Math.max(...L.map(l => l.offsetWidth)), f = Math.min((W - 2 * m) / max * 100, H * (P ? .13 : bas ? .17 : .2)); T.forEach(h => h.style.fontSize = f + 'px')
   }
   for (const u of $$('.chiffres', page)) { const L = $$('li', u), B = $$('b', u); B.forEach(b => b.style.fontSize = ''); for (let n = 0; n < 12 && L.some(l => l.scrollWidth > l.clientWidth + 1 || l.lastElementChild.offsetWidth < 90); n++) B.forEach(b => b.style.fontSize = parseFloat(getComputedStyle(b).fontSize) * .95 + 'px') }
   if (E.bloc) { const F = $$('.f', E.noir), dispo = E.bloc.parentElement.clientHeight - 56 - H * (P ? .06 : .05); let f = W * (P ? .092 : .062); do { f *= .975; E.bloc.style.fontSize = f + 'px' } while (f > 13 && (E.bloc.offsetHeight > dispo || F.some(x => x.offsetWidth > W - 1.6 * m))) }
@@ -64,7 +64,7 @@ function ajuster() {
 const place = e => { const r = e.getBoundingClientRect(); return { el: e, t: r.top + scrollY, h: r.height } };
 function mesurer() {
   if (!page) return; for (const l of $$('.l,.chiffres li', page)) l.style.transform = ''; if (tifo) tifo.pret = tifo.pret; ajuster(); const Q = { ...S }; S = {};
-  for (const c of ['ouv', 'manif', 'raies', 'villes', 'savoirs', 'coupes', 'contact', 'trainee', 'terre', 'tunnel', 'quai', 'escalier', 'court', 'but', 'mur']) { const s = $('.' + c, page); if (s) S[c] = place(s) }
+  for (const c of ['ouv', 'manif', 'raies', 'villes', 'panneau', 'savoirs', 'coupes', 'contact', 'trainee', 'terre', 'tunnel', 'quai', 'escalier', 'court', 'but', 'mur']) { const s = $('.' + c, page); if (s) S[c] = place(s) }
   zones = $$('[data-f]', page).map(s => ({ ...place(s), f: s.dataset.f, e: s.dataset.e })); globes = $$('[data-g]', page).map(s => { const p = place(s); return { y: p.t + Math.max(0, p.h - innerHeight) / 2, i: +s.dataset.g } });
   S.noms = $$('.m1', page).map(e => ({ ...place(e), plan: e.parentElement.className.match(/plan-(\w)/)[1], L: $$('.l', e) })); S.chiffres = $$('.chiffres li', page).map((e, i) => ({ ...place(e), i }));
   S.legendes = $$('.e2', page).map(e => ({ ...place(e), l: $('.e-lieu', e) }));
@@ -87,6 +87,7 @@ function scenes(y, t) {
   }
   if (vu(s = S.raies, y)) { const p = borne((y + H - s.t) / H); E.raies.forEach((r, i) => { const q = calme ? 1 : sort(borne((p - i * .07) / .72)); r.style.transform = q >= 1 ? 'none' : P ? `translateX(${(1 - q) * (i % 2 ? -100 : 100)}%)` : `translateY(${(1 - q) * 100}%)` }) }
   if (vu(s = S.villes, y)) { const p = av(s, y), i = y < s.t - H * .5 ? -1 : p < .22 ? 0 : p < .5 ? 1 : p < .78 ? 2 : 3; E.villes.forEach((v, j) => { v.classList.toggle('la', j == i); v.classList.toggle('fini', j < i) }); const q = doux(borne((p - .1) / .2)), A = G.etapes; if (A.length) { G.lon = mix(A[0][0] - 6, A[1][0], q) + (calme ? 0 : Math.sin(t / 3000) * 3); G.lat = mix(A[0][1] - 12, A[1][1], q); G.zoom = 1; G.trait = q } }
+  if (vu(s = S.panneau, y) && !calme) { const p = (y + H - s.t) / (s.h + H); E.rangs.forEach((r, i) => r.style.transform = `translate3d(${-W * (P ? .5 : .28) + (i % 2 ? -1 : 1) * (p - .5) * W * (P ? .9 : .5)}px,0,0)`) }
   if (vu(s = S.savoirs, y)) { // les mots passent derrière la fenêtre et s'y inversent
     const n = E.pas.length - 1, a = .07, k = (1 - a) / n, p = av(s, y), i = Math.min(n, Math.floor(p / k + 1e-6)), q = i >= n ? 0 : doux(borne((p - i * k - a) / (k - a))), u = calme ? Math.round(i + q) : i + q, [h, d, b, g] = Bande.boite, o = scrollY < s.t ? s.t - scrollY : Math.min(0, s.t + s.h - H - scrollY);
     E.voir.style.clipPath = `inset(${h / 100 * H - o}px ${d / 100 * W}px ${b / 100 * H + o}px ${g / 100 * W}px)`;

@@ -40,10 +40,14 @@ const ECOLES = {
 const JAPON = ['kyoto-torii', 'tokyo-pagode', 'tokyo-chiens', 'osaka-chateau', 'osaka-namba', 'osaka-rue', 'kyoto-etang', 'kyoto-barque', 'tokyo-parc', 'japon-train', 'tokyo-skytree', 'kyoto-nuit'];
 const COPENHAGUE = [['copenhague-nyhavn', 22], ['copenhague-lego', 9], ['copenhague-rosenborg', 27], ['copenhague-design', 3], ['copenhague-metro', 18], ['roskilde-cathedrale', 8], ['copenhague-toits', 25], ['malmo-hotel-de-ville', 13]];
 const MAROC = ['chefchaouen-ville', 'tanger', 'chefchaouen-pot', 'essaouira', 'marrakech-souk', 'maroc-terrasse', 'chefchaouen-marches'];
-const SAVOIRS = ['copenhague-design', 'copenhague-toits', 'osaka-rue', 'tokyo-chiens', 'copenhague-lego', 'marrakech-souk', 'kyoto-nuit'];
-const FAMILLES = { football: '#0f7a4a', japon: '#1f4fd0', affiches: '#dc3412', contraste: '#000000' };
-const COULEURS = { rousseau: '#5d8f3a', giersing: '#d9a441', malevitch: '#ffffff', averse: '#f2c230', raijin: '#c9a24a', ryogoku: '#16305c', milton: '#1f4fd0', fischer: '#f4b8a5', versacrum: '#b5371f', poker: '#000000', inca: '#e3231b' };
-const LIENS = { football: 'passions/sport', japon: 'passions/voyage', affiches: 'accueil/skills', contraste: '' };
+// une photo pour l'ouverture, puis une par compétence, dans l'ordre des textes
+const SAVOIRS = ['copenhague-design', 'copenhague-lego', 'tokyo-skytree', 'osaka-namba', 'tokyo-chiens', 'japon-train', 'marrakech-souk', 'osaka-rue'];
+const VOILE = { 'tokyo-chiens': .3, 'copenhague-lego': .24, 'osaka-rue': .24 }; // les photos claires, un peu assombries sous le mot
+// le panneau d'interview : le logo, la page où il mène, son nom
+const LOGOS = [['adidas', 'experiences/adidas-kam', 'adidas'], ['essec', 'parcours/essec-cergy', 'ESSEC Business School'], ['sportfive', 'experiences/sportfive', 'Sportfive'], ['dauphine', 'parcours/dauphine-paris', 'Université Paris Dauphine, PSL'], ['m6', 'experiences/m6', 'M6'], ['cbs', 'parcours/cbs-copenhague', 'Copenhagen Business School'], ['roland-garros', 'experiences/roland-garros', 'Roland-Garros'], ['lacoste', 'experiences/roland-garros', 'Lacoste']];
+const FAMILLES = { football: '#0f7a4a', tennis: '#c4511f', japon: '#1f4fd0', danemark: '#c8102e', maroc: '#ffc72c', medias: '#000000' };
+const COULEURS = { rousseau: '#5d8f3a', giersing: '#d9a441', malevitch: '#ffffff', averse: '#f2c230', raijin: '#c9a24a', ryogoku: '#16305c', milton: '#1f4fd0', fischer: '#f4b8a5', versacrum: '#b5371f', poker: '#000000', inca: '#e3231b', bellows: '#1c4a22', liebermann: '#8fb4c9', hammershoi: '#4a4636', bindesboll: '#d9dbde', chefchaouen: '#1e55e0', sale: '#f2b8c0', ceinture: '#0c3b2e' };
+const LIENS = { football: 'passions/sport', tennis: 'experiences/roland-garros', japon: 'passions/voyage', danemark: 'parcours/cbs-copenhague', maroc: 'passions/maroc', medias: 'experiences/m6' };
 
 // ---- lire les textes
 const soucis = [];
@@ -113,10 +117,11 @@ const marque = (v, nom) => v == 'm6' ? nom.replace('6', '<i class="six">6</i>') 
 const corps = {
   accueil(o) {
     const etoiles = brut => { let n = 0; const vers = ['', 'accueil/skills', 'experiences', 'passions']; return blanc => brut.split('*').map((b, i) => { if (i % 2 == 0) return o.t(b); const k = n++, c = `f f${k}`; return blanc || !vers[k] ? `<span class="${c}">${o.t(b)}</span>` : lien(o, vers[k], o.t(b), c) }).join('') };
-    const manif = etoiles(o.brut('accueil', 'manifeste').replace(/\s*\n\s*/g, ' ')); const m = manif(false); const m2 = etoiles(o.brut('accueil', 'manifeste').replace(/\s*\n\s*/g, ' '))(true);
+    const SAUT = ' <span class="air"></span>', MANIF = o.brut('accueil', 'manifeste').replace(/\s*\n\s*\n\s*/g, ' ¶ ').replace(/\s*\n\s*/g, ' ');
+    const manif = etoiles(MANIF); const m = manif(false); const m2 = manif(true).replace(/&#0;/g, '');
     const villes = Object.entries(ECOLES), tenir = .16, saut = (1 - tenir) / (villes.length - 1), pas = villes.flatMap(([, E], i) => [i * saut, i * saut + tenir].map(p => `${p.toFixed(3)}|@.v${i} .v-place|${E.image}|0||${E.forme}`));
     const savoirs = o.blocs('accueil', 'competences'), mots = o.blocs('accueil', 'mots');
-    const arret = .07, ecart = (1 - arret) / savoirs.length, photos = [0, ...savoirs.keys()].map((k, i) => SAVOIRS[(i ? k + 1 : 0) % SAVOIRS.length]), fenetre = b => photos.flatMap((n, i) => [i * ecart, i * ecart + arret].map(p => `${p.toFixed(4)}|${b}|${n}|.2`)).join(';');
+    const arret = .07, ecart = (1 - arret) / savoirs.length, photos = [0, ...savoirs.keys()].map((k, i) => SAVOIRS[(i ? k + 1 : 0) % SAVOIRS.length]), fenetre = b => photos.flatMap((n, i) => [i * ecart, i * ecart + arret].map(p => `${p.toFixed(4)}|${b}|${n}|${VOILE[n] || .1}`)).join(';');
     const couper = t => { const M = t.split(' '); if (t.replace(/&amp;/g, '&').length < 10 || M.length < 2) return [t]; let k = 1, m = 1e9; for (let i = 1; i < M.length; i++) { const d = Math.abs(M.slice(0, i).join(' ').length - M.slice(i).join(' ').length); if (d < m) { m = d; k = i } } return [M.slice(0, k).join(' '), M.slice(k).join(' ')] };
     const enLignes = L => L.map(l => `<span class="s-l">${l}</span>`).join(' '), entete = o.lignes('accueil', 'competences-titre');
     return `
@@ -131,14 +136,14 @@ const corps = {
 
   <section class="manif" id="manifeste" data-f="#ffffff" data-e="#000000"
     data-k="0|0 0 0 0|terrain|.3;.15|@.m-noir .f0|terrain|.12;.24|@.m-noir .f0|terrain|.12;.35|@.m-noir .f1|copenhague-design|.1;.44|@.m-noir .f1|copenhague-design|.1;.55|@.m-noir .f2|lyon-stade|.28;.64|@.m-noir .f2|lyon-stade|.28;.75|@.m-noir .f3|kyoto-torii|.12;.84|@.m-noir .f3|kyoto-torii|.12;1|0 0 0 0|lyon-loge|.45">
-    <div class="colle"><div class="m-bloc"><p class="m-noir">${m}</p><p class="m-blanc" aria-hidden="true">${m2}</p></div></div>
+    <div class="colle"><div class="m-bloc"><p class="m-noir">${m.replace(/ ?¶ ?/g, SAUT)}</p><p class="m-blanc" aria-hidden="true">${m2.replace(/ ?¶ ?/g, SAUT)}</p></div></div>
   </section>
 
   <section class="annonce" id="experiences" data-f="#ffffff" data-e="#000000" data-b="0 0 0 72" data-bm="0 0 62 0" data-i="lyon-loge">
     <h2 class="gros">${o.un('accueil', 'experiences-titre')}</h2>
     <div class="txt">${o.p('accueil', 'experiences-texte')}<p>${lien(o, 'experiences', o.un('accueil', 'experiences-lien'), 'lien')}</p></div>
   </section>
-  <section class="raies" data-f="#ffffff" data-e="#000000" data-b="0 0 0 100" data-bm="0 0 0 100" data-i="lyon-loge" aria-label="${o.un('menu', 'experiences')}">${Object.entries(MARQUES).map(([id, M]) => `<a data-va="experiences/${id}" data-couleur="${M.f}" href="${adresse(o.langue, 'experiences/' + id)}" style="--c:${M.f};--k:${M.e}" aria-label="${o.un(id, 'nom')}, ${o.un(id, 'poste')}"><img src="${base}photos/petites/${M.fond}.webp" alt="" loading="lazy"><b class="v-${M.v}">${marque(M.v, o.un(id, 'nom'))}</b></a>`).join('')}</section>
+  <section class="raies" data-f="#ffffff" data-e="#000000" data-b="0 0 0 100" data-bm="0 0 0 100" data-i="lyon-loge" aria-label="${o.un('menu', 'experiences')}">${Object.entries(MARQUES).map(([id, M]) => `<a data-va="experiences/${id}" data-couleur="${M.f}" href="${adresse(o.langue, 'experiences/' + id)}" style="--c:${M.f};--k:${M.e}" aria-label="${o.un(id, 'nom')}, ${o.un(id, 'poste')}"><img src="${base}photos/petites/${M.fond}.webp" alt="" loading="lazy"><b class="v-${M.v}">${o.brut(id, 'bandeau', true) ? o.un(id, 'bandeau') : marque(M.v, o.un(id, 'nom'))}</b></a>`).join('')}</section>
 
   <section class="villes" id="parcours" data-f="#0c3b2e" data-e="#ffc9d6" data-k="${pas.join(';')}">
     <div class="colle">
@@ -148,7 +153,11 @@ const corps = {
     </div>
   </section>
 
-  <section class="savoirs" id="skills" data-f="#ffffff" data-e="#000000" style="--pas:${savoirs.length}" data-k="${fenetre('0 42 0 42')}" data-km="${fenetre('0 28 44 28')}">
+  <section class="panneau" data-f="#ffffff" data-e="#000000" data-b="0 50 0 50" data-bm="0 50 0 50" data-i="${SAVOIRS[0]}" aria-label="${o.bouton('logos')}">
+    <div class="colle">${[0, 1, 2, 3, 4, 5, 6].map(r => `<div class="p-rang"${r ? ' aria-hidden="true"' : ''}>${[0, 1, 2].flatMap(k => LOGOS.map((_, i) => LOGOS[(i + r * 3) % LOGOS.length]).map(([n, va, nom]) => lien(o, va, `<img src="${base}logos/${n}.webp" alt="${r || k ? '' : nom}" class="g-${n}" draggable="false">`, '', r || k ? ' tabindex="-1" aria-hidden="true"' : ''))).join('')}</div>`).join('')}</div>
+  </section>
+
+  <section class="savoirs" id="skills" data-f="#ffffff" data-e="#000000" style="--pas:${savoirs.length}" data-k="${fenetre('0 30 0 30')}" data-km="${fenetre('0 8 40 8')}">
     <div class="colle">
       <div class="s-pas s-tete"><h2>${enLignes(entete)}</h2><div class="s-texte"><p>${o.un('accueil', 'competences-texte')}</p></div></div>
       ${savoirs.map(([titre, ...r]) => `<div class="s-pas"><h3>${enLignes(couper(titre))}</h3><div class="s-texte">${r.length > 2 ? `<ul>${r.map(x => `<li>${x}</li>`).join('')}</ul>` : r.map((x, j) => `<p${j ? ' class="cles"' : ''}>${x}</p>`).join('')}</div></div>`).join('\n      ')}

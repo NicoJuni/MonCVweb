@@ -94,6 +94,7 @@ section{position:relative}
 .m-bloc{position:relative;width:100%;font:600 4.6vw/1.13 Clash;letter-spacing:-.02em}
 .m-noir,.m-blanc{padding:0 var(--m)}
 .m-blanc{position:absolute;inset:0;color:#fff;pointer-events:none;clip-path:inset(0 100% 0 0)}
+.air{display:block;height:.62em}
 .f{white-space:nowrap;padding:0 .09em;margin:0 -.09em}
 .f{position:relative}.f:not(.f0)::after{content:"";position:absolute;left:.09em;right:.09em;bottom:.03em;height:.055em;background:currentColor;opacity:var(--o,1)}
 
@@ -139,19 +140,28 @@ section{position:relative}
 .petit .v0 .v-place{width:min(43vh,88vw);left:50%}.petit .v1 .v-place{width:min(31vh,64vw);left:64%}.petit .v2 .v-place{width:min(36vh,74vw);left:42%}.petit .v3 .v-place{width:min(28vh,58vw);left:66%}
 .petit .v-nom{bottom:44px}
 
+/* le panneau d'interview : les logos, comme derrière un joueur après un match */
+.panneau{height:210vh;background:#fff;position:relative}
+.panneau .colle{display:flex;flex-direction:column;justify-content:space-evenly;padding-top:var(--hh);--u:min(11vh,8.4vw)}
+.p-rang{display:flex;width:max-content;will-change:transform}.p-rang:nth-child(n+6){display:none}
+.p-rang a{flex:none;width:calc(var(--u)*2.75);height:var(--u);display:grid;place-items:center;transition:opacity .35s}
+.p-rang img{display:block;height:var(--u);width:auto}.p-rang .g-sportfive{height:calc(var(--u)*.34)}.p-rang .g-essec{height:calc(var(--u)*1.08)}.p-rang .g-dauphine{height:calc(var(--u)*.8)}.p-rang .g-lacoste{height:calc(var(--u)*.72)}.p-rang .g-m6{height:calc(var(--u)*.86)}.p-rang .g-adidas{height:calc(var(--u)*.86)}
+@media(hover:hover){.panneau .colle:has(a:hover) a:not(:hover){opacity:.22}}
+.petit .panneau .colle{--u:min(7.4vh,17vw)}.petit .p-rang:nth-child(n+6){display:flex}
+
 /* les compétences : des mots géants traversent la fenêtre */
 .savoirs{height:calc(100vh + var(--pas)*88vh)}
-.savoirs h3,.s-blanc b:not(.s-t2){position:absolute;left:0;right:0;top:calc(var(--hh) + (100vh - var(--hh))*.41);translate:0 -50%;font:600 12vw/.86 Clash;letter-spacing:-.035em;text-align:center;white-space:nowrap}
+.savoirs h3,.s-blanc b:not(.s-t2){position:absolute;left:0;right:0;top:calc(var(--hh) + (100vh - var(--hh))*.25);translate:0 -50%;font:600 12vw/.86 Clash;letter-spacing:-.035em;text-align:center;white-space:nowrap}
 .s-l{display:block;width:max-content;margin-inline:auto;will-change:transform}
-.savoirs h2,.s-t2{position:absolute;inset:var(--hh) var(--m) 26vh;display:grid;grid-template-columns:1fr 1fr;gap:20vw;align-items:center;font:600 clamp(40px,5.3vw,96px)/.98 Clash;letter-spacing:-.022em;text-wrap:balance}
+.savoirs h2,.s-t2{position:absolute;inset:var(--hh) var(--m) 26vh;display:grid;grid-template-columns:1fr 1fr;gap:44vw;align-items:center;font:600 clamp(30px,3.7vw,70px)/1 Clash;letter-spacing:-.022em;text-wrap:balance}
 .savoirs h2 .s-l,.s-t2 .s-l{width:auto;margin:0}
 .s-blanc{position:absolute;inset:0;color:#fff;pointer-events:none;clip-path:inset(0 100% 0 0)}
-.s-texte{position:absolute;left:var(--m);right:var(--m);bottom:6vh;min-height:14vh;display:grid;grid-template-columns:1fr 1fr;gap:20vw;align-items:start;font-size:clamp(18px,1.45vw,25px);line-height:1.42;visibility:hidden}
+.s-texte{position:absolute;left:var(--m);right:var(--m);bottom:6vh;min-height:14vh;display:grid;grid-template-columns:1fr 1fr;gap:44vw;align-items:start;font-size:clamp(17px,1.4vw,25px);line-height:1.42;visibility:hidden}
 .s-texte p,.s-texte ul{max-width:25em}.s-texte .cles{font-weight:700}.s-tete .s-texte p{grid-column:2}
-.petit .savoirs h3,.petit .s-blanc b:not(.s-t2){top:calc(var(--hh) + 25vh)}
+.petit .savoirs h3,.petit .s-blanc b:not(.s-t2){top:calc(var(--hh) + 14vh)}
 .petit .savoirs h2,.petit .s-t2{inset:calc(var(--hh) + 6vh) var(--m) auto;height:38vh;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:0;font-size:min(10.6vw,6.6vh)}
 .bas .savoirs h3,.bas .s-blanc b:not(.s-t2){top:calc(var(--hh) + 27vh)}.bas .s-texte{bottom:3vh;font-size:15px;line-height:1.3}.bas .v-faits{font-size:15px;line-height:1.2}.bas .v-ecole{font-size:19px}.bas .v-lieu{margin-top:.1em}
-.petit .s-texte{display:block;top:61vh;bottom:auto;font-size:18px}.petit .s-texte .cles{margin-top:.9em}
+.petit .s-texte{display:block;top:63vh;bottom:auto;font-size:18px}.petit .s-texte .cles{margin-top:.9em}
 
 /* les quatre grands mots */
 .coupes{height:400vh}
@@ -354,4 +364,5 @@ html:not(.js) .page :is(h3,h4,.titre,.x):not(li *){display:block;font:600 27px/1
 html:not(.js) .page :is(p,.x){margin:0 0 1em}html:not(.js) .page :is(ul,.x){margin:0 0 1.4em;padding-left:1.1em;list-style:disc}
 html:not(.js) .page .v-faits>span{display:block}html:not(.js) .page a:is(.ville,.coupes a,.suite a,.x){display:block;text-decoration:none;margin-top:3em}
 html:not(.js) .page .raies{margin-block:3em}html:not(.js) .page .raies a{display:block;padding:.4em .5em;background:var(--c);color:var(--k);font-size:36px;text-decoration:none}html:not(.js) .page .raies img{display:none}
+html:not(.js) .page :is(.p-rang+.p-rang,.p-rang a[tabindex]){display:none}html:not(.js) .page .panneau{margin:3em 0}html:not(.js) .page .p-rang img{height:52px;width:auto;margin:0 26px 22px 0;vertical-align:middle}html:not(.js) .page .p-rang .g-sportfive{height:19px}html:not(.js) .page .manif .air{display:block;height:1em}
 html:not(.js) .page .mur button{border:0;padding:0;background:none;margin:0 12px 12px 0}html:not(.js) .page .mur img{width:auto;height:200px}

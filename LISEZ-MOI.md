@@ -33,6 +33,11 @@ Rien à installer à part [Node](https://nodejs.org).
 Elle se place toute seule sur la table, et le fond prend une couleur assortie.
 Pense à noter d'où elle vient dans `site/oeuvres/SOURCES.txt`.
 
+## Changer un logo du panneau
+
+Les logos sont dans `site/logos`, sur fond transparent si possible. Dépose le nouveau fichier sous le même nom, en webp.
+Pour en ajouter un, il faut aussi une ligne dans la liste `LOGOS`, en haut de `construire.mjs`.
+
 ## Remplacer une photo
 
 Les photos sont dans `site/photos`, au format webp ([Squoosh](https://squoosh.app) convertit gratuitement).

@@ -15,7 +15,7 @@
 Nicolas Jan-Correia
 
 @description
-Media Management master's student at Paris Dauphine, on a work-study programme at adidas. My experience, my background, my passions and the images that inspire me.
+Media Management master's student at Paris Dauphine, on a work-study programme at adidas. My experience, my background, my passions and a few works of art I like.
 
 
 [menu]
@@ -48,7 +48,9 @@ Contact
 A journey driven by sport and media.
 
 @manifeste
-Hello, my name is *Nicolas Jan-Correia* and I'm currently studying for a master's in Media Management at Dauphine, alongside a work-study role at adidas. This web CV is here to present *my skills*, *my professional background* and also *my passions and hobbies*, to go a little further than a classic CV!
+Hello, my name is *Nicolas Jan-Correia* and I'm currently studying for a master's in Media Management at Dauphine, alongside a work-study role at adidas.
+
+This web CV is here to present *my skills*, *my professional background* and also *my passions and hobbies*, to go a little further than a classic CV!
 
 @experiences-titre
 An overview of my experience.
@@ -88,6 +90,10 @@ Capturing attention
 Understanding why we stop on one image rather than another. Studying the mechanics of attention, narrative formats and audience behaviour.
 Consumer behaviour, audience analysis, storytelling
 
+Teamwork
+Adapting to the people I work with and moving forward with them, even when things keep changing.
+Listening, adaptability, team spirit
+
 Project Management
 Connecting different teams and making sure a project moves forward at the right pace.
 Cross-functional work, team coordination, project management
@@ -118,7 +124,7 @@ Tell
 The Au Micro competition, the ESSEC student newspaper: reporting on sport and culture, holding an angle, defending an idea. I've always loved writing and telling stories.
 
 Look
-Since I started taking an interest in graphic design, I've been keeping the images I stop on and trying to understand why they speak to me.
+I've always enjoyed taking an interest in art as a whole. So I kept a few works for the end, ones that connect with my passions and my experience.
 
 
 [contact]
@@ -301,6 +307,9 @@ What I take from it: a fascinating experience inside a company that genuinely li
 
 @nom
 M6
+
+@bandeau
+M6 PUBLICITÉ
 
 @annee
 2024
@@ -661,26 +670,37 @@ What I like
 to look at
 
 @intro
-None of these images are mine! Since I started taking an interest in graphic design, I've been setting aside the ones I stop on and trying to understand why they speak to me. Once I put them together, I noticed that almost all of them led back to the same subjects as the rest of this site.
+I've always enjoyed taking an interest in art as a whole, without being an expert. So I'm using the end of this site to show a few works that connect with my passions and my experience. None of them are mine!
 
 @football
 Football
-Football, and OL in particular, is how I learned to love sport. So of course I stop as soon as a painter tries to fit a match inside a frame.
+A few footballers as painters saw them, and an Inca tunic that would have made a great shirt.
 See my passion for sport
+
+@tennis
+Tennis
+Tennis on grass and by the sea, a long way from the clay of Roland-Garros.
+See my time at Roland-Garros
 
 @japon
 Japan
-Since my trip, I've been looking for the same feeling in these prints: learning to look at things with fresh eyes again.
+Since my trip, I enjoy looking at Japanese prints even more.
 See my trip to Japan
 
-@affiches
-Posters
-Understanding why we stop on one image rather than another is what I enjoy about my job. A poster only has a few seconds to manage it.
-See my skills
+@danemark
+Denmark
+A little of the Danish way of life I discovered during my semester in Copenhagen.
+See my semester in Copenhagen
 
-@contraste
-Contrast
-It's the first thing I learned when I took design courses, and I've seen it everywhere since: black against white, empty against full.
+@maroc
+Morocco
+Moroccan textiles, including one from Chefchaouen and one from Salé, just across from Rabat where I studied.
+See my trip to Morocco
+
+@medias
+Media
+Posters and a print, from the days when everything went through paper. My internship at M6 came a little later!
+See my internship at M6
 
 @merci-titre
 Thank you for
@@ -699,20 +719,31 @@ Let's talk?
 rousseau = Henri Rousseau, 1908
 giersing = Harald Giersing, 1917
 malevitch = Kazimir Malevich, 1915
+inca = Inca Empire, between 1400 and 1535
+
+@tennis
+bellows = George Bellows, 1920
+liebermann = Max Liebermann, 1901
 
 @japon
 averse = Utagawa Hiroshige, 1857
 raijin = Kamisaka Sekka, 1909
 ryogoku = Utagawa Hiroshige, 1858
 
-@affiches
-milton = Henri de Toulouse-Lautrec, 1895
+@danemark
+hammershoi = Vilhelm Hammershøi, circa 1906
+bindesboll = Thorvald Bindesbøll, 1900
 fischer = Paul Fischer, circa 1895
-versacrum = Koloman Moser, 1902
 
-@contraste
+@maroc
+chefchaouen = Chefchaouen, 17th or 18th century
+sale = Salé, 19th century
+ceinture = Morocco, 19th century
+
+@medias
+milton = Henri de Toulouse-Lautrec, 1895
+versacrum = Koloman Moser, 1902
 poker = Félix Vallotton, 1896
-inca = Inca Empire, between 1400 and 1535
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -731,6 +762,9 @@ suisse-trophees = Seminar in Switzerland with the Sport Chair
 
 
 [boutons]
+
+@logos
+Companies and schools
 
 @menu
 Menu
