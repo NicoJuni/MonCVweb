@@ -1,0 +1,832 @@
+# ══════════════════════════════════════════════════════════════════════
+#  LES TEXTES DU SITE, VERSION FRANÇAISE
+#
+#  Comment ça marche :
+#  - Tu peux changer tous les textes librement.
+#  - Ne touche pas aux lignes entre [crochets] ni à celles qui commencent
+#    par @ : elles disent au site où ranger le texte qui suit.
+#  - Une ligne vide sépare deux paragraphes (ou deux blocs d'une liste).
+#  - Les lignes qui commencent par # sont des notes : elles n'apparaissent
+#    jamais sur le site.
+#  - Pas besoin de soigner les apostrophes ou les espaces avant : ; ! ?
+#    Le site s'en occupe.
+#
+#  La version anglaise est dans en.txt, avec les mêmes repères.
+#  Pour voir le résultat : LISEZ-MOI.md explique les deux commandes utiles.
+#
+#  Les villes affichées sur les photos sont tout en bas, sous [photos].
+# ══════════════════════════════════════════════════════════════════════
+
+
+[site]
+
+@titre
+Nicolas Jan-Correia
+
+# Le résumé que montrent Google et LinkedIn quand on partage le lien.
+@description
+Étudiant à Dauphine au master Management des Médias et alternant chez adidas. Mes expériences, mon parcours, mes passions et les images qui m'inspirent.
+
+
+[menu]
+
+@accueil
+Accueil
+
+@experiences
+Expériences
+
+@parcours
+Parcours
+
+@passions
+Passions
+
+@inspirations
+Inspirations
+
+@contact
+Contact
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  PAGE D'ACCUEIL
+# ──────────────────────────────────────────────────────────────────────
+[accueil]
+
+@accroche
+Un parcours guidé par le sport et les médias.
+
+# Les mots entre *étoiles* s'allument l'un après l'autre : garde-en quatre.
+# Les trois derniers mènent aux compétences, aux expériences et aux passions.
+@manifeste
+Bonjour, je m'appelle *Nicolas Jan-Correia* et je suis actuellement étudiant à Dauphine au master Management des Médias, en alternance chez adidas. Ce CV web a pour but de présenter *mes compétences*, *mon parcours professionnel* mais aussi *mes passions et hobbies*, afin d'aller un peu plus loin que sur un CV classique !
+
+@experiences-titre
+Un aperçu de mes expériences.
+
+@experiences-texte
+Mes expériences m'ont avant tout appris à travailler en équipe et à m'adapter à des contextes qui bougent.
+
+Ce qui m'a toujours intéressé, c'est de confronter les idées à la réalité du terrain : chercher des solutions simples à des problèmes précis et construire des projets qui font sens pour ceux qui les utilisent.
+
+@experiences-lien
+Découvrir mes expériences plus en détail
+
+@parcours-titre
+Apprendre ici,
+et ailleurs.
+
+@parcours-lien
+Découvrir mon parcours académique en détail
+
+@competences-titre
+Des outils et des méthodes,
+appliqués à mes projets.
+
+@competences-texte
+Être curieux de tout pour ne jamais rester en surface.
+
+# Une compétence par bloc : le titre, la phrase, puis les mots-clés.
+@competences
+Brand & Culture
+Comprendre l'identité d'une marque, son positionnement et la manière dont elle raconte son histoire.
+Brand Strategy, insights consommateurs, veille culturelle
+
+Data & BI
+Analyser les chiffres pour y trouver des insights et faciliter la prise de décision.
+Salesforce CRM, analyse de données, suivi de KPI
+
+Capter l'attention
+Comprendre pourquoi on s'arrête sur une image plutôt qu'une autre. Étudier les mécaniques de l'attention, les formats narratifs et les comportements des publics.
+Comportement du consommateur, analyse d'audience, storytelling
+
+Project Management
+Faire le lien entre différentes équipes et s'assurer qu'un projet avance au bon rythme.
+Travail transverse, coordination d'équipe, gestion de projet
+
+Outils
+Salesforce, Power BI, Excel, PowerPoint, Notion, Qualtrics, Kolsquare et Popcorn Media.
+
+Langues
+Français, langue maternelle
+Anglais, courant (C1)
+Allemand, notions
+
+@passions-titre
+Ce qui n'apparaît
+jamais sur un CV.
+
+@passions-texte
+Ce qui nourrit mon quotidien et m'aide à garder un regard curieux sur ce qui m'entoure.
+
+# Les quatre grands mots posés sur les photos, avec leur phrase.
+@mots
+Voyager
+Japon, Maroc, Danemark : chaque destination est l'occasion de bousculer mes habitudes, de ralentir et d'apprendre à observer ce qui m'entoure avec un regard neuf.
+
+Jouer
+Supporter de l'OL depuis l'enfance, passionné de tennis et par l'atmosphère des grands événements comme Roland-Garros. J'aime l'énergie brute, les valeurs et les histoires humaines que le sport raconte.
+
+Raconter
+Le concours Au Micro, le JDE de l'ESSEC : raconter le sport et la culture, tenir un angle, défendre une idée. J'ai toujours aimé écrire et raconter des histoires.
+
+Regarder
+Depuis que je m'intéresse au design graphique, je garde les images sur lesquelles je m'arrête et j'essaie de comprendre pourquoi elles me parlent.
+
+
+[contact]
+
+# Les mots écrits par la tribune. Une ligne ici = une ligne dans le stade.
+@tifo
+ON SE
+PARLE ?
+
+@titre
+On se parle ?
+
+@email
+nicolas.jan-correia@essec.edu
+
+# Laisse vide si tu ne veux plus afficher ton numéro.
+@telephone
++33 7 62 72 16 79
+
+@linkedin
+LinkedIn
+
+@cv
+Télécharger le CV
+
+@pied
+© 2026 Nicolas Jan-Correia, Paris
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  PAGE EXPÉRIENCES
+# ──────────────────────────────────────────────────────────────────────
+[experiences]
+
+@titre
+Cinq missions,
+pour une trajectoire.
+
+@intro
+Cette partie est dédiée à mes expériences professionnelles. J'ai essayé de raconter chacune d'elles en montrant ce qu'elle m'avait apporté.
+
+Ces expériences répondent toutes à un même objectif car, pour moi, concevoir un projet, explorer un nouveau domaine ou s'installer à l'autre bout du monde répondent au même élan : celui de la curiosité brute et de l'envie de comprendre.
+
+@fin
+Le reste se passe
+ailleurs.
+
+@fin-lien
+Voir le parcours
+
+
+[adidas-kam]
+
+@nom
+adidas
+
+@annee
+2026
+
+@poste
+Assistant Key Account Manager
+
+@quand
+Alternance depuis septembre 2026, Paris
+
+@accroche
+Le terrain stratégique, côté marque.
+
+@recit
+Après une année formatrice passée en agence, je voulais me rapprocher concrètement de la stratégie de marque. J'ai eu l'opportunité de rejoindre un groupe que j'affectionne particulièrement, animé par un défi mondial immense : bousculer la hiérarchie et installer adidas comme la première marque de sport au monde, juste devant Nike.
+
+Je fais partie de l'équipe centrale qui s'occupe des enseignes partenaires d'adidas en France : Intersport, Sport 2000 et Foot Korner. On construit les gammes que les commerciaux emportent en magasin, puis on suit la façon dont elles se vendent.
+
+Mon rôle se situe en amont du rayon : partir des données de vente pour aider à décider quels produits proposer, à quel endroit et en quelle quantité.
+
+# Une ligne par chiffre : le chiffre | ce qu'il raconte
+@chiffres
+3 | enseignes suivies : Intersport, Sport 2000 et Foot Korner
+SS27 | la saison à construire
+360° | des analyses, du sell-in au sell-out
+
+# Un bloc par point : le titre, puis le texte.
+@points
+Stratégie partenariale
+Gestion quotidienne de la relation avec les grands comptes d'adidas. Un rôle complet mêlant négociation commerciale, alignement des stratégies marketing et déploiement des plans d'activation sur le terrain.
+
+Un outil pour la force de vente
+J'ai conçu et déployé un tableau de bord qui suit les journées d'achat Intersport. Il est aujourd'hui utilisé par les commerciaux sur le terrain et a été présenté à toute la force de vente française.
+
+Sell-out et tendances
+Analyse des performances commerciales et des tendances du marché : suivi des parts de marché, observation des mouvements de la concurrence et mesure de la performance réelle de nos lancements chaque semaine.
+
+@bilan
+Ce que je veux y apprendre : me sentir au cœur d'une stratégie marketing et commerciale.
+
+
+[sportfive]
+
+@nom
+Sportfive
+
+@annee
+2025
+
+@poste
+Chargé de projet, Business Performance
+
+@quand
+Alternance d'un an, 2025 à 2026, Boulogne-Billancourt
+
+@accroche
+Sportfive : l'école de l'agence
+
+@recit
+Cette expérience a marqué ma première immersion de longue durée en entreprise, là où je le souhaitais le plus : au cœur d'une agence de marketing sportif. C'est le lieu idéal pour comprendre la stratégie des ayants droit. En agence, on apprend vite que l'on est la vitrine de l'entreprise devant les partenaires. Cela impose une rigueur absolue, une grande réactivité et une culture fine de l'analyse de données.
+
+Mon vrai sujet, c'était Salesforce. 80 commerciaux qui tapent des données chacun à leur sauce, un pipeline de plusieurs millions à fiabiliser, et des décisions de direction qui s'appuient là-dessus. J'ai passé des semaines à comprendre la donnée avant d'oser proposer quoi que ce soit.
+
+À côté, je construisais des decks stratégiques et des reportings d'activité et de performance commerciale pour les clubs et fédérations partenaires.
+
+@chiffres
+20 M€ | de pipeline commercial
+80+ | commerciaux outillés
+6 | ayants droit : OL, LOSC, RC Lens, TFC, FFHB et FFSki
+
+@points
+Pilotage et insights data
+Conception de reportings stratégiques pour des acteurs majeurs comme l'OL, le LOSC ou le RC Lens, afin d'orienter au mieux leurs décisions partenariales.
+
+Salesforce
+Gestion et optimisation du CRM Salesforce pour plus de 80 collaborateurs. Un rôle central de coordination quotidienne avec les équipes internes (finance, marketing) et internationales, pour fluidifier les ventes de sponsoring et d'hospitalités.
+
+Dynamique commerciale
+Conception et déploiement de challenges commerciaux et de revues de performance. L'objectif était de stimuler l'engagement des équipes et de maintenir un alignement constant entre toutes les parties prenantes de l'agence.
+
+@bilan
+Ce que ça m'a appris : même si je l'ai déjà évoqué, c'est cette culture de la donnée et la rigueur qui peut exister en agence qui ressortent le plus pour moi. Je suis très satisfait d'avoir touché à ce type d'exigence dès le début de ma carrière, car je suis sûr que ça ne me quittera plus.
+
+
+[adidas-chair]
+
+@nom
+adidas × ESSEC
+
+@annee
+2025
+
+@poste
+Consultant externe, repositionnement training
+
+@quand
+Chaire Sport de l'ESSEC, 6 mois en 2025, Paris
+
+@accroche
+Le projet qui m'a fait basculer dans la stratégie de marque et le sport business.
+
+@recit
+Dans le cadre de ma formation à l'ESSEC, nous avons eu l'occasion de travailler avec plusieurs entreprises partenaires pour une mission de consulting de 6 mois. Du côté d'adidas, le brief était simple : comment adidas peut-elle redevenir la deuxième marque de training, en termes de ventes et d'influence, derrière Nike ?
+
+Notre équipe s'est divisée en deux groupes : la partie retail et la partie consommateur. Nous avons alors fait un choix radical : arrêter de regarder les grandes tendances mondiales (qu'adidas connaît déjà) pour nous concentrer sur les communautés locales. On a opté pour moins de bruit, mais plus d'analyses concrètes.
+
+Notre analyse a donc reposé sur ce pilier local et national, avec un but clair : comprendre le positionnement de la marque dans l'esprit du consommateur, mais aussi dans les principaux magasins de sport français. Elle a mené à une série de recommandations et d'idées d'activation pour rendre la marque plus efficace dans son rapport au consommateur.
+
+@chiffres
+3 | livrables remis à adidas Marketing France
+6 mois | d'immersion
+Oliver Wyman | pour nous superviser
+
+@points
+Le défi
+Agir dans un marché extrêmement concurrentiel, où le training est une tendance claire chez les jeunes mais où les produits affiliés intéressent peu : beaucoup portent un simple jogging ou un maillot de foot au moment d'aller à la salle.
+
+La méthode
+Mise en place de questionnaires qualitatifs et quantitatifs, de veilles sur les réseaux sociaux et la concurrence, et de recommandations stratégiques.
+
+Le rendu
+Trois livrables stratégiques, un tous les 2 mois, remis à l'équipe Marketing France et supervisés par Oliver Wyman. Chacun s'intéressait à une partie de notre analyse : le consommateur, le retail et les recommandations finales.
+
+@bilan
+Ce que j'en retire : une immersion passionnante au sein d'une entreprise qui nous a réellement écoutés et qui a pris le temps de nous accompagner. C'était la première fois que je travaillais, de manière concrète, sur une direction stratégique à adopter.
+
+
+[m6]
+
+@nom
+M6
+
+@annee
+2024
+
+@poste
+Chargé d'études marketing radio et TV, M6 Publicité
+
+@quand
+Stage de 6 mois en 2024, Neuilly-sur-Seine
+
+@accroche
+Premier vrai contact avec le monde des médias.
+
+@recit
+Mon premier stage long, et le premier où j'ai senti les différents enjeux que pouvait rencontrer une entreprise. Le secteur des médias est bien sûr soumis à tout un tas de pressions : apparition du digital, baisse d'intérêt pour la TV et la radio, perte de confiance...
+
+Chez M6 Publicité, le temps de réponse est court : un annonceur appelle le matin, il veut un plan TV et radio l'après-midi. Notre but était clair : devancer les régies concurrentes et proposer mieux qu'elles.
+
+Ce qui m'a marqué, c'est la culture d'audience. Apprendre à lire un panel comme un langage : qui regarde, à quel moment, avec qui. C'est ce qui m'a donné le goût des données qui parlent du vrai monde.
+
+@chiffres
+300+ | plans média conçus, à la radio et à la télé
+7 M€ | de revenus générés par l'équipe
+6 mois | au média-planning, chez Advertiser Solutions
+
+@points
+Plans cross-média
+Plus de 300 plans TV et radio conçus pour des annonceurs B2C et B2B. Du brief au média-planning, en équipe avec les commerciaux.
+
+7 M€ de revenus
+Contribution directe à la performance commerciale de l'équipe Advertiser Solutions sur la période.
+
+Transformation digitale
+Mes 6 mois chez M6 ont parfaitement coïncidé avec le lancement de leur nouvelle plateforme de streaming : M6+. Chaque réunion, chaque décision portait en elle l'enjeu de transformation numérique de la chaîne.
+
+@bilan
+Ce que ça m'a appris : une première immersion dans l'industrie des médias, dans ses enjeux et ses tendances.
+
+
+[roland-garros]
+
+@nom
+Roland-Garros
+
+@annee
+2023
+
+@poste
+Ambassadeur Lacoste, vente terrain
+
+@quand
+Deux éditions, 2023 et 2024, Paris
+
+@accroche
+Là où le sport, la marque et le public se croisent vraiment.
+
+@recit
+Avant les stages en entreprise, il y a eu Roland-Garros. Deux éditions, casquette Lacoste vissée sur la tête, dans le Mégastore central. J'ai adoré cette expérience : le contact direct avec le public, les supporters, l'ambiance du tournoi, les discussions et pronostics avec les collègues...
+
+C'était la première fois que je participais à faire vivre une marque dans la vraie vie, pas en tant que consommateur, mais bien en tant que porte-drapeau.
+
+Petite mission sur le papier, grosse leçon en pratique : nous avions chaque jour des objectifs de chiffre d'affaires. Le but de chaque édition était de battre le chiffre d'affaires de la précédente.
+
+@chiffres
+2 | éditions consécutives
+20 jours | de tournoi, dans une ambiance dense
+Lacoste | sur la casquette et sur le polo
+
+@points
+Représenter la marque
+Incarner Lacoste sur le tournoi le plus exposé de l'année. C'est la marque symbole de Roland-Garros : nos responsables attendaient une attitude et un service irréprochables.
+
+Vente premium
+Expérience clientèle, storytelling produit, lecture des typologies de visiteurs, conseils techniques et ventes du merchandising spécial Roland-Garros.
+
+Deux saisons
+Renouvelé pour 2024 après une première édition en 2023. Le but était, avec plusieurs collègues de la première édition, de revenir afin de partager à nouveau cette aventure de quelques semaines !
+
+@bilan
+Ce que j'en garde : une expérience formatrice, car c'était la première fois que je ressentais une pression commerciale. Elle était bien sûr très saine, d'autant plus qu'elle prenait place dans un environnement qui me parle et me passionne.
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  PAGE PARCOURS
+# ──────────────────────────────────────────────────────────────────────
+[parcours]
+
+@titre
+Apprendre ici,
+et ailleurs.
+
+@intro
+Cet onglet de mon CV web met à l'honneur les formations que j'ai eu la chance de suivre durant mon parcours académique.
+
+Le but, au-delà de décrire les diplômes, est de vous montrer le côté international de mon profil. J'ai toujours essayé d'aligner mes choix d'études avec une ouverture internationale poussée et variée.
+
+# Les trois onglets de chaque école.
+@onglets
+Parcours
+Cours suivis
+Classement
+
+@fin
+Ce qui nourrit
+le reste.
+
+@fin-lien
+Explorer mes passions
+
+
+[essec-cergy]
+
+@ville
+Cergy
+
+@ecole
+ESSEC Business School
+
+@diplome
+Bachelor in Business Administration (BBA)
+
+@quand
+2021 à 2025
+
+@accroche
+Une première formation généraliste pour s'ouvrir au monde et trouver sa voie.
+
+@texte
+Après un bac mention très bien réalisé à Notre-Dame les Oiseaux, à Verneuil, je m'envole pour quatre ans de BBA à l'ESSEC.
+
+Dès le départ, ma conviction est claire : je veux travailler dans le monde du sport et/ou des médias. Je suis aussi persuadé qu'une école comme celle-ci pourra me donner tout ce dont j'ai besoin pour me développer : un cadre académique, mais aussi la liberté de personnaliser mon parcours comme je le souhaite.
+
+La chaire Sport de l'ESSEC, réalisée lors de la dernière année de ce cursus, a été le premier espace où sport, marque et stratégie coexistaient sérieusement.
+
+@cours
+Marketing et stratégie
+Contrôle de gestion
+Finance d'entreprise
+Entrepreneuriat
+Entreprises et médias
+Marketing CRM
+Chaire Sport : data digitale dans le sport
+Chaire Sport : leadership dans le sport
+Chaire Sport : économie du sport
+Chaire Sport : comprendre le sport business
+
+# Laisse vide pour ne pas afficher l'onglet.
+@classement
+Premier BBA de France pour L'Étudiant, Challenges, Le Point, Le Figaro et Le Parisien, et dans le top 10 mondial du Financial Times en 2023.
+
+
+[essec-rabat]
+
+@ville
+Rabat
+
+@ecole
+ESSEC, campus de Rabat
+
+@diplome
+Mobilité intercampus, semestre 4
+
+@quand
+2023
+
+@accroche
+Même école mais un autre contexte. C'est ma première immersion à l'étranger.
+
+@texte
+Le semestre 4 de mon parcours à l'ESSEC s'est donc déroulé à l'étranger, sur le campus de Rabat. C'est une mobilité intercampus offerte par l'ESSEC aux étudiants dont le classement le permet. Le but est de suivre les mêmes cours, avec des options supplémentaires pour mieux comprendre la culture du pays.
+
+@cours
+Gestion de projet
+Introduction au monde arabo-musulman
+Sustainable Marketing
+Individu et organisation
+
+@classement
+
+
+[cbs-copenhague]
+
+@ville
+Copenhague
+
+@ecole
+Copenhagen Business School
+
+@diplome
+Échange, semestre 7
+
+@quand
+2024
+
+@accroche
+Immersion dans la culture danoise et nordique.
+
+@texte
+Mon semestre 7 s'est quant à lui déroulé à CBS, à Copenhague. Ce choix a été motivé par une raison bien précise : découvrir un tout autre mode de vie que celui que j'avais connu au Maroc.
+
+Là-bas, la vie est orchestrée différemment : tout se passe plus tôt pour s'adapter aux journées courtes, tout le monde sort et se déplace à vélo pour profiter du beau temps, et le design est au centre de chaque décision, pour rendre chaque pièce ou objet utile et simple. Le modèle scandinave m'a influencé dans ma façon de vivre et de penser : prendre le temps, tout en cherchant l'essentiel et l'efficience.
+
+C'est également ici que j'ai commencé à m'intéresser plus profondément aux nouvelles technologies et à la façon dont elles impactent notre quotidien.
+
+@cours
+Social Media Management
+AI for Marketing
+Business Platform
+Nordic History
+
+@classement
+Première business school du Danemark et cinquantième mondiale pour le Financial Times. Dans ma promotion, il y avait 32 nationalités !
+
+
+[dauphine-paris]
+
+@ville
+Paris
+
+@ecole
+Paris Dauphine, PSL
+
+@diplome
+Master Management des Télécoms et des Médias (MTM)
+
+@quand
+2025 à 2027
+
+@accroche
+De retour à Paris pour me spécialiser.
+
+@texte
+Je n'ai pas perdu de vue mon objectif professionnel : relier le monde des médias et du sport dans ma future activité. Au moment de chercher mon futur master, je recherchais donc une formation qui traite de ces thématiques. Convaincu que la partie sport serait plus un choix d'expérience professionnelle que de formation, j'ai cherché un master qui traitait du monde des médias et de ses mutations.
+
+C'est comme ça que mon choix s'est porté sur le master MTM de Dauphine, qui couvre à la fois l'étude du monde médiatique et les volets transformation digitale et nouvelles technologies, devenus indispensables aujourd'hui.
+
+Mon choix était aussi motivé par l'idée de changer d'environnement : après plusieurs années en école de commerce, je souhaitais me plonger dans l'ambiance différente des universités.
+
+@cours
+Économie des médias
+IA générative
+Digital China
+Technologies numériques
+New Business Models for New Media
+Data Management
+
+@classement
+PSL est la première université française et la septième université européenne au classement QS 2025.
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  PAGE PASSIONS
+# ──────────────────────────────────────────────────────────────────────
+[passions]
+
+@titre
+Ce qui n'apparaît
+jamais sur un CV.
+
+@globe-titre
+Là où j'ai déjà
+posé le sac
+
+@globe-texte
+Glissez pour faire tourner la Terre. J'ai déjà eu la chance de visiter les pays colorés !
+
+@fin
+Ce que j'aime
+regarder.
+
+@fin-lien
+Voir mes inspirations
+
+
+[japon]
+
+@nom
+Japon
+
+@accroche
+2026. Mon premier grand départ.
+
+@texte
+C'est la première fois que je partais aussi loin. Je suis parti rejoindre des amis qui vivent là-bas. Après plusieurs mois de préparation, me voilà plongé dans une culture et une région du monde que je connais à 0 %.
+
+Ce qui m'a marqué, c'est le changement total de repères. On retombe un peu en enfance : chaque sortie, chaque panneau, chaque geste du quotidien devient une découverte. Ce sentiment de nouveauté permanente, réapprendre à regarder les choses avec des yeux neufs, c'est une sensation magnifique !
+
+Ce séjour est d'autant plus exceptionnel que j'ai pu le faire avec des amis qui connaissent les lieux, les bonnes adresses, les coutumes et la culture, pour une immersion parfaite !
+
+
+[copenhague]
+
+@nom
+Copenhague
+
+@accroche
+2024. Apprendre l'indépendance.
+
+@texte
+Mon premier déplacement seul, sans aucun soutien sur place. C'est aussi un départ particulier car, même si j'avais déjà bougé à l'étranger sans ma famille, j'avais tout de même des amis avec moi. Cette fois-ci, on part seul.
+
+Les premières semaines sont spéciales : prendre ses marques, tout découvrir, faire de nouvelles connaissances. Le début n'est pas simple, le doute peut parfois s'installer, mais je dirais que la satisfaction est la même qu'au Maroc. Quand on apprend à vivre ailleurs, à s'habituer à des contextes différents, c'est là qu'on gagne le plus en maturité et en ouverture d'esprit.
+
+
+[maroc]
+
+@nom
+Maroc
+
+@accroche
+2023. Sortir de l'Europe.
+
+@texte
+Ma première expérience hors du continent. Ce n'était pas juste un voyage, c'était apprendre à vivre ailleurs. Sur plusieurs mois, j'ai dû apprendre à adopter d'autres coutumes, comprendre le rythme des gens, la manière dont la ville respire.
+
+C'est un changement d'environnement bien différent des simples vacances. Là, on ne fait pas que visiter, on ne fait pas que changer de ville, on apprend aussi à vivre sur place et à prendre ses habitudes. Sans être extrême, on sort souvent changé de ces expériences, car elles nous permettent de nous découvrir sous un autre jour, dans un nouveau contexte.
+
+
+[sport]
+
+@nom
+Sport
+
+@texte
+Ma grande passion, c'est le sport. Je le pratique, je le suis avec assiduité et je ne cesse de m'émerveiller devant son pouvoir fédérateur. Depuis tout petit, je joue au football et au tennis. Mais j'ai pratiqué tout un tas d'autres disciplines : vélo, judo, badminton, training...
+
+@club
+Lyon, mon club de cœur : c'est à travers lui que j'ai appris à aimer le sport.
+
+
+[journalisme]
+
+@nom
+Journalisme
+
+# La lettre entre *étoiles* est celle qui s'étire.
+@cri
+B*u*t !
+
+@titre
+Mon rêve de gosse : journaliste sportif.
+
+# Trois colonnes : la première ligne est le titre, le reste est le texte.
+# Pour couper un texte en deux paragraphes, écris // à l'endroit voulu.
+@colonnes
+Bercé par la radio
+Petit, je voulais être journaliste sportif. Même si mon parcours a pris d'autres chemins, je n'ai jamais lâché cette envie de suivre l'actualité et de faire vivre des émotions. // Enfant, j'étais bercé par le son de la radio quand je m'endormais. Sans chaînes de télé payantes, c'était mon seul moyen de suivre les matchs. La voix du commentateur devenait ma boussole, et j'ai appris tôt à ressentir un moment autrement qu'à travers un écran.
+
+Le Journal des Étudiants
+Membre du pôle Sport et du pôle Culture : rédaction d'articles, conférences de rédaction, démarchage de marques. C'était un réel plaisir de conserver ce bout de journalisme en études supérieures. // Aujourd'hui encore, je suis un lecteur assidu de la presse diplomatique, sportive, politique et historique. J'essaye de me tenir informé en changeant régulièrement d'abonnement, pour découvrir de nouveaux points de vue (et profiter de toutes les offres étudiantes !).
+
+Au micro, avec Canal+
+Je passais mon temps à commenter mes propres matchs de FIFA devant ma Play. On m'a toujours dit que j'avais une voix. // Et la logique va plus loin : j'ai toujours aimé raconter des histoires et faire vivre les événements à mes amis, dans ma chambre, devant ma console, partout où il y avait quelque chose à commenter.
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  PAGE INSPIRATIONS
+# ──────────────────────────────────────────────────────────────────────
+[inspirations]
+
+@titre
+Ce que j'aime
+regarder
+
+@intro
+Aucune de ces images n'est de moi ! Depuis que j'ai commencé à m'intéresser au design graphique, je mets de côté celles sur lesquelles je m'arrête et j'essaie de comprendre pourquoi elles me parlent. En les rassemblant, j'ai remarqué qu'elles ramenaient presque toutes aux mêmes sujets que le reste de ce site.
+
+# Un bloc par famille : le grand mot, pourquoi ça me parle, puis le lien.
+@football
+Football
+C'est à travers le foot, et l'OL en particulier, que j'ai appris à aimer le sport. Forcément, je m'arrête dès qu'un peintre essaie de faire tenir un match dans un cadre.
+Voir ma passion pour le sport
+
+@japon
+Japon
+Depuis mon voyage, je cherche dans ces estampes le même sentiment : réapprendre à regarder les choses avec des yeux neufs.
+Voir mon voyage au Japon
+
+@affiches
+Affiches
+Comprendre pourquoi on s'arrête sur une image plutôt qu'une autre, c'est ce qui me plaît dans mon métier. Une affiche n'a que quelques secondes pour y arriver.
+Voir mes compétences
+
+@contraste
+Contraste
+C'est la première chose que j'ai apprise en suivant des formations de design, et depuis je le vois partout : du noir contre du blanc, un vide contre un plein.
+
+@merci-titre
+Merci d'avoir
+tout lu.
+
+@merci-texte
+Un grand merci d'avoir pris le temps de découvrir ce CV web. J'espère qu'il aura rempli sa mission principale. Le reste se passe à voix haute : si quelque chose vous a parlé, écrivons-nous !
+
+@merci-lien
+On se parle ?
+
+
+# Les images de la page Inspirations, rangées par famille.
+# Une ligne par image : nom-du-fichier = artiste, date
+#
+# Pour ajouter une image : dépose-la dans le dossier site/oeuvres (jpg, png
+# ou webp, environ 1200 pixels de haut), puis ajoute une ligne sous la bonne
+# famille. Elle se place toute seule sur la table.
+[oeuvres]
+
+@football
+rousseau = Henri Rousseau, 1908
+giersing = Harald Giersing, 1917
+malevitch = Kazimir Malevitch, 1915
+
+@japon
+averse = Utagawa Hiroshige, 1857
+raijin = Kamisaka Sekka, 1909
+ryogoku = Utagawa Hiroshige, 1858
+
+@affiches
+milton = Henri de Toulouse-Lautrec, 1895
+fischer = Paul Fischer, vers 1895
+versacrum = Koloman Moser, 1902
+
+@contraste
+poker = Félix Vallotton, 1896
+inca = Empire inca, entre 1400 et 1535
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  LES LIEUX AFFICHÉS SUR LES PHOTOS
+#  nom-du-fichier = ce qui s'affiche. Vide = rien ne s'affiche.
+#  Les fichiers sont dans le dossier site/photos.
+# ──────────────────────────────────────────────────────────────────────
+[photos]
+
+# Japon
+kyoto-torii = Kyoto
+kyoto-etang = Kyoto
+kyoto-nuit = Kyoto
+kyoto-barque = Kyoto
+tokyo-pagode = Tokyo
+tokyo-chiens = Tokyo
+tokyo-parc = Tokyo
+tokyo-skytree = Tokyo
+osaka-chateau = Osaka
+osaka-namba = Osaka
+osaka-rue = Osaka
+# À compléter : le conducteur de train, ville à confirmer (Osaka ?)
+japon-train =
+
+# Copenhague et autour
+copenhague-nyhavn = Nyhavn
+copenhague-lego = Lego Store
+copenhague-rosenborg = Rosenborg
+copenhague-design = Designmuseum
+copenhague-metro = Copenhague
+copenhague-toits = Christianshavn
+roskilde-cathedrale = Roskilde
+malmo-hotel-de-ville = Malmö
+
+# Maroc
+chefchaouen-ville = Chefchaouen
+chefchaouen-pot = Chefchaouen
+chefchaouen-marches = Chefchaouen
+tanger = Tanger
+marrakech-souk = Marrakech
+essaouira = Essaouira
+# À compléter : la terrasse au-dessus de la mer, 21 avril 2023 (Agadir ? Taghazout ?)
+maroc-terrasse =
+
+# Sport
+roland-garros-2025 = Roland-Garros, 2025
+roland-garros-terre = Roland-Garros, 2024
+roland-garros-soir = Court Philippe-Chatrier
+roland-garros-chatrier = Court Philippe-Chatrier
+lyon-loge = En loge avec Sportfive
+lyon-stade = Stade de Lyon
+lyon-maillot = Stade de Lyon
+suisse-trophees = Séminaire en Suisse avec la chaire Sport
+
+
+# Les petits mots des boutons.
+[boutons]
+
+@menu
+Menu
+
+@fermer
+Fermer
+
+@contenu
+Aller au contenu
+
+@plan
+Dans cette page
+
+@pages
+Pages
+
+@autre-langue
+EN
+
+@autre-langue-complet
+English version
+
+@absente
+Hors-jeu.
+
+@absente-texte
+Cette page n'existe pas, ou plus.
+
+@absente-lien
+Revenir à l'accueil

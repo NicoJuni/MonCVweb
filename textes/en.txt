@@ -1,0 +1,763 @@
+# ══════════════════════════════════════════════════════════════════════
+#  LES TEXTES DU SITE, VERSION ANGLAISE
+#
+#  Même fonctionnement que fr.txt : change les textes librement, sans
+#  toucher aux lignes entre [crochets] ni à celles qui commencent par @.
+#
+#  Si un texte manque ici, le site affiche la version française à la place
+#  et te le signale.
+# ══════════════════════════════════════════════════════════════════════
+
+
+[site]
+
+@titre
+Nicolas Jan-Correia
+
+@description
+Media Management master's student at Paris Dauphine, on a work-study programme at adidas. My experience, my background, my passions and the images that inspire me.
+
+
+[menu]
+
+@accueil
+Home
+
+@experiences
+Experience
+
+@parcours
+Background
+
+@passions
+Passions
+
+@inspirations
+Inspirations
+
+@contact
+Contact
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  PAGE D'ACCUEIL
+# ──────────────────────────────────────────────────────────────────────
+[accueil]
+
+@accroche
+A journey driven by sport and media.
+
+@manifeste
+Hello, my name is *Nicolas Jan-Correia* and I'm currently studying for a master's in Media Management at Dauphine, alongside a work-study role at adidas. This web CV is here to present *my skills*, *my professional background* and also *my passions and hobbies*, to go a little further than a classic CV!
+
+@experiences-titre
+An overview of my experience.
+
+@experiences-texte
+Above all, my experience has taught me to work in a team and to adapt to settings that keep moving.
+
+What has always interested me is testing ideas against what really happens in the field: looking for simple solutions to precise problems and building projects that make sense for the people who use them.
+
+@experiences-lien
+Discover my experience in more detail
+
+@parcours-titre
+Learning here,
+and elsewhere.
+
+@parcours-lien
+Discover my academic background in detail
+
+@competences-titre
+Tools and methods,
+applied to my projects.
+
+@competences-texte
+Staying curious about everything, never just scratching the surface.
+
+@competences
+Brand & Culture
+Understanding a brand's identity, its positioning and the way it tells its story.
+Brand strategy, consumer insights, cultural monitoring
+
+Data & BI
+Analysing figures to find insights and support decision-making.
+Salesforce CRM, data analysis, KPI tracking
+
+Capturing attention
+Understanding why we stop on one image rather than another. Studying the mechanics of attention, narrative formats and audience behaviour.
+Consumer behaviour, audience analysis, storytelling
+
+Project Management
+Connecting different teams and making sure a project moves forward at the right pace.
+Cross-functional work, team coordination, project management
+
+Tools
+Salesforce, Power BI, Excel, PowerPoint, Notion, Qualtrics, Kolsquare and Popcorn Media.
+
+Languages
+French, native language
+English, fluent (C1)
+German, basic notions
+
+@passions-titre
+What never appears
+on a CV.
+
+@passions-texte
+What feeds my everyday life and helps me stay curious about the world around me.
+
+@mots
+Travel
+Japan, Morocco, Denmark: every destination is a chance to shake up my habits, slow down and learn to see what's around me with fresh eyes.
+
+Play
+An OL supporter since childhood, passionate about tennis and the atmosphere of big events like Roland-Garros. I love the raw energy, the values and the human stories that sport tells.
+
+Tell
+The Au Micro competition, the ESSEC student newspaper: reporting on sport and culture, holding an angle, defending an idea. I've always loved writing and telling stories.
+
+Look
+Since I started taking an interest in graphic design, I've been keeping the images I stop on and trying to understand why they speak to me.
+
+
+[contact]
+
+@tifo
+LET'S
+TALK?
+
+@titre
+Let's talk?
+
+@email
+nicolas.jan-correia@essec.edu
+
+@telephone
++33 7 62 72 16 79
+
+@linkedin
+LinkedIn
+
+@cv
+Download CV
+
+@pied
+© 2026 Nicolas Jan-Correia, Paris
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  PAGE EXPÉRIENCES
+# ──────────────────────────────────────────────────────────────────────
+[experiences]
+
+@titre
+Five roles,
+for one journey.
+
+@intro
+This section is all about my professional experience. For each role, I've tried to show what it actually gave me.
+
+These experiences all come from the same place: whether it's building a project, exploring a new field or moving to the other side of the world, it always comes down to pure curiosity and a wish to understand.
+
+@fin
+The rest happens
+elsewhere.
+
+@fin-lien
+See my background
+
+
+[adidas-kam]
+
+@nom
+adidas
+
+@annee
+2026
+
+@poste
+Assistant Key Account Manager
+
+@quand
+Work-study programme since September 2026, Paris
+
+@accroche
+The strategic front line, brand side.
+
+@recit
+After a formative year at an agency, I wanted to get more hands-on with brand strategy. I had the chance to join a group I really admire, driven by a huge global ambition: shaking up the rankings and making adidas the world's number one sports brand, just ahead of Nike.
+
+I'm part of the central team that looks after adidas's partner retailers in France: Intersport, Sport 2000 and Foot Korner. We build the ranges the sales force takes to stores, then track how they sell through.
+
+My role sits upstream of the shelf: starting from sales data to help decide which products to offer, where, and in what quantity.
+
+@chiffres
+3 | retailers: Intersport, Sport 2000 and Foot Korner
+SS27 | the season to build
+360° | analysis, from sell-in to sell-out
+
+@points
+Partnership strategy
+Day-to-day management of the relationship with adidas's key accounts. A well-rounded role that combines commercial negotiation, aligning marketing strategies and rolling out activation plans in the field.
+
+A tool for the sales force
+I designed and rolled out a dashboard that follows up on Intersport's buying days. It is now used by field sales reps and has been presented to the entire French sales force.
+
+Sell-out and trends
+Analysis of commercial performance and market trends: tracking market share, watching competitors' moves and measuring the real performance of our launches every week.
+
+@bilan
+What I want to learn here: what it feels like to be at the heart of a marketing and sales strategy.
+
+
+[sportfive]
+
+@nom
+Sportfive
+
+@annee
+2025
+
+@poste
+Project Officer, Business Performance
+
+@quand
+One-year work-study programme, 2025 to 2026, Boulogne-Billancourt
+
+@accroche
+Sportfive: learning the ropes at an agency
+
+@recit
+This was my first long-term role in a company, and exactly where I wanted to be: right at the heart of a sports marketing agency. It's the perfect place to understand how rights holders think. In an agency, you quickly learn that you're the company's shop window for its partners, which demands real rigour, quick reactions and a sharp instinct for data.
+
+My main subject was Salesforce: 80 sales staff each entering data their own way, a multi-million-euro pipeline that needed to become reliable, and management decisions resting on top of it all. I spent weeks getting to grips with the data before I dared suggest anything.
+
+Alongside that, I put together strategic decks and reports on activity and sales performance for our partner clubs and federations.
+
+@chiffres
+€20M | sales pipeline
+80+ | sales staff equipped
+6 | rights holders: OL, LOSC, RC Lens, TFC, FFHB and FFSki
+
+@points
+Steering and data insights
+Designing strategic reports for major clubs such as OL, LOSC and RC Lens, to help guide their partnership decisions.
+
+Salesforce
+Managing and improving the Salesforce CRM for more than 80 staff. A central role, coordinating daily with internal teams (finance, marketing) and international teams to keep sponsorship and hospitality sales running smoothly.
+
+Sales dynamics
+Designing and running sales challenges and performance reviews. The aim was to boost team engagement and keep everyone at the agency aligned.
+
+@bilan
+What it taught me: as I've already said, it's the data culture and the rigour of agency life that stand out most for me. I'm glad I experienced that level of demand so early in my career, and I'm sure it will stay with me.
+
+
+[adidas-chair]
+
+@nom
+adidas × ESSEC
+
+@annee
+2025
+
+@poste
+External Consultant, training repositioning
+
+@quand
+ESSEC Sport Chair, 6 months in 2025, Paris
+
+@accroche
+The project that got me hooked on brand strategy and sport business.
+
+@recit
+As part of my studies at ESSEC, we got the chance to work with several partner companies on a 6-month consulting project. For adidas, the brief was simple: how could adidas become the number two training brand again, in terms of sales and influence, behind Nike?
+
+Our team split into two groups: retail and consumer. We made a bold call: stop looking at the big global trends (which adidas already knows inside out) and focus on local communities instead. We chose less noise and more concrete analysis.
+
+We built our work around this local and national angle, with one clear goal: to understand how the brand was positioned in consumers' minds, and in the main French sports shops. It led to a set of recommendations and activation ideas to help the brand connect better with consumers.
+
+@chiffres
+3 | deliverables presented to adidas Marketing France
+6 months | of immersion
+Oliver Wyman | supervising our work
+
+@points
+The challenge
+Working in a highly competitive market where training is clearly a trend among young people, but where training products don't attract much interest: many just wear joggers or a football shirt to go to the gym.
+
+The method
+Qualitative and quantitative surveys, social media and competitor monitoring, and strategic recommendations.
+
+The results
+Three strategic deliverables, one every 2 months, presented to the Marketing France team and supervised by Oliver Wyman. Each one covered a different part of our analysis: the consumer, retail and the final recommendations.
+
+@bilan
+What I take from it: a fascinating experience inside a company that genuinely listened to us and took the time to support us. It was the first time I'd worked, in a hands-on way, on a strategic direction for a brand to take.
+
+
+[m6]
+
+@nom
+M6
+
+@annee
+2024
+
+@poste
+Radio and TV Marketing Research Officer, M6 Publicité
+
+@quand
+6-month internship in 2024, Neuilly-sur-Seine
+
+@accroche
+My first real contact with the media industry.
+
+@recit
+My first long internship, and the first time I really felt the different pressures a company can face. The media industry is, of course, under a lot of strain: the rise of digital, falling interest in TV and radio, a loss of trust...
+
+At M6 Publicité, turnaround times are short: an advertiser calls in the morning and wants a TV and radio plan by the afternoon. Our goal was clear: move faster than the competing sales houses and offer something better.
+
+What struck me most was the audience culture. Learning to read a viewing panel like a language: who's watching, at what time, with whom. That's what gave me a taste for data that speaks about the real world.
+
+@chiffres
+300+ | media plans designed, for radio and TV
+€7M | in revenue generated by the team
+6 months | in media planning, with Advertiser Solutions
+
+@points
+Cross-media plans
+More than 300 TV and radio plans designed for B2C and B2B advertisers. From brief to media planning, working closely with the sales team.
+
+€7M in revenue
+Direct contribution to the Advertiser Solutions team's sales performance over the period.
+
+Digital transformation
+My 6 months at M6 lined up perfectly with the launch of their new streaming platform, M6+. Every meeting, every decision carried the weight of the channel's digital transformation.
+
+@bilan
+What it taught me: a first proper immersion in the media industry, its challenges and its trends.
+
+
+[roland-garros]
+
+@nom
+Roland-Garros
+
+@annee
+2023
+
+@poste
+Lacoste Ambassador, field sales
+
+@quand
+Two editions, 2023 and 2024, Paris
+
+@accroche
+Where sport, brand and public really come together.
+
+@recit
+Before my internships, there was Roland-Garros. Two editions, Lacoste cap firmly on my head, working in the central Megastore. I loved every bit of it: the direct contact with the public, the fans, the tournament atmosphere, swapping predictions with colleagues...
+
+It was the first time I helped bring a brand to life in the real world, not as a consumer, but as one of its flag-bearers.
+
+A small job on paper, a big lesson in practice: we had daily sales targets. The goal for each edition was to beat the revenue of the previous one.
+
+@chiffres
+2 | consecutive editions
+20 days | of tournament, in an intense atmosphere
+Lacoste | on the cap and on the polo shirt
+
+@points
+Representing the brand
+Embodying Lacoste at the most high-profile tournament of the year. It's the symbolic brand of Roland-Garros: our managers expected a flawless attitude and service.
+
+Premium sales
+Customer experience, product storytelling, reading different visitor types, technical advice and selling special Roland-Garros merchandise.
+
+Two seasons
+Brought back for 2024 after a first edition in 2023. Along with several colleagues from that first year, the idea was to come back and share this few-week adventure all over again!
+
+@bilan
+What I take from it: a formative experience, because it was the first time I really felt sales pressure. It was a healthy kind of pressure, especially in an environment I genuinely love and connect with.
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  PAGE PARCOURS
+# ──────────────────────────────────────────────────────────────────────
+[parcours]
+
+@titre
+Learning here,
+and elsewhere.
+
+@intro
+This section of my web CV shines a light on the programmes I've had the chance to follow during my academic journey.
+
+Beyond describing the degrees, the aim is to show you the international side of my profile. I've always tried to match my study choices with a strong and varied international outlook.
+
+@onglets
+Journey
+Courses
+Ranking
+
+@fin
+What feeds
+the rest.
+
+@fin-lien
+Explore my passions
+
+
+[essec-cergy]
+
+@ville
+Cergy
+
+@ecole
+ESSEC Business School
+
+@diplome
+Bachelor in Business Administration (BBA)
+
+@quand
+2021 to 2025
+
+@accroche
+A first general degree to open up to the world and find my path.
+
+@texte
+After finishing my Baccalauréat with high honours at Notre-Dame les Oiseaux in Verneuil, I set off for four years of BBA at ESSEC.
+
+From the start, I knew what I wanted: to work in sport and/or media. I was also convinced that a school like this could give me everything I needed to grow: an academic framework, but also the freedom to shape my own path.
+
+The ESSEC Sport Chair, taken in the final year, was the first place where sport, brand and strategy properly came together.
+
+@cours
+Marketing and strategy
+Management control
+Corporate finance
+Entrepreneurship
+Business and media
+CRM marketing
+Sport Chair: digital data in sport
+Sport Chair: leadership in sport
+Sport Chair: sports economics
+Sport Chair: understanding sport business
+
+@classement
+Number one BBA in France for L'Étudiant, Challenges, Le Point, Le Figaro and Le Parisien, and in the Financial Times worldwide top 10 in 2023.
+
+
+[essec-rabat]
+
+@ville
+Rabat
+
+@ecole
+ESSEC, Rabat campus
+
+@diplome
+Intercampus mobility, semester 4
+
+@quand
+2023
+
+@accroche
+Same school, different setting. This was my first time living abroad.
+
+@texte
+Semester 4 of my time at ESSEC took place abroad, on the Rabat campus. It's an intercampus mobility programme that ESSEC offers to students whose ranking allows it. The idea is to follow the same courses, with a few extra options to get a better understanding of the country's culture.
+
+@cours
+Project management
+Introduction to the Arab-Muslim world
+Sustainable marketing
+Individual and organisation
+
+@classement
+
+
+[cbs-copenhague]
+
+@ville
+Copenhagen
+
+@ecole
+Copenhagen Business School
+
+@diplome
+Exchange, semester 7
+
+@quand
+2024
+
+@accroche
+Immersed in Danish and Nordic culture.
+
+@texte
+My semester 7 was at CBS, in Copenhagen. I chose it for one clear reason: to discover a completely different way of life from the one I'd found in Morocco.
+
+Over there, everything runs on a different rhythm: the day starts earlier to make the most of short daylight hours, everyone gets around by bike to enjoy the good weather, and design sits behind every decision, so that each room or object stays useful and simple. The Scandinavian model changed the way I live and think: taking your time, while still looking for what's essential and efficient.
+
+It's also where I started taking a real interest in new technology and how it shapes our everyday lives.
+
+@cours
+Social media management
+AI for marketing
+Business platform
+Nordic history
+
+@classement
+Number one business school in Denmark and number 50 worldwide for the Financial Times. There were 32 nationalities in my class!
+
+
+[dauphine-paris]
+
+@ville
+Paris
+
+@ecole
+Paris Dauphine, PSL
+
+@diplome
+Master's in Telecom and Media Management (MTM)
+
+@quand
+2025 to 2027
+
+@accroche
+Back in Paris to specialise.
+
+@texte
+I never lost sight of my professional goal: bringing the worlds of media and sport together in my future career. When it came to choosing a master's, I wanted a programme that covered these themes. Since I was convinced the sport side would come more from hands-on experience than from a degree, I looked for something focused on the media world and how it's changing.
+
+That's how I landed on Dauphine's MTM master's, which covers the study of media alongside the digital transformation and new technologies that have become essential today.
+
+My choice was also driven by a wish for a change of scene: after several years at a business school, I wanted to try the different atmosphere of a university.
+
+@cours
+Media economics
+Generative AI
+Digital China
+Digital technologies
+New business models for new media
+Data management
+
+@classement
+PSL is the number one French university and number seven in Europe in the QS 2025 ranking.
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  PAGE PASSIONS
+# ──────────────────────────────────────────────────────────────────────
+[passions]
+
+@titre
+What never appears
+on a CV.
+
+@globe-titre
+Where I've already
+dropped my bags
+
+@globe-texte
+Drag to spin the globe. I've already been lucky enough to visit the countries shown in colour!
+
+@fin
+What I like
+to look at.
+
+@fin-lien
+See my inspirations
+
+
+[japon]
+
+@nom
+Japan
+
+@accroche
+2026. My first big trip.
+
+@texte
+The first time I'd ever travelled so far. I went out to see friends who live over there. After months of preparation, I found myself dropped into a culture and a part of the world I knew absolutely nothing about.
+
+What struck me most was how completely my usual points of reference disappeared. You go back to being a bit like a child: every outing, every sign, every everyday gesture becomes a discovery. That constant feeling of newness, learning to look at things with fresh eyes again, is a wonderful feeling!
+
+The trip was even more special because I got to share it with friends who already knew the places, the best spots, the customs and the culture. The perfect immersion!
+
+
+[copenhague]
+
+@nom
+Copenhagen
+
+@accroche
+2024. Learning independence.
+
+@texte
+My first trip completely on my own, with no one there to fall back on. It was a different kind of departure too: I'd already lived abroad without my family before, but I'd always had friends by my side. This time, I went alone.
+
+The first few weeks are strange: finding your feet, discovering everything, meeting new people. It isn't easy at the start, and doubt can creep in, but I'd say the satisfaction is just the same as it was in Morocco. Learning to live somewhere new, adjusting to a different setting, is exactly where you gain the most in maturity and open-mindedness.
+
+
+[maroc]
+
+@nom
+Morocco
+
+@accroche
+2023. Leaving Europe.
+
+@texte
+My first experience outside Europe. It wasn't just a trip, it was learning to live somewhere else. Over several months, I had to pick up new customs and get a feel for people's rhythm, for the way the city breathes.
+
+It's a change of scene that's a world away from an ordinary holiday. There, you don't just visit or move to a new city, you learn to live there and build your own routines. Without making too much of it, you often come out of these experiences changed, because they let you see yourself in a different light, in a new context.
+
+
+[sport]
+
+@nom
+Sport
+
+@texte
+My great passion is sport. I play it, I follow it closely, and I'm still amazed by its power to bring people together. I've played football and tennis since I was little, but I've also tried plenty of other sports: cycling, judo, badminton, training...
+
+@club
+Lyon, my favourite club: the one that taught me to love sport.
+
+
+[journalisme]
+
+@nom
+Journalism
+
+@cri
+G*o*al!
+
+@titre
+My childhood dream: sports journalist.
+
+@colonnes
+Radio at bedtime
+When I was little, I wanted to be a sports journalist. Even though life has taken me down other paths, I've never let go of that urge to follow the news and bring emotions to life. // As a child, I used to fall asleep listening to the radio. Without pay-TV channels, it was my only way of following matches. The commentator's voice became my compass, and I learned early on how to feel a moment without needing a screen.
+
+Le Journal des Étudiants
+Member of the Sport and Culture desks: writing articles, sitting in on editorial meetings, reaching out to brands. It was a real pleasure to keep a bit of journalism going alongside my studies. // Even today, I'm a keen reader of diplomatic, sports, political and historical publications. I try to stay well informed by regularly switching my subscriptions, to pick up new points of view (and make the most of all the student offers!).
+
+Au micro, with Canal+
+I used to spend my time commentating on my own FIFA matches on my PlayStation. People always told me I had a voice for it. // It makes sense, really: I've always loved telling stories and bringing events to life for my friends, in my room, in front of my console, anywhere there was something worth commentating on.
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  PAGE INSPIRATIONS
+# ──────────────────────────────────────────────────────────────────────
+[inspirations]
+
+@titre
+What I like
+to look at
+
+@intro
+None of these images are mine! Since I started taking an interest in graphic design, I've been setting aside the ones I stop on and trying to understand why they speak to me. Once I put them together, I noticed that almost all of them led back to the same subjects as the rest of this site.
+
+@football
+Football
+Football, and OL in particular, is how I learned to love sport. So of course I stop as soon as a painter tries to fit a match inside a frame.
+See my passion for sport
+
+@japon
+Japan
+Since my trip, I've been looking for the same feeling in these prints: learning to look at things with fresh eyes again.
+See my trip to Japan
+
+@affiches
+Posters
+Understanding why we stop on one image rather than another is what I enjoy about my job. A poster only has a few seconds to manage it.
+See my skills
+
+@contraste
+Contrast
+It's the first thing I learned when I took design courses, and I've seen it everywhere since: black against white, empty against full.
+
+@merci-titre
+Thank you for
+reading it all.
+
+@merci-texte
+A big thank you for taking the time to look through this web CV. I hope it's done its job. The rest happens out loud: if something here struck a chord, let's talk!
+
+@merci-lien
+Let's talk?
+
+
+[oeuvres]
+
+@football
+rousseau = Henri Rousseau, 1908
+giersing = Harald Giersing, 1917
+malevitch = Kazimir Malevich, 1915
+
+@japon
+averse = Utagawa Hiroshige, 1857
+raijin = Kamisaka Sekka, 1909
+ryogoku = Utagawa Hiroshige, 1858
+
+@affiches
+milton = Henri de Toulouse-Lautrec, 1895
+fischer = Paul Fischer, circa 1895
+versacrum = Koloman Moser, 1902
+
+@contraste
+poker = Félix Vallotton, 1896
+inca = Inca Empire, between 1400 and 1535
+
+
+# ──────────────────────────────────────────────────────────────────────
+#  LES LIEUX AFFICHÉS SUR LES PHOTOS (seulement ceux qui changent en anglais)
+# ──────────────────────────────────────────────────────────────────────
+[photos]
+
+copenhague-metro = Copenhagen
+tanger = Tangier
+roland-garros-soir = Philippe-Chatrier Court
+roland-garros-chatrier = Philippe-Chatrier Court
+lyon-loge = In the box with Sportfive
+lyon-stade = Lyon stadium
+lyon-maillot = Lyon stadium
+suisse-trophees = Seminar in Switzerland with the Sport Chair
+
+
+[boutons]
+
+@menu
+Menu
+
+@fermer
+Close
+
+@contenu
+Skip to content
+
+@plan
+On this page
+
+@pages
+Pages
+
+@autre-langue
+FR
+
+@autre-langue-complet
+Version française
+
+@absente
+Offside.
+
+@absente-texte
+This page doesn't exist, or no longer does.
+
+@absente-lien
+Back to home
