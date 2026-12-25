@@ -52,7 +52,7 @@ const Table = {
   chemin(u) { const n = this.pas.length - 1, i = Math.min(n - 1, Math.floor(u)), q = doux(borne((u - i - .2) / .6)), a = this.lieu(i), b = this.lieu(i + 1), deux = this.pas[i].o && this.pas[i + 1].o, d = Math.min(1, Math.hypot(a.x - b.x, a.y - b.y) / this.u), recul = i > 1 ? 1 - (deux ? .4 : .22) * d * Math.sin(Math.PI * q) : 1; return { x: mix(a.x, b.x, q), y: mix(a.y, b.y, q), z: mix(a.z, b.z, q) * recul } },
 
   arriver() { this.t0 = performance.now() + 420; this.off.x = this.off.y = 0; this.vol = null },
-  aller(k) { if (!this.S) return; k = borne(k, 0, this.pas.length - 1); const y = this.arret(k), p = this.pas[k]; this.vise = p.o ? p.o.i : -1; this.vol = calme ? null : { de: { ...this.cam }, t0: performance.now(), d: 950 }; Object.assign(this.off, { x: 0, y: 0, vx: 0, vy: 0 }); document.documentElement.classList.remove('scene', 'lire'); scrollTo(0, y); Bande.y = y },
+  aller(k) { if (!this.S) return; k = borne(k, 0, this.pas.length - 1); const y = this.arret(k), p = this.pas[k]; this.vise = p.o ? p.o.i : -1; this.vol = calme ? null : { de: { ...this.cam }, t0: performance.now(), d: 950 }; Object.assign(this.off, { x: 0, y: 0, vx: 0, vy: 0 }); scrollTo(0, y); Bande.y = y },
   voler(i, court) { if (court && i == this.foyer) return; this.aller(this.etape(i)) },
   teinte() { if (!this.S) return '#ffffff'; if (this.foyer >= 0) return this.L[this.foyer].c || '#ffffff'; const p = this.pas[Math.round(this.pos)]; return p && p.f && !p.o ? p.f.c : p && p.f ? p.f.c : '#ffffff' },
 

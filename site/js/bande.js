@@ -94,8 +94,9 @@ const Bande = {
   },
 
   image(t) {
-    const cible = scrollY, dt = Math.min(50, t - (this.t || t - 16)), suivi = 1 - Math.exp(-dt / (tactile ? 115 : 75)); this.t = t; // la même souplesse sur tous les écrans, un peu plus lente au doigt
-    this.y = calme || Math.abs(cible - this.y) > innerHeight * 3 ? cible : mix(this.y, cible, suivi); if (Math.abs(cible - this.y) < .3) this.y = cible;
+    const cible = scrollY, dt = Math.min(50, t - (this.t || t - 16)); this.t = t; if (this.y !== this.pose) { this.page = this.y; Rythme.vu = null; Rythme.reste = 0 } // placée d'un coup par un lien ou un retour
+    this.page = calme || Math.abs(cible - this.page) > innerHeight * 3 ? cible : mix(this.page, cible, 1 - Math.exp(-dt / 75)); if (Math.abs(cible - this.page) < .3) this.page = cible; // la même souplesse sur tous les écrans
+    this.pose = this.y = Rythme.image(this.page, t, dt);
     if (this.force) { const F = this.force, p = borne((t - F.t0) / F.d), q = doux(p); this.rendre({ b: F.de.map((v, j) => mix(v, F.a[j], q)), a: F.i0, z: F.i1 == F.i0 ? null : F.i1, p: F.glisse ? q : 1, v: mix(F.v0, F.v1, q), f: F.f0, g: F.f1, q }); if (p >= 1) { const f = F.fin; if (!F.tenir) this.force = null; if (f) { F.fin = null; f() } } return }
     const e = this.etat(this.y); this.rendre(this.dernier = this.survol ? { ...e, ...this.survol(e) } : e)
   },

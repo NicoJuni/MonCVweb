@@ -48,37 +48,31 @@ const Libre = {
 };
 
 // ======================================================== le rythme au doigt
-// Sur un écran tactile, chaque scène a ses temps d'arrêt : un geste mène d'une étape à la suivante au lieu de filer n'importe où.
-// Un temps fort (!) arrête même un grand élan ; les autres se laissent passer. Les textes, eux, défilent librement.
+// Sur un écran tactile, la page défile librement, avec l'élan du téléphone : rien ne la retient, rien ne la déplace.
+// Ce sont les scènes fixes (.colle) qui prennent leur temps : l'image suit le doigt avec souplesse, s'attarde un peu sur
+// ses beaux moments et, quand on s'arrête entre deux, elle finit son mouvement toute seule. La page, elle, ne bouge pas.
 const Rythme = {
-  L: [],
-  T: { ouv: '0! .9!', manif: '.2! .4 .6 .8 1!', villes: '.08! .36! .64! .92!', panneau: '.5', coupes: '.12! .36! .61! .88!', trainee: '0!', terre: '.5!', but: '.5 1!', suite: '0!', 'tete-page': '0!', m1: '.5!', e1: '.5!' },
-  courts: { annonce: '.5', sommaire: '.5', prologue: '.5', merci: '.5' }, // une seule étape, s'ils tiennent à peu près dans l'écran
-  poser() {
-    if (calme || !tactile) return; const H = this.sonde().offsetHeight, cle = [innerWidth, H, page.offsetHeight, ici.p, ici.l].join(); if (cle == this.cle) return; this.cle = cle; this.lacher(); // la barre d'adresse qui se replie ne déplace rien
-    const T = { ...this.T }, n = (E.pas || []).length - 1, suite = (N, f) => Array.from({ length: N }, (_, i) => f(i) + (i == 0 || i == N - 1 ? '!' : '')).join(' ');
-    if (n > 0) T.savoirs = Array.from({ length: n + 1 }, (_, i) => i * .93 / n + .035 + '!').join(' ');
-    if (E.fig) T.tunnel = suite(E.fig.length, i => (i + .66) / (E.fig.length - .4)); if (E.fac) T.quai = suite(E.fac.length, i => i / (E.fac.length - 1)); if (E.marches) T.escalier = suite(E.marches.length, i => i / (E.marches.length - 1));
-    const L = []; let lu = null; const finir = () => { if (lu) { L.push({ y: lu.t, texte: true }, { y: Math.max(lu.t, lu.b - H), fort: true }); lu = null } };
-    for (const e of $$('section', page)) {
-      const { t, h } = place(e), c = [...e.classList].find(c => T[c] || this.courts[c]), a = T[c] || (h < H * 1.35 && this.courts[c]);
-      if (e.classList.contains('raies')) { finir(); L.push({ y: t - $('#tete').offsetHeight, fort: true }) }
-      else if (e.classList.contains('mur')) { finir(); Table.pas.forEach(p => L.push({ y: t + p.c * innerHeight * .64, fort: !p.o })) }
-      else if (a) { finir(); for (const x of a.split(' ')) L.push({ y: t + parseFloat(x) * (h - H), fort: x.endsWith('!') }) }
-      else if (lu) lu.b = t + h; else lu = { t, b: t + h }
-    }
-    finir(); const G = []; for (const x of L) { const d = G.at(-1); if (d && x.y - d.y < H * .16) { x.fort ||= d.fort; x.texte ||= d.texte; G.pop() } G.push(x) } G.at(-1).texte = true; this.L = G;
-    this.el.innerHTML = G.map(x => `<i${x.fort ? ' class="fort"' : ''} style="top:${Math.max(0, Math.round(x.y))}px"></i>`).join('')
+  T: { ouv: [0, .45, .92], manif: [.2, .4, .6, .8, 1], villes: [.08, .36, .64, .92], coupes: [.12, .36, .61, .88] },
+  Z: [], y: 0, vu: null, reste: 0, der: 0, doigt: false,
+  mesurer() {
+    this.Z = []; if (calme || !tactile) return; const H = innerHeight, T = { ...this.T }, suite = (N, f) => Array.from({ length: N }, (_, i) => f(i)), n = (E.pas || []).length - 1;
+    if (n > 0) T.savoirs = suite(n + 1, i => i * .93 / n + .035);
+    if (S.tunnel) T.tunnel = suite(E.fig.length, i => (i + .66) / (E.fig.length - .4)); if (S.quai) T.quai = suite(E.fac.length, i => i / (E.fac.length - 1)); if (S.escalier) T.escalier = suite(E.marches.length, i => i / (E.marches.length - 1));
+    for (const [c, a] of Object.entries(T)) { const s = S[c]; if (s) { const d = s.h - H; this.Z.push({ t: s.t, f: s.t + d, R: a.map(p => s.t + Math.min(1, p) * d), pas: true }) } }
+    if (S.mur) this.Z.push({ t: S.mur.t, f: S.mur.t + S.mur.h - H, R: Table.pas.map((p, k) => Table.arret(k)) })
   },
-  lacher() { document.documentElement.classList.remove('scene', 'lire') }, // un lien ou un retour va droit à sa place, sans être retenu
-  sens(d) { // dès que le doigt part : va-t-on vers une étape de scène, ou reste-t-on dans un texte ?
-    const L = this.L, y = scrollY; let i = -1; while (i < L.length - 1 && L[i + 1].y <= y + 3) i++; if (d < 0 && i > 0 && y - L[i].y < 4) i--; // i : l'étape au-dessus du passage qu'on va parcourir
-    const a = L[i], z = L[i + 1], reste = !a || !z ? 1e9 : d > 0 ? z.y - y : y - a.y; const scene = !!a && !!z && (!a.texte || reste < this.sonde().offsetHeight * .45), C = document.documentElement.classList; C.toggle('scene', scene); C.toggle('lire', !scene);
-    const quitte = scene ? null : this.el.children[d > 0 ? i : i + 1]; if (quitte != this.quitte) { this.quitte?.classList.remove('quitte'); quitte?.classList.add('quitte'); this.quitte = quitte } // dans un texte, l'étape qu'on laisse derrière soi ne rappelle pas
+  attarder(z, y) { // la page avance d'un trait, l'image ralentit près de ses beaux moments
+    const A = z.R, n = A.length; let i = -1; while (i < n - 1 && A[i + 1] <= y) i++; if (!z.pas || i < 0 || i > n - 2) return y; const u = (y - A[i]) / (A[i + 1] - A[i]); return mix(A[i], A[i + 1], mix(u, u * u * (3 - 2 * u), .5))
   },
-  ecouter() { let y0 = null; addEventListener('touchstart', e => { y0 = e.touches.length == 1 ? e.touches[0].clientY : null }, { passive: true }); addEventListener('touchmove', e => { if (y0 === null) return; const d = y0 - e.touches[0].clientY; if (Math.abs(d) > 4) { y0 = null; this.sens(d) } }, { passive: true }) },
-  sonde() { if (!this.el) { this.el = document.createElement('div'); this.el.id = 'haltes'; this.el.setAttribute('aria-hidden', 'true'); this.s = document.createElement('div'); this.s.className = 'sonde'; document.body.append(this.el, this.s); this.ecouter() } return this.s }
+  image(y, t, dt) { // y : la hauteur de la page ; ce qui sort : la hauteur que montrent les scènes
+    const z = this.Z.find(z => y > z.t && y < z.f), H = innerHeight, dy = y - this.y; this.y = y; if (Math.abs(dy) > .4) this.der = t;
+    if (!z) { this.reste = 0; this.vu = y; return y }
+    const w = this.attarder(z, y); this.reste *= Math.exp(-Math.abs(dy) / (H * .7)); // on repart : l'écart se résorbe avec le chemin, jamais en marche arrière
+    if (!this.doigt && t - this.der > 160) { const but = z.R.reduce((a, b) => Math.abs(b - w) < Math.abs(a - w) ? b : a) - w; if (Math.abs(but) < H * .5) this.reste = mix(this.reste, but, 1 - Math.exp(-dt / 330)) }
+    let v = mix(this.vu ?? y, w + this.reste, 1 - Math.exp(-dt / 170)); v = borne(v, y - (z.f - y) * 1.2, y + (y - z.t) * 1.2); return this.vu = borne(v, z.t, z.f)
+  }
 };
+for (const [e, d] of [['touchstart', 1], ['touchend', 0], ['touchcancel', 0]]) addEventListener(e, x => { Rythme.doigt = d > 0 || x.touches.length > 0 }, { passive: true });
 
 // ======================================================== mesures
 function ajuster() {
@@ -100,12 +94,11 @@ function mesurer() {
   for (const c of ['ouv', 'manif', 'raies', 'villes', 'panneau', 'savoirs', 'coupes', 'contact', 'trainee', 'terre', 'tunnel', 'quai', 'escalier', 'court', 'but', 'mur']) { const s = $('.' + c, page); if (s) S[c] = place(s) }
   zones = $$('[data-f]', page).map(s => ({ ...place(s), f: s.dataset.f, e: s.dataset.e })); globes = $$('[data-g]', page).map(s => { const p = place(s); return { y: p.t + Math.max(0, p.h - innerHeight) / 2, i: +s.dataset.g } });
   S.noms = $$('.m1', page).map(e => ({ ...place(e), plan: e.parentElement.className.match(/plan-(\w)/)[1], L: $$('.l', e) })); S.chiffres = $$('.chiffres li', page).map((e, i) => ({ ...place(e), i }));
-  Rythme.poser();
   S.legendes = $$('.e2', page).map(e => ({ ...place(e), l: $('.e-lieu', e) }));
   S.lieux = $$('.lieu', page).map((e, i) => { const h = $('h2', e), T = place(e).t; return { ...place(h), i, T, a: Math.min(.55, (place(h).t - T) / innerHeight * .85), em: parseFloat(getComputedStyle(h).fontSize), L: $$('.l', h).map(l => ({ l, x: l.offsetLeft })) } });
   if (S.manif) { const c = E.bloc.parentElement.getBoundingClientRect(), r = E.blanc.getBoundingClientRect(); S.manif.r = { x: r.left, y: r.top - c.top, w: r.width, h: r.height } }
   if (S.court) { S.court.g = { y: $('.lignes-court').offsetTop, h: $('.lignes-court').offsetHeight }; S.court.p = $$('[data-pl]', page).map(f => ({ i: $('img', f), k: +f.dataset.pl, ...place(f) })) }
-  if (S.but) S.but.l = $('.cri', page).scrollWidth; if (S.mur) Table.mesurer(S.mur); Plan.mesurer(); Bande.mesurer(); if (tifo && S.contact) { tifo.mesurer(); tifo.tout() }
+  if (S.but) S.but.l = $('.cri', page).scrollWidth; if (S.mur) Table.mesurer(S.mur); Rythme.mesurer(); Plan.mesurer(); Bande.mesurer(); if (tifo && S.contact) { tifo.mesurer(); tifo.tout() }
 }
 let teinteActuelle = '';
 function teinter(y, net) { const m = y + innerHeight * .55; let z = zones[0]; for (const o of zones) if (o.t <= m) z = o; if (!z) return; let f = z.f, e = z.e; if (S.mur && z.t == S.mur.t) { f = Table.teinte(); e = encre(f) } if (teinteActuelle == f + e) return; teinteActuelle = f + e; const h = document.documentElement; if (net) h.classList.add('net'); h.style.setProperty('--f', f); h.style.setProperty('--e', e); h.style.setProperty('--t', encre(f)); if (net) setTimeout(() => h.classList.remove('net'), 60) }
@@ -214,7 +207,7 @@ async function aller(va, o = {}) {
   occupe = false; if (ensuite) { const n = ensuite; ensuite = null; aller(...n) }
 }
 async function passer(va, o) {
-  const [p, a] = va.split('/'), l = o.langue || ici.l, meme = p == ici.p && l == ici.l; ouvrirMenu(false); Rythme.lacher();
+  const [p, a] = va.split('/'), l = o.langue || ici.l, meme = p == ici.p && l == ici.l; ouvrirMenu(false);
   if (meme && (calme || Math.abs((o.y ?? cibleY(a)) - scrollY) < innerHeight * 2.2)) { noter(l, p, a, o); scrollTo({ top: o.y ?? cibleY(a), behavior: calme || o.retour ? 'auto' : 'smooth' }); return }
   occupe = true; let neuf = null; if (!meme) { const c = charger(l, p).catch(() => 'rien'); neuf = await Promise.race([c, attendre(260)]); if (neuf == 'rien') { location.href = adresse(l, p, a); return } }
   // l'image qui passe d'une page à l'autre
