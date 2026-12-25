@@ -695,7 +695,7 @@ Ce que j'aime
 regarder
 
 @intro
-J'ai toujours aimé m'intéresser à l'art dans sa globalité, sans être un expert pour autant. Je profite donc de la fin de ce site pour faire défiler quelques œuvres qui rejoignent mes passions et mes expériences. Aucune n'est de moi !
+J'ai toujours aimé m'intéresser à l'art dans sa globalité, sans être un expert pour autant. Je profite donc de la fin de ce site pour faire défiler quelques œuvres qui rejoignent mes passions et mes expériences.
 
 # Un bloc par famille : le grand mot, une phrase, puis le lien.
 @football
