@@ -170,7 +170,7 @@ const corps = {
     <div class="txt"><p>${o.un('accueil', 'passions-texte')}</p></div>
   </section>
   <section class="coupes" data-f="#ffffff" data-e="#000000"
-    data-k="0|0 0 0 0|kyoto-torii|.18;.2|0 0 0 0|kyoto-torii|.18;.26|0 0 0 0|roland-garros-terre|.18|c;.45|0 0 0 0|roland-garros-terre|.18;.51|0 0 0 0|#ffc4c0|0|c;.7|0 0 0 0|#ffc4c0|0;.76|0 0 0 0|regarder|.2|c;1|0 0 0 0|regarder|.2">
+    data-k="0|0 0 0 0|kyoto-torii|.18;.2|0 0 0 0|kyoto-torii|.18;.26|0 0 0 0|roland-garros-terre|.18;.45|0 0 0 0|roland-garros-terre|.18;.51|0 0 0 0|#ffc4c0|0;.7|0 0 0 0|#ffc4c0|0;.76|0 0 0 0|regarder|.2;1|0 0 0 0|regarder|.2">
     <div class="colle">${mots.map(([mot, texte], i) => lien(o, ['passions/voyage', 'passions/sport', 'passions/journalisme', 'inspirations'][i], `<b>${mot}</b><span>${texte || ''}</span>`)).join('\n      ')}</div>
   </section>
 
