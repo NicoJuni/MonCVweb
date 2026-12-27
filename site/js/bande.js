@@ -93,9 +93,10 @@ const Bande = {
   },
 
   image(t) {
-    const cible = scrollY; this.y = calme || Math.abs(cible - this.y) > innerHeight * 3 ? cible : mix(this.y, cible, .2); if (Math.abs(cible - this.y) < .3) this.y = cible;
+    const cible = scrollY, dt = Math.min(50, Math.max(0, t - (this.t ?? t - 16))); this.t = t; this.y = calme || Math.abs(cible - this.y) > innerHeight * 3 ? cible : mix(this.y, cible, 1 - .8 ** (dt / 16.7)); // la même souplesse à 60 et à 120 images par seconde
+    if (Math.abs(cible - this.y) < .3) this.y = cible; Regard.image(this.y, t);
     if (this.force) { const F = this.force, p = borne((t - F.t0) / F.d), q = doux(p); this.rendre({ b: F.de.map((v, j) => mix(v, F.a[j], q)), a: F.i0, z: F.i1 == F.i0 ? null : F.i1, p: F.glisse ? q : 1, v: mix(F.v0, F.v1, q), f: F.f0, g: F.f1, q }); if (p >= 1) { const f = F.fin; if (!F.tenir) this.force = null; if (f) { F.fin = null; f() } } return }
-    const e = this.etat(this.y); this.rendre(this.dernier = this.survol ? { ...e, ...this.survol(e) } : e)
+    const e = Regard.bande(this.etat(this.y), this.y, t); this.rendre(this.dernier = this.survol ? { ...e, ...this.survol(e) } : e)
   },
   vers(a, img, d, o = {}) { return new Promise(r => { if (calme) d = 1; const e = this.dernier || this.etat(this.y); this.force = { de: [...this.boite], a, i0: o.i0 || (e.z && e.p > .5 ? e.z : e.a), i1: img, v0: +this.voile.style.opacity || 0, v1: o.v || 0, f0: o.f0 || this.forme || 'rect', f1: o.f1 || 'rect', d, t0: performance.now(), glisse: o.glisse, tenir: o.tenir, fin: r } }) }
 };

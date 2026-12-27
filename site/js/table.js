@@ -48,10 +48,10 @@ const Table = {
   etape(i) { return this.pas.findIndex(p => p.o && p.o.i == i) },                      // l'étape d'une image
   ou(y) { const d = (y - this.S.t) / this.unite, P = this.pas; let i = 0; while (i < P.length - 2 && P[i + 1].c <= d) i++; return i + borne((d - P[i].c) / (P[i + 1].c - P[i].c)) },
   lieu(k) { const p = this.pas[k]; if (!p || k < 2) return this.large; if (p.o) return { x: p.o.x + p.o.sx, y: p.o.y + p.o.sy, z: 1 / p.o.s }; return { x: p.f.cx, y: p.f.cy, z: 1 } },
-  chemin(u) { const n = this.pas.length - 1, i = Math.min(n - 1, Math.floor(u)), q = doux(borne((u - i - .2) / .6)), a = this.lieu(i), b = this.lieu(i + 1), deux = this.pas[i].o && this.pas[i + 1].o, d = Math.min(1, Math.hypot(a.x - b.x, a.y - b.y) / this.u), recul = i > 1 ? 1 - (deux ? .4 : .22) * d * Math.sin(Math.PI * q) : 1; return { x: mix(a.x, b.x, q), y: mix(a.y, b.y, q), z: mix(a.z, b.z, q) * recul } },
+  chemin(u, x) { const n = this.pas.length - 1, i = x ? x.lo : Math.min(n - 1, Math.floor(u)), j = x ? x.hi : i + 1, q = x ? borne(x.q) : doux(borne((u - i - .2) / .6)), a = this.lieu(i), b = this.lieu(j), deux = this.pas[i].o && this.pas[j].o, d = Math.min(1, Math.hypot(a.x - b.x, a.y - b.y) / this.u), recul = i > 1 ? 1 - (deux ? .4 : .22) * d * Math.sin(Math.PI * q) : 1; return { x: mix(a.x, b.x, q), y: mix(a.y, b.y, q), z: mix(a.z, b.z, q) * recul } },
 
   arriver() { this.t0 = performance.now() + 420; this.off.x = this.off.y = 0; this.vol = null },
-  aller(k) { if (!this.S) return; k = borne(k, 0, this.pas.length - 1); const y = this.arret(k), p = this.pas[k]; this.vise = p.o ? p.o.i : -1; this.vol = calme ? null : { de: { ...this.cam }, t0: performance.now(), d: 950 }; Object.assign(this.off, { x: 0, y: 0, vx: 0, vy: 0 }); scrollTo(0, y); Bande.y = y },
+  aller(k) { if (!this.S) return; k = borne(k, 0, this.pas.length - 1); const y = this.arret(k), p = this.pas[k]; this.vise = p.o ? p.o.i : -1; this.vol = calme ? null : { de: { ...this.cam }, t0: performance.now(), d: 950 }; Object.assign(this.off, { x: 0, y: 0, vx: 0, vy: 0 }); scrollTo(0, y); Bande.y = y; Regard.oublier('mur') },
   voler(i, court) { if (court && i == this.foyer) return; this.aller(this.etape(i)) },
   teinte() { if (!this.S) return '#ffffff'; if (this.foyer >= 0) return this.L[this.foyer].c || '#ffffff'; const p = this.pas[Math.round(this.pos)]; return p && p.f && !p.o ? p.f.c : p && p.f ? p.f.c : '#ffffff' },
 
@@ -60,7 +60,7 @@ const Table = {
     // l'élan : on lâche, ça glisse, ça s'arrête
     if (!O.tenu) { O.x += O.vx * dt; O.y += O.vy * dt; O.vx *= f; O.vy *= f; if (Math.abs(y - (this.yy ?? y)) > .6) { O.x *= .93; O.y *= .93 } } this.yy = y;
     for (const o of this.L) if (!o.tenu) { o.dx += o.vx * dt; o.dy += o.vy * dt; o.dr += o.vr * dt / 16; o.vx *= f; o.vy *= f; o.vr *= f; const X = o.x + o.dx, Y = o.y + o.dy, m = U * .4; if (X < x0 - m || X > x1 + m) { o.vx *= -.6; o.dx = borne(X, x0 - m, x1 + m) - o.x } if (Y < y0 - m || Y > y1 + m) { o.vy *= -.6; o.dy = borne(Y, y0 - m, y1 + m) - o.y } const k = 1 - Math.pow(.94, dt / 16); o.sx = mix(o.sx, o.dx, k); o.sy = mix(o.sy, o.dy, k); if (Math.abs(o.vr) < .02) o.dr *= Math.pow(.97, dt / 16) }
-    const u = this.pos = this.ou(y), c = this.chemin(u); if (u > .9) { c.x = borne(c.x + O.x, x0 - U * .3, x1 + U * .3); c.y = borne(c.y + O.y, y0 - U * .3, y1 + U * .3) }
+    const x = Regard.E.mur?.saut, u = this.pos = Regard.u('mur', this.ou(y)), c = this.chemin(u, x); if (u > .9) { c.x = borne(c.x + O.x, x0 - U * .3, x1 + U * .3); c.y = borne(c.y + O.y, y0 - U * .3, y1 + U * .3) }
     if (this.vol) { const V = this.vol, p = borne((t - V.t0) / V.d), q = doux(p), l = borne(Math.hypot(c.x - V.de.x, c.y - V.de.y) / U / 1.5); c.x = mix(V.de.x, c.x, q); c.y = mix(V.de.y, c.y, q); c.z = mix(V.de.z, c.z, q) * (1 - .5 * l * Math.sin(Math.PI * q)); if (p >= 1) this.vol = null }
     this.cam = c; const p = this.penche; p.x = mix(p.x, p.cx, .06); p.y = mix(p.y, p.cy, .06);
     const donne = calme ? (u > .5 ? 1 : 0) : borne((u - .08) / .84), n = this.L.length, zoome = borne((c.z - 1.12) / .5), A = this.pile; let F = -1, fm = .34;
@@ -73,7 +73,7 @@ const Table = {
     }
     this.foyer = F; this.net = fm; if (!this.vol) this.vise = F;
     for (const g of this.F) { // les grands mots et leur phrase
-      const q = calme ? donne : sort(borne((donne - .42 - g.i * .09) / .34)), k = 2 + this.pas.slice(2).findIndex(p => p.f == g), d = Math.abs(u - k), v = borne(1.5 - d * 3.4); g.m.style.transform = `translate(${this.cx + (g.x - c.x) * c.z}px,${this.cy + (g.y - c.y) * c.z}px) scale(${c.z})`; g.m.style.clipPath = q >= 1 ? 'none' : `inset(${(1 - q) * 100}% -5% 0 -5%)`; g.m.style.visibility = q > 0 ? 'visible' : 'hidden';
+      const q = calme ? donne : sort(borne((donne - .42 - g.i * .09) / .34)), k = 2 + this.pas.slice(2).findIndex(p => p.f == g), d = x ? k == x.lo ? x.q : k == x.hi ? 1 - x.q : 9 : Math.abs(u - k), v = borne(1.5 - d * 3.4); g.m.style.transform = `translate(${this.cx + (g.x - c.x) * c.z}px,${this.cy + (g.y - c.y) * c.z}px) scale(${c.z})`; g.m.style.clipPath = q >= 1 ? 'none' : `inset(${(1 - q) * 100}% -5% 0 -5%)`; g.m.style.visibility = q > 0 ? 'visible' : 'hidden';
       g.phrase.style.visibility = v > 0 ? 'visible' : 'hidden'; g.phrase.style.opacity = v; g.phrase.style.transform = calme ? 'none' : `translateY(${(1 - v) * 26 * (u > k ? -1 : 1)}px)`
     }
     const v = borne(1 - u * 3.2); this.intro.style.visibility = v > 0 ? 'visible' : 'hidden'; this.intro.style.opacity = v; this.intro.style.transform = calme ? 'none' : `translateX(${-(1 - v) * 6}vw)`

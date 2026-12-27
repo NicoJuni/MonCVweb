@@ -150,7 +150,7 @@ section{position:relative}
 .petit .panneau .colle{--u:min(7.4vh,17vw)}.petit .p-rang:nth-child(n+6){display:flex}
 
 /* les compétences : des mots géants traversent la fenêtre */
-.savoirs{height:calc(100vh + var(--pas)*88vh)}
+.savoirs{height:calc(100vh + var(--pas)*100vh)}
 .savoirs h3,.s-blanc b:not(.s-t2){position:absolute;left:0;right:0;top:calc(var(--hh) + (100vh - var(--hh))*.25);translate:0 -50%;font:600 12vw/.86 Clash;letter-spacing:-.035em;text-align:center;white-space:nowrap}
 .s-l{display:block;width:max-content;margin-inline:auto;will-change:transform}
 .savoirs h2,.s-t2{position:absolute;inset:var(--hh) var(--m) 26vh;display:grid;grid-template-columns:1fr 1fr;gap:44vw;align-items:center;font:600 clamp(30px,3.7vw,70px)/1 Clash;letter-spacing:-.022em;text-wrap:balance}
@@ -273,14 +273,14 @@ section{position:relative}
 .lieu>*{max-width:33em}.lieu h2{width:60vw;max-width:none;font:900 15vw/.95 Mattone;letter-spacing:-.055em;margin-bottom:.25em}.lieu .cle{font:600 clamp(24px,2.5vw,46px)/1.05 Clash;letter-spacing:-.018em;margin-bottom:.8em;width:42vw}.lieu p{width:42vw}.lieu p+p:not(.cle+p){margin-top:1em}
 .lieu:not(.droite) h2{white-space:nowrap}.droite.lieu{padding:14vh var(--m) 14vh 38vw}.droite h2{font-size:9.6vw}
 .petit .lieu{padding:42vh var(--m) 9vh!important}.petit .lieu h2{width:auto;font-size:21vw}.petit .lieu.droite h2{font-size:14.6vw}.petit .lieu p{width:auto}
-.tunnel{height:700vh}.tunnel figure{position:absolute;inset:0;overflow:hidden;visibility:hidden;will-change:transform}
+.tunnel{height:900vh}.tunnel figure{position:absolute;inset:0;overflow:hidden;visibility:hidden;will-change:transform}
 .tunnel img{width:100%;height:100%;object-fit:cover}
 .tunnel b{position:absolute;left:2.4vw;bottom:3.5vh;font:900 9vw/.8 Mattone;letter-spacing:-.055em;color:#fff}
-.quai{height:500vh}.facades{position:absolute;inset:var(--hh) var(--m) 0;display:flex;gap:clamp(4px,.6vw,10px)}
+.quai{height:640vh}.facades{position:absolute;inset:var(--hh) var(--m) 0;display:flex;gap:clamp(4px,.6vw,10px)}
 .facades figure{position:relative;flex:1 1 0;min-width:0;margin-top:calc(var(--h)*1vh);overflow:hidden}.facades img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .facades b{position:absolute;left:14px;bottom:14px;color:#fff;font:900 clamp(20px,2.7vw,48px)/1 Mattone;letter-spacing:-.045em;white-space:nowrap;opacity:0}
 .petit .facades b{left:9px;bottom:10px;font-size:min(4.3vw,20px)}
-.escalier{height:600vh}.pente{position:absolute;left:0;top:0;will-change:transform}
+.escalier{height:660vh}.pente{position:absolute;left:0;top:0;will-change:transform}
 .pente figure{position:absolute;width:42vw;height:64vh}.pente img{width:100%;height:100%;object-fit:cover}
 .pente b{position:absolute;left:calc(100% + 1.4vw);top:0;font:900 3.6vw/.9 Mattone;letter-spacing:-.05em}
 .petit .pente figure{width:68vw;height:52vh}.petit .pente b{left:0;top:-1.15em;font-size:8vw}
