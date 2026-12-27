@@ -68,11 +68,11 @@ const Bande = {
   },
 
   poser(c, B, gliss, haut) {
-    const W = innerWidth, H = innerHeight, l = B[3] / 100 * W, t = B[0] / 100 * H, bw = Math.max(1, W - l - B[1] / 100 * W), bh = Math.max(1, H - t - B[2] / 100 * H), cle = [l, t, bw, bh, gliss, W, H, 9 * Rythme.souffle].map(v => v.toFixed(2)).join(); c.el.style.visibility = 'visible'; c.el.style.zIndex = haut ? 2 : 1;
+    const W = innerWidth, H = innerHeight, l = B[3] / 100 * W, t = B[0] / 100 * H, bw = Math.max(1, W - l - B[1] / 100 * W), bh = Math.max(1, H - t - B[2] / 100 * H), cle = [l, t, bw, bh, gliss, W, H].map(v => v.toFixed(2)).join(); c.el.style.visibility = 'visible'; c.el.style.zIndex = haut ? 2 : 1;
     if (c.globe) { dessinerGlobe(c, l, t, bw, bh); c.el.style.transform = `translateY(${gliss * bh}px)`; return }
     if (c.vu == cle) return; c.vu = cle;
     if (c.plat) { c.el.style.width = W + 'px'; c.el.style.height = H + 'px'; c.el.style.transform = `translateY(${gliss * H}px)`; return }
-    const s = Math.max(bw / c.w, bh / c.h) * (1.03 + Rythme.souffle), x = l + (bw - c.w * s) * c.p[0], y0 = t + (bh - c.h * s) * c.p[1], y = y0 + gliss * bh; c.el.style.transform = `translate3d(${x}px,${y}px,0) scale(${s})`;
+    const s = Math.max(bw / c.w, bh / c.h) * 1.03, x = l + (bw - c.w * s) * c.p[0], y0 = t + (bh - c.h * s) * c.p[1], y = y0 + gliss * bh; c.el.style.transform = `translate3d(${x}px,${y}px,0) scale(${s})`;
     c.el.style.clipPath = gliss > 0 ? `inset(${Math.max(0, (t - y0) / s)}px 0 0 0)` : 'none'
   },
   decoupe(b, f, g, q) { // la silhouette de la fenêtre
@@ -94,11 +94,11 @@ const Bande = {
   },
 
   image(t) {
-    const cible = scrollY, dt = Math.min(50, t - (this.t || t - 16)); this.t = t; if (this.y !== this.pose) { this.page = this.y; Rythme.vu = null } // placée d'un coup par un lien ou un retour
+    const cible = scrollY, dt = Math.min(50, t - (this.t || t - 16)); this.t = t; if (this.y !== this.pose) { this.page = this.y; Plans.placer(this.y) } // placée d'un coup par un lien ou un retour
     this.page = calme || Math.abs(cible - this.page) > innerHeight * 3 ? cible : mix(this.page, cible, 1 - Math.exp(-dt / 75)); if (Math.abs(cible - this.page) < .3) this.page = cible; // la même souplesse sur tous les écrans
-    this.pose = this.y = Rythme.image(this.page, t, dt);
-    if (this.force) { const F = this.force, p = borne((t - F.t0) / F.d), q = doux(p); this.rendre({ b: F.de.map((v, j) => mix(v, F.a[j], q)), a: F.i0, z: F.i1 == F.i0 ? null : F.i1, p: F.glisse ? q : 1, v: mix(F.v0, F.v1, q), f: F.f0, g: F.f1, q }); if (p >= 1) { const f = F.fin; if (!F.tenir) this.force = null; if (f) { F.fin = null; f() } } return }
-    const e = this.etat(this.y); this.rendre(this.dernier = this.survol ? { ...e, ...this.survol(e) } : e)
+    if (Math.abs(this.page - (Plans.av ?? this.page)) > innerHeight * 2.5) Plans.placer(this.page); Plans.image(this.page, t, dt); this.pose = this.y = this.page;
+    if (this.force) { const F = this.force, p = borne((t - F.t0) / F.d), q = doux(p); this.rendre({ b: F.de.map((v, j) => mix(v, F.a[j], q)), a: F.i0, z: F.i1 == F.i0 ? null : F.i1, p: F.glisse ? q : 1, v: mix(F.v0, F.v1, q), f: F.f0, g: F.f1, q }); if (p >= 1) { const f = F.fin; if (!F.tenir) this.force = null; if (f) { F.fin = null; f() } this.im = F.i1; this.ech = this.paire = this.rac = null; this.src = '' } return }
+    const e = calme ? this.etat(this.y) : this.parPlans(this.y, t, dt); this.rendre(this.dernier = this.survol ? { ...e, ...this.survol(e) } : e)
   },
   vers(a, img, d, o = {}) { return new Promise(r => { if (calme) d = 1; const e = this.dernier || this.etat(this.y); this.force = { de: [...this.boite], a, i0: o.i0 || (e.z && e.p > .5 ? e.z : e.a), i1: img, v0: +this.voile.style.opacity || 0, v1: o.v || 0, f0: o.f0 || this.forme || 'rect', f1: o.f1 || 'rect', d, t0: performance.now(), glisse: o.glisse, tenir: o.tenir, fin: r } }) }
 };

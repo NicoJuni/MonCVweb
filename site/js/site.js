@@ -47,47 +47,18 @@ const Libre = {
   image(t) { const dt = Math.min(50, t - (this.t || t)); this.t = t; if (!this.tenu) { this.lon += this.vx * dt / 16 + (calme ? 0 : dt * .0045); this.lat = borne(this.lat + this.vy * dt / 16, -65, 78); const f = Math.pow(.94, dt / 16); this.vx *= f; this.vy *= f } const G = Bande.globe; G.lon = this.lon; G.lat = this.lat; G.zoom = 1; G.trait = -1 }
 };
 
-// ======================================================== le rythme des scènes
-// La page défile librement. Dans une scène fixe (.colle), le défilement décide seulement QUAND on passe à l'étape suivante ;
-// le changement se joue ensuite à sa propre vitesse, puis l'étape reste le temps de lire ou de regarder, même si on fait défiler vite.
-const Rythme = {
-  Z: [], z: null, vu: null, i: 0, s: 0, y0: 0, t0: 0, avant: 0, v: 0, d: 0, souffle: 0,
-  mesurer() { // d : durée d'un changement ; lire : temps de lecture garanti ensuite ; M : la partie de la scène où ça bouge vraiment ; prem : la première étape vient plus tôt
-    this.Z = []; if (calme) return; const H = innerHeight, suite = (N, f) => Array.from({ length: N }, (_, i) => f(i)), T = {
-      ouv: { M: [[0, .42], [.6, .84]], d: 1700, lire: 200, prem: .12 }, manif: { M: [[0, .15], [.24, .35], [.44, .55], [.64, .8], [.84, 1]], d: 1500, lire: 500, prem: .35 },
-      villes: { M: [[.1, .3], [.44, .56], [.72, .84]], d: 1700, lire: 1100 }, coupes: { M: [[.2, .26], [.45, .51], [.7, .76]], d: 1500, lire: 900 }
-    }, n = (E.pas || []).length - 1;
-    if (n > 0) { const a = .07, k = (1 - a) / n; T.savoirs = { M: suite(n, i => [i * k + a, (i + 1) * k]), d: 1600, lire: 1300 } }
-    if (S.tunnel) { const N = E.fig.length, r = i => Math.min(1, (i + .66) / (N - .4)); T.tunnel = { M: suite(N, i => [i ? r(i - 1) : 0, r(i)]), d: 1500, lire: 500, prem: .15, doux: 1 } }
-    for (const [c, L, d] of [['quai', E.fac, 1300], ['escalier', E.marches, 1400]]) if (S[c]) { const N = L.length - 1; T[c] = { M: suite(N, i => [i / N, (i + 1) / N]), d, lire: 600, doux: 1 } }
-    for (const [nom, o] of Object.entries(T)) { const s = S[nom]; if (!s) continue; const h = s.h - H, M = o.M.map(m => m.map(p => s.t + p * h)); if (h > H * .5) this.Z.push({ ...o, nom, t: s.t, f: s.t + h, M, R: [s.t, ...M.slice(1).map((m, i) => (M[i][1] + m[0]) / 2), s.t + h] }) }
-    if (S.mur) { const R = Table.pas.map((p, k) => Table.arret(k)); this.Z.push({ nom: 'mur', t: S.mur.t, f: S.mur.t + S.mur.h - H, M: R.slice(1).map((y, i) => [R[i], y]), R, d: 1900, lire: 600 }) }
-    if (this.z) { this.z = this.Z.find(z => z.nom == this.z.nom) || null; this.y0 = this.avant }
-  },
-  image(y, t, dt) { // y : la hauteur de la page ; ce qui sort : la hauteur que montrent les scènes
-    const H = innerHeight, z = this.Z.find(z => y > z.t && y < z.f), av = this.avant; this.avant = y; this.v = Math.abs(y - av) > H * 2 ? 0 : mix(this.v, Math.abs(y - av) / Math.max(4, dt), 1 - Math.exp(-dt / 1800)); this.souffle = mix(this.souffle, z ? .02 * (1 - Math.cos((y - z.t) / H * 3.2)) : 0, 1 - Math.exp(-dt / 260)); // l'image respire un peu avec le doigt ou la molette, même entre deux étapes
-    if (!z) { this.z = null; return this.vu = y }
-    const L = z.M.length; if (z != this.z || this.vu === null) { const pose = this.vu === null || Math.abs(y - av) > H * 2; this.z = z; this.t0 = -1e9; this.d = z.d; this.i = pose ? z.R.reduce((m, r, i) => Math.abs(r - y) < Math.abs(z.R[m] - y) ? i : m, 0) : av <= z.t ? 0 : L; this.s = this.i; this.y0 = pose ? y : this.i ? z.f : z.t }
-    const tenir = (reste, n) => borne(.85 * reste / Math.max(.05, this.v) / Math.max(1, n), 650, z.d + z.lire), // à cette allure, combien de temps peut rester chaque étape sans en sauter une ?
-      garde = (reste, n) => t - this.t0 > tenir(reste, n), passer = (d, reste, n) => { this.i += d; this.y0 = y; this.t0 = t; this.d = borne(tenir(reste, n) * .8, 750, z.d) };
-    if (this.i < L) { const pas = (z.f - this.y0) / (L - this.i + .95) * (this.i ? 1 : z.prem || 1); if (y > this.y0 + pas) garde(z.f - y, L - this.i) ? passer(1, z.f - y, L - this.i) : this.y0 = Math.max(this.y0, y - pas * .75) }
-    if (this.i > 0) { const pas = (this.y0 - z.t) / (this.i + .7); if (y < this.y0 - pas) garde(y - z.t, this.i) ? passer(-1, y - z.t, this.i) : this.y0 = Math.min(this.y0, y + pas * .75) }
-    const min = L - (z.f - y) / (H * .32), max = (y - z.t) / (H * (z.prem ? .08 : .2)); this.i = borne(this.i, Math.min(L, Math.ceil(min)), Math.max(0, Math.floor(max))); // on quitte la scène : elle a fini à temps
-    const e = this.i - this.s; this.s = borne(this.s + Math.sign(e) * Math.min(Math.abs(e), dt / (this.d || z.d) * Math.max(1, Math.abs(e))), min, Math.max(0, max));
-    const k = Math.min(L - 1, Math.floor(this.s)), q = this.s - k; if (this.s >= L) return this.vu = z.R[L]; if (q < 1e-4) return this.vu = z.R[k]; return this.vu = mix(z.M[k][0], z.M[k][1], z.doux ? doux(q) : q)
-  }
-};
-
 // ---- la molette et le pavé tactile : un peu moins vite, avec un départ et un arrêt en douceur
 const Roue = {
-  but: null, y: 0, dit: 0,
+  but: null, y: 0, dit: 0, r: 0, te: 0,
   tourner(e) {
     if (calme || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !$('#vue')?.hidden || $('#nav')?.classList.contains('ouvert') || e.target.closest?.('#plan')) return;
-    e.preventDefault(); if (occupe) return; const d = e.deltaY * [1, 18, innerHeight][e.deltaMode], fin = document.documentElement.scrollHeight - innerHeight; if (this.but === null) this.but = this.y = this.dit = scrollY; this.but = borne(this.but + d * .72, 0, fin)
+    e.preventDefault(); if (occupe) return; let d = e.deltaY * [1, 18, innerHeight][e.deltaMode]; d *= this.mesure(d, e.timeStamp); const fin = document.documentElement.scrollHeight - innerHeight; if (this.but === null) this.but = this.y = this.dit = scrollY; this.but = d * (this.but - this.y) < 0 ? borne(this.y + d, 0, fin) : borne(borne(this.but + d, this.y - innerHeight * .85, this.y + innerHeight * .85), 0, fin)
   },
+  // un geste lent garde sa vitesse ; plus il est fort, plus il est retenu : trois impulsions ne s'additionnent plus
+  mesure(d, t) { const e = Math.min(120, Math.max(8, t - this.te)); this.te = t; this.r = mix(this.r, Math.abs(d) / e, 1 - Math.exp(-e / 70)); return .84 / (1 + this.r / (innerHeight * (Plans.z ? 1.42 : 2.45) / 1000)) },
   image(dt) {
     if (this.but === null) return; if (occupe || Math.abs(scrollY - this.dit) > 3) { this.but = null; return } // un lien, le clavier ou la barre de défilement ont repris la main
-    this.y = mix(this.y, this.but, 1 - Math.exp(-dt / 130)); const fini = Math.abs(this.but - this.y) < .4; if (fini) this.y = this.but; scrollTo(0, this.y); this.dit = scrollY; if (fini) this.but = null
+    this.y = mix(this.y, this.but, 1 - Math.exp(-dt / 170)); const fini = Math.abs(this.but - this.y) < .4; if (fini) this.y = this.but; scrollTo(0, this.y); this.dit = scrollY; if (fini) this.but = null
   }
 };
 addEventListener('wheel', e => Roue.tourner(e), { passive: false });
@@ -116,38 +87,38 @@ function mesurer() {
   S.lieux = $$('.lieu', page).map((e, i) => { const h = $('h2', e), T = place(e).t; return { ...place(h), i, T, a: Math.min(.55, (place(h).t - T) / innerHeight * .85), em: parseFloat(getComputedStyle(h).fontSize), L: $$('.l', h).map(l => ({ l, x: l.offsetLeft })) } });
   if (S.manif) { const c = E.bloc.parentElement.getBoundingClientRect(), r = E.blanc.getBoundingClientRect(); S.manif.r = { x: r.left, y: r.top - c.top, w: r.width, h: r.height } }
   if (S.court) { S.court.g = { y: $('.lignes-court').offsetTop, h: $('.lignes-court').offsetHeight }; S.court.p = $$('[data-pl]', page).map(f => ({ i: $('img', f), k: +f.dataset.pl, ...place(f) })) }
-  if (S.but) S.but.l = $('.cri', page).scrollWidth; if (S.mur) Table.mesurer(S.mur); Rythme.mesurer(); Plan.mesurer(); Bande.mesurer(); if (tifo && S.contact) { tifo.mesurer(); tifo.tout() }
+  if (S.but) S.but.l = $('.cri', page).scrollWidth; if (S.mur) Table.mesurer(S.mur); Plans.mesurer(); Plan.mesurer(); Bande.mesurer(); if (tifo && S.contact) { tifo.mesurer(); tifo.tout() }
 }
 let teinteActuelle = '';
-function teinter(y, net) { const m = y + innerHeight * .55; let z = zones[0]; for (const o of zones) if (o.t <= m) z = o; if (!z) return; let f = z.f, e = z.e; if (S.mur && z.t == S.mur.t) { f = Table.teinte(); e = encre(f) } if (teinteActuelle == f + e) return; teinteActuelle = f + e; const h = document.documentElement; if (net) h.classList.add('net'); h.style.setProperty('--f', f); h.style.setProperty('--e', e); h.style.setProperty('--t', encre(f)); if (net) setTimeout(() => h.classList.remove('net'), 60) }
+function teinter(y, net) { const m = y + innerHeight * .55; let z = zones[0]; for (const o of zones) if (o.t <= m) z = o; if (!z) return; let f = z.f, e = z.e; if (S.mur && z.t == S.mur.t) { f = Table.teinte(); e = encre(f) } if (teinteActuelle == f + e) { teinter.t0 = 0; return } if (!net && Plans.v >= VITE) { const t = performance.now(); teinter.t0 ||= t; if (t - teinter.t0 < 700) return } teinter.t0 = 0; teinteActuelle = f + e; const h = document.documentElement; if (net) h.classList.add('net'); h.style.setProperty('--f', f); h.style.setProperty('--e', e); h.style.setProperty('--t', encre(f)); if (net) setTimeout(() => h.classList.remove('net'), 60) }
 
 // ======================================================== les scènes
 const av = (s, y, d = 0, f = 0) => borne((y - s.t + d) / Math.max(1, s.h - innerHeight + d + f)), vu = (s, y) => s && y + innerHeight * 1.2 > s.t && y < s.t + s.h + innerHeight * .2;
 function scenes(y, t) {
   const W = innerWidth, H = innerHeight, P = petit(), G = Bande.globe; let s;
-  if (vu(s = S.ouv, y)) { const g = (P ? 32 : 43) - Bande.boite[3], p = av(s, y), k = P ? 2.6 : 1.08; $('.ouv .g').style.transform = `translateX(${-g * k}vw)`; $('.ouv .d').style.transform = `translateX(${g * k}vw)`; const m = $('.ouv-mot'), q = sort(borne((p - .62) / .2)); m.style.opacity = q > 0 ? 1 : 0; m.style.clipPath = `inset(-10% -5% ${(1 - q) * 110}% 0)`; m.style.transform = `translateY(${(1 - q) * 30}%)` }
+  const Y = n => Plans.hauteur(n, y); if (vu(s = S.ouv, y)) { const g = (P ? 32 : 43) - Bande.boite[3], p = av(s, Y('ouv')), k = P ? 2.6 : 1.08; $('.ouv .g').style.transform = `translateX(${-g * k}vw)`; $('.ouv .d').style.transform = `translateX(${g * k}vw)`; const m = $('.ouv-mot'), q = sort(borne((p - .62) / .2)); m.style.opacity = q > 0 ? 1 : 0; m.style.clipPath = `inset(-10% -5% ${(1 - q) * 110}% 0)`; m.style.transform = `translateY(${(1 - q) * 30}%)` }
   if (vu(s = S.manif, y)) { // la même phrase deux fois, en noir et en blanc : la blanche ne se voit que dans la fenêtre
     const [h, d, b, g] = Bande.boite, r = s.r, o = scrollY < s.t ? s.t - scrollY : Math.min(0, s.t + s.h - H - scrollY); E.blanc.style.clipPath = `inset(${h / 100 * H - o - r.y}px ${r.x + r.w - W + d / 100 * W}px ${o + r.y + r.h - H + b / 100 * H}px ${g / 100 * W - r.x}px)`;
-    const p = av(s, y), R = E.rang, n = p < .24 ? mix(2, R[0], borne(p / .13)) : p < .44 ? mix(R[0], R[1], borne((p - .24) / .11)) : p < .64 ? mix(R[1], R[2], borne((p - .44) / .11)) : mix(R[2], E.w.length, borne((p - .64) / .15)), op = i => calme ? 1 : mix(.16, 1, borne(n - i + 1.5)); E.w.forEach((w, i) => w.style.opacity = op(i)); E.traits.forEach((f, k) => f.style.setProperty('--o', op(R[k + 1])))
+    const R = E.rang, sm = Plans.saut('manif'), nb = p => p < .24 ? mix(2, R[0], borne(p / .13)) : p < .44 ? mix(R[0], R[1], borne((p - .24) / .11)) : p < .64 ? mix(R[1], R[2], borne((p - .44) / .11)) : mix(R[2], E.w.length, borne((p - .64) / .15)), n = sm ? mix(nb(av(s, sm.ya)), nb(av(s, sm.yb)), sm.q) : nb(av(s, Y('manif'))), op = i => calme ? 1 : mix(.16, 1, borne(n - i + 1.5)); E.w.forEach((w, i) => w.style.opacity = op(i)); E.traits.forEach((f, k) => f.style.setProperty('--o', op(R[k + 1])))
   }
   if (vu(s = S.raies, y)) { const p = borne((y + H - s.t) / H); E.raies.forEach((r, i) => { const q = calme ? 1 : sort(borne((p - i * .07) / .72)); r.style.transform = q >= 1 ? 'none' : P ? `translateX(${(1 - q) * (i % 2 ? -100 : 100)}%)` : `translateY(${(1 - q) * 100}%)` }) }
-  if (vu(s = S.villes, y)) { const p = av(s, y), i = y < s.t - H * .5 ? -1 : p < .22 ? 0 : p < .5 ? 1 : p < .78 ? 2 : 3; E.villes.forEach((v, j) => { v.classList.toggle('la', j == i); v.classList.toggle('fini', j < i) }); const q = doux(borne((p - .1) / .2)), A = G.etapes; if (A.length) { G.lon = mix(A[0][0] - 6, A[1][0], q) + (calme ? 0 : Math.sin(t / 3000) * 3); G.lat = mix(A[0][1] - 12, A[1][1], q); G.zoom = 1; G.trait = q } }
+  if (vu(s = S.villes, y)) { const sv = Plans.saut('villes'), p = av(s, Y('villes')), i = y < s.t - H * .5 ? -1 : p < .22 ? 0 : p < .5 ? 1 : p < .78 ? 2 : 3; E.villes.forEach((v, j) => { v.classList.toggle('la', j == i); v.classList.toggle('fini', j < i) }); const q = doux(borne(((sv ? av(s, sv.ya) : p) - .1) / .2)), A = G.etapes; if (A.length) { G.lon = mix(A[0][0] - 6, A[1][0], q) + (calme ? 0 : Math.sin(t / 3000) * 3); G.lat = mix(A[0][1] - 12, A[1][1], q); G.zoom = 1; G.trait = q } }
   if (vu(s = S.panneau, y) && !calme) { const p = (y + H - s.t) / (s.h + H); E.rangs.forEach((r, i) => r.style.transform = `translate3d(${-W * (P ? .5 : .28) + (i % 2 ? -1 : 1) * (p - .5) * W * (P ? .9 : .5)}px,0,0)`) }
   if (vu(s = S.savoirs, y)) { // les mots passent derrière la fenêtre et s'y inversent
-    const n = E.pas.length - 1, a = .07, k = (1 - a) / n, p = av(s, y), i = Math.min(n, Math.floor(p / k + 1e-6)), q = i >= n ? 0 : doux(borne((p - i * k - a) / (k - a))), u = calme ? Math.round(i + q) : i + q, [h, d, b, g] = Bande.boite, o = scrollY < s.t ? s.t - scrollY : Math.min(0, s.t + s.h - H - scrollY);
+    const n = E.pas.length - 1, a = .07, k = (1 - a) / n, sk = Plans.saut('savoirs'), p = av(s, Y('savoirs')), i = Math.min(n, Math.floor(p / k + 1e-6)), q = i >= n ? 0 : doux(borne((p - i * k - a) / (k - a))), u = calme ? Math.round(i + q) : i + q, [h, d, b, g] = Bande.boite, o = scrollY < s.t ? s.t - scrollY : Math.min(0, s.t + s.h - H - scrollY);
     E.voir.style.clipPath = `inset(${h / 100 * H - o}px ${d / 100 * W}px ${b / 100 * H + o}px ${g / 100 * W}px)`;
-    E.pas.forEach((c, j) => { const e = j - u, on = Math.abs(e) < 1; for (const X of c.L) X.forEach((l, z) => { l.style.visibility = on ? 'visible' : 'hidden'; if (on) l.style.transform = `translateX(${e * W * (z && j ? 1.3 : 1.04)}px)` }); const v = borne(1 - Math.abs(e) * 2.6); c.t.style.visibility = v > 0 ? 'visible' : 'hidden'; c.t.style.opacity = v; c.t.style.transform = calme ? 'none' : `translateX(${e * W * .16}px)` })
+    E.pas.forEach((c, j) => { const e = sk ? (j == sk.a ? -sk.q : j == sk.b ? 1 - sk.q : 9) : j - u, on = Math.abs(e) < 1; for (const X of c.L) X.forEach((l, z) => { l.style.visibility = on ? 'visible' : 'hidden'; if (on) l.style.transform = `translateX(${e * W * (z && j ? 1.3 : 1.04)}px)` }); const v = borne(1 - Math.abs(e) * 2.6); c.t.style.visibility = v > 0 ? 'visible' : 'hidden'; c.t.style.opacity = v; c.t.style.transform = calme ? 'none' : `translateX(${e * W * .16}px)` })
   }
-  if (vu(s = S.coupes, y)) { const p = av(s, y), u = [[.2, .26], [.45, .51], [.7, .76]].reduce((n, [a, b]) => n + doux(borne((p - a) / (b - a))), 0), i = Math.round(u); E.coupes.forEach((c, j) => { const d = j - u, on = Math.abs(d) < .999 && y > s.t - H * .5; c.classList.toggle('la', on); c.style.pointerEvents = j == i ? '' : 'none'; c.style.clipPath = !on || !d ? 'none' : d > 0 ? `inset(${d * 100}% 0 0 0)` : `inset(0 0 ${-d * 100}% 0)`; if (on && !calme) $('b', c).style.transform = `translateY(${d * 34}%)` }) }
+  if (vu(s = S.coupes, y)) { const sc = Plans.saut('coupes'), p = av(s, Y('coupes')), u = [[.2, .26], [.45, .51], [.7, .76]].reduce((n, [a, b]) => n + doux(borne((p - a) / (b - a))), 0), i = Math.round(u); E.coupes.forEach((c, j) => { const d = sc ? (j == sc.a ? -sc.q : j == sc.b ? 1 - sc.q : 9) : j - u, on = Math.abs(d) < .999 && y > s.t - H * .5; c.classList.toggle('la', on); c.style.pointerEvents = j == i ? '' : 'none'; c.style.clipPath = !on || !d ? 'none' : d > 0 ? `inset(${d * 100}% 0 0 0)` : `inset(0 0 ${-d * 100}% 0)`; if (on && !calme) $('b', c).style.transform = `translateY(${d * 34}%)` }) }
   if (vu(s = S.contact, y) && !tifoJoue && y + H * .6 > s.t) { tifoJoue = true; const c = $('#tifo'), M = c.dataset.mots.split('|'); tifo = new Tifo(c, { mots: [M, M.flatMap(m => m.length > 5 && / /.test(m.replace(/[\s\u202f][?!]$/, '')) ? m.split(' ') : [m]).flatMap(m => m == 'ON SE' ? ['ON', 'SE'] : [m])], pal: ['#1b3fa8', '#ffffff', '#d8202c'], dos: '#ffffff', haut: .74 }); tifo.entrer() }
   if (vu(s = S.tunnel, y)) { // chaque photo naît au centre de la précédente
-    const F = E.fig, u = av(s, y) * (F.length - .4) - .6; F.forEach((f, i) => { const d = u - i, e = d >= 0 ? 1 : Math.exp(d * 2.5), on = d > -1.9 && d < 1.25; f.style.visibility = on ? 'visible' : 'hidden'; if (!on) return; f.style.zIndex = i; f.style.transform = `scale(${e})`; $('img', f).style.transform = `scale(${1 + .16 * borne(d, 0, 1.25)})` })
+    const F = E.fig, N = F.length - .4, u = av(s, Y('tunnel')) * N - .6, st = Plans.saut('tunnel'), ua = st && av(s, st.ya) * N - .6, ub = st && av(s, st.yb) * N - .6; F.forEach((f, i) => { const d = st ? (i == st.b - 1 ? mix(-1.4, ub - i, st.q) : i == st.a - 1 ? mix(ua - i, 1.2, st.q) : i == st.a ? ua - i - st.q * 4 : -9) : u - i, e = d >= 0 ? 1 : Math.exp(d * 2.5), on = d > -1.9 && d < 1.25; f.style.visibility = on ? 'visible' : 'hidden'; if (!on) return; f.style.zIndex = i; f.style.transform = `scale(${e})`; $('img', f).style.transform = `scale(${1 + .16 * borne(d, 0, 1.25)})` })
   }
-  if (vu(s = S.quai, y)) { const u = av(s, y) * (E.fac.length - 1); E.fac.forEach((f, i) => { const o = Math.max(0, 1 - Math.abs(u - i)) ** 1.15; f.style.flexGrow = (.42 + (P ? 4.6 : 4.2) * o).toFixed(3); const b = f.lastElementChild; if (b.tagName == 'B') b.style.opacity = borne((o - .5) / .35) }) }
-  if (vu(s = S.escalier, y)) { const p = av(s, y), dx = (P ? 46 : 34) / 100 * W, dy = (P ? 62 : 50) / 100 * H, x0 = (P ? 14 : 10) / 100 * W, y0 = (P ? 26 : 20) / 100 * H; E.marches.forEach((m, i) => { m.style.transform = `translate(${x0 + i * dx}px,${y0 + i * dy}px)` }); const n = p * (E.marches.length - 1); $('.pente').style.transform = `translate3d(${-n * dx}px,${-n * dy}px,0)` }
+  if (vu(s = S.quai, y)) { const u = av(s, Y('quai')) * (E.fac.length - 1), sq = Plans.saut('quai'); E.fac.forEach((f, i) => { const o = sq ? (i == sq.a ? 1 - sq.q : i == sq.b ? sq.q : 0) : Math.max(0, 1 - Math.abs(u - i)) ** 1.15; f.style.flexGrow = (.42 + (P ? 4.6 : 4.2) * o).toFixed(3); const b = f.lastElementChild; if (b.tagName == 'B') b.style.opacity = borne((o - .5) / .35) }) }
+  if (vu(s = S.escalier, y)) { const p = av(s, Y('escalier')), dx = (P ? 46 : 34) / 100 * W, dy = (P ? 62 : 50) / 100 * H, x0 = (P ? 14 : 10) / 100 * W, y0 = (P ? 26 : 20) / 100 * H; E.marches.forEach((m, i) => { m.style.transform = `translate(${x0 + i * dx}px,${y0 + i * dy}px)` }); const n = p * (E.marches.length - 1); $('.pente').style.transform = `translate3d(${-n * dx}px,${-n * dy}px,0)` }
   if (vu(s = S.court, y) && !calme) for (const f of s.p) f.i.style.transform = `translateY(${borne((y + H - f.t) / (H + f.h)) * -15.2 * (f.k < 0 ? 1 : -1) - (f.k < 0 ? 0 : 15.2)}%)`;
   if (vu(s = S.but, y)) { const p = av(s, y, H * .55, H * .1), C = E.cri; $('.cri').style.transform = `translate3d(${mix(W * .9, W - s.l - W * .06, p)}px,0,0)`; if (!calme) C.forEach((c, i) => c.style.transform = `scaleY(${1 + (c.classList.contains('u') ? .34 * Math.sin(i * .9 + p * 26) * Math.sin(Math.PI * borne(i / C.length)) : 0)})`) }
-  if (vu(s = S.mur, y)) Table.image(y, t);
+  if (vu(s = S.mur, y)) Table.image(Y('mur'), t, Plans.saut('mur'));
   if (!P) for (s of S.legendes) if (vu(s, y)) s.l.style.opacity = borne(1 - Math.max(s.t - y, y - s.t - s.h + H) / (H * .1)); // le nom du lieu ne quitte pas sa photo
   if (!calme) { const dt = Math.min(50, t - (scenes.t || t)); scenes.t = t; scenes.y = Math.abs(y - (scenes.y ?? y)) > H * 2 ? y : mix(scenes.y ?? y, y, 1 - Math.exp(-dt / 190)); lettresEtMots(scenes.y, W, H, P) } // les noms arrivent avec plus de souplesse que la page
   if (ici.p == 'passions' && (vu(S.trainee, y) || vu(S.terre, y))) Libre.image(t);
@@ -251,7 +222,7 @@ addEventListener('keydown', e => { if (e.key == 'Escape' && $('#nav').classList.
 let memoire; addEventListener('scroll', () => { clearTimeout(memoire); memoire = setTimeout(() => { if (!occupe) try { history.replaceState({ y: scrollY }, '') } catch { } }, 300) }, { passive: true });
 
 // ======================================================== la boucle, et le premier affichage
-function tour(t) { Roue.image(Math.min(50, t - (tour.t || t - 16))); tour.t = t; Bande.image(t); const y = Bande.y; scenes(y, t); teinter(y); Plan.image(y); if (E.traces) Trainee.seule(t); if ((tour.n = (tour.n || 0) + 1) % 8 == 0) Bande.prevoir(y); requestAnimationFrame(tour) }
+function tour(t) { Doigt.image(t); Roue.image(Math.min(50, t - (tour.t || t - 16))); tour.t = t; Bande.image(t); const y = Bande.y; scenes(y, t); teinter(y); Plan.image(y); if (E.traces) Trainee.seule(t); if ((tour.n = (tour.n || 0) + 1) % 8 == 0) Bande.prevoir(y); requestAnimationFrame(tour) }
 let minuterie, cadre = [innerWidth, innerHeight]; addEventListener('resize', () => { if (tactile && innerWidth == cadre[0] && Math.abs(innerHeight - cadre[1]) < 130) return; cadre = [innerWidth, innerHeight]; clearTimeout(minuterie); minuterie = setTimeout(mesurer, 120) }); addEventListener('load', mesurer);
 try { history.scrollRestoration = 'manual' } catch { }
 (async () => {
