@@ -14,12 +14,11 @@ const Table = {
     el.addEventListener('pointermove', e => {
       if (e.pointerType == 'mouse') { this.penche.cx = e.clientX / innerWidth - .5; this.penche.cy = e.clientY / innerHeight - .5 }
       if (!g || e.pointerId != g.id) return; if (!bouge && Math.hypot(e.clientX - g.x0, e.clientY - g.y0) < 7) return;
-      if (!bouge && e.pointerType == 'touch' && Math.abs(e.clientY - g.y0) > Math.abs(e.clientX - g.x0)) { g = null; return } // un doigt qui monte ou descend fait défiler, il n'attrape rien
       if (!bouge) { bouge = true; el.setPointerCapture(e.pointerId); el.classList.add('prise'); if (g.o) g.o.z = ++this.ordre; g.x = e.clientX; g.y = e.clientY; g.t = performance.now(); return }
       const t = performance.now(), dt = Math.max(4, t - g.t), z = this.cam.z, mx = (e.clientX - g.x) / z, my = (e.clientY - g.y) / z; g.x = e.clientX; g.y = e.clientY; g.t = t;
       const o = g.o || this.off, k = g.o ? 1 : -1; o.tenu = true; if (g.o) { o.dx += mx; o.dy += my; o.dr += borne(mx * z * .06, -2, 2) } else { o.x -= mx; o.y -= my } o.vx = mix(o.vx, k * mx / dt, .4); o.vy = mix(o.vy, k * my / dt, .4)
     });
-    const fin = e => { if (!g) return; const annule = e.type == 'pointercancel'; const o = g.o || this.off; o.tenu = false; if (annule || performance.now() - g.t > 90) o.vx = o.vy = 0; if (g.o) g.o.vr = borne(g.o.vx * 2.4, -4, 4); g = null; el.classList.remove('prise') };
+    const fin = () => { if (!g) return; const o = g.o || this.off; o.tenu = false; if (performance.now() - g.t > 90) o.vx = o.vy = 0; if (g.o) g.o.vr = borne(g.o.vx * 2.4, -4, 4); g = null; el.classList.remove('prise') };
     el.addEventListener('pointerup', fin); el.addEventListener('pointercancel', fin);
     el.addEventListener('click', e => { const b = e.target.closest('button'); if (bouge) { bouge = false; return } if (!b) return; const i = +b.dataset.i; i == this.foyer && this.net > .8 ? this.ouvrir(i, b) : this.voler(i) });
     el.addEventListener('focusin', e => { const b = e.target.closest('button'); if (b && b.matches(':focus-visible') && +b.dataset.i != this.foyer) this.voler(+b.dataset.i) });
@@ -51,18 +50,17 @@ const Table = {
   lieu(k) { const p = this.pas[k]; if (!p || k < 2) return this.large; if (p.o) return { x: p.o.x + p.o.sx, y: p.o.y + p.o.sy, z: 1 / p.o.s }; return { x: p.f.cx, y: p.f.cy, z: 1 } },
   chemin(u) { const n = this.pas.length - 1, i = Math.min(n - 1, Math.floor(u)), q = doux(borne((u - i - .2) / .6)), a = this.lieu(i), b = this.lieu(i + 1), deux = this.pas[i].o && this.pas[i + 1].o, d = Math.min(1, Math.hypot(a.x - b.x, a.y - b.y) / this.u), recul = i > 1 ? 1 - (deux ? .4 : .22) * d * Math.sin(Math.PI * q) : 1; return { x: mix(a.x, b.x, q), y: mix(a.y, b.y, q), z: mix(a.z, b.z, q) * recul } },
 
-  droit(s) { const a = this.lieu(s.a), b = this.lieu(s.b), d = Math.min(1, Math.hypot(a.x - b.x, a.y - b.y) / this.u); return { x: mix(a.x, b.x, s.q), y: mix(a.y, b.y, s.q), z: mix(a.z, b.z, s.q) * (1 - (s.a > 1 ? .5 : 0) * d * Math.sin(Math.PI * s.q)) } }, // d'une image à une autre plus loin : on recule, on passe au-dessus, on se pose
   arriver() { this.t0 = performance.now() + 420; this.off.x = this.off.y = 0; this.vol = null },
   aller(k) { if (!this.S) return; k = borne(k, 0, this.pas.length - 1); const y = this.arret(k), p = this.pas[k]; this.vise = p.o ? p.o.i : -1; this.vol = calme ? null : { de: { ...this.cam }, t0: performance.now(), d: 950 }; Object.assign(this.off, { x: 0, y: 0, vx: 0, vy: 0 }); scrollTo(0, y); Bande.y = y },
   voler(i, court) { if (court && i == this.foyer) return; this.aller(this.etape(i)) },
   teinte() { if (!this.S) return '#ffffff'; if (this.foyer >= 0) return this.L[this.foyer].c || '#ffffff'; const p = this.pas[Math.round(this.pos)]; return p && p.f && !p.o ? p.f.c : p && p.f ? p.f.c : '#ffffff' },
 
-  image(y, t, saut) {
+  image(y, t) {
     if (!this.S) return; const dt = Math.min(50, t - (this.t || t)), f = Math.pow(.9955, dt), O = this.off, U = this.u, [x0, y0, x1, y1] = this.bords, W = this.W, H = this.H; this.t = t;
     // l'élan : on lâche, ça glisse, ça s'arrête
     if (!O.tenu) { O.x += O.vx * dt; O.y += O.vy * dt; O.vx *= f; O.vy *= f; if (Math.abs(y - (this.yy ?? y)) > .6) { O.x *= .93; O.y *= .93 } } this.yy = y;
     for (const o of this.L) if (!o.tenu) { o.dx += o.vx * dt; o.dy += o.vy * dt; o.dr += o.vr * dt / 16; o.vx *= f; o.vy *= f; o.vr *= f; const X = o.x + o.dx, Y = o.y + o.dy, m = U * .4; if (X < x0 - m || X > x1 + m) { o.vx *= -.6; o.dx = borne(X, x0 - m, x1 + m) - o.x } if (Y < y0 - m || Y > y1 + m) { o.vy *= -.6; o.dy = borne(Y, y0 - m, y1 + m) - o.y } const k = 1 - Math.pow(.94, dt / 16); o.sx = mix(o.sx, o.dx, k); o.sy = mix(o.sy, o.dy, k); if (Math.abs(o.vr) < .02) o.dr *= Math.pow(.97, dt / 16) }
-    const u = this.pos = saut ? mix(saut.a, saut.b, saut.q) : this.ou(y), c = saut ? this.droit(saut) : this.chemin(u), uf = saut ? (saut.q < .5 ? saut.a + saut.q * .9 : saut.b - (1 - saut.q) * .9) : u; if (u > .9) { c.x = borne(c.x + O.x, x0 - U * .3, x1 + U * .3); c.y = borne(c.y + O.y, y0 - U * .3, y1 + U * .3) }
+    const u = this.pos = this.ou(y), c = this.chemin(u); if (u > .9) { c.x = borne(c.x + O.x, x0 - U * .3, x1 + U * .3); c.y = borne(c.y + O.y, y0 - U * .3, y1 + U * .3) }
     if (this.vol) { const V = this.vol, p = borne((t - V.t0) / V.d), q = doux(p), l = borne(Math.hypot(c.x - V.de.x, c.y - V.de.y) / U / 1.5); c.x = mix(V.de.x, c.x, q); c.y = mix(V.de.y, c.y, q); c.z = mix(V.de.z, c.z, q) * (1 - .5 * l * Math.sin(Math.PI * q)); if (p >= 1) this.vol = null }
     this.cam = c; const p = this.penche; p.x = mix(p.x, p.cx, .06); p.y = mix(p.y, p.cy, .06);
     const donne = calme ? (u > .5 ? 1 : 0) : borne((u - .08) / .84), n = this.L.length, zoome = borne((c.z - 1.12) / .5), A = this.pile; let F = -1, fm = .34;
@@ -75,7 +73,7 @@ const Table = {
     }
     this.foyer = F; this.net = fm; if (!this.vol) this.vise = F;
     for (const g of this.F) { // les grands mots et leur phrase
-      const q = calme ? donne : sort(borne((donne - .42 - g.i * .09) / .34)), k = 2 + this.pas.slice(2).findIndex(p => p.f == g), d = Math.abs(uf - k), v = borne(1.5 - d * 3.4); g.m.style.transform = `translate(${this.cx + (g.x - c.x) * c.z}px,${this.cy + (g.y - c.y) * c.z}px) scale(${c.z})`; g.m.style.clipPath = q >= 1 ? 'none' : `inset(${(1 - q) * 100}% -5% 0 -5%)`; g.m.style.visibility = q > 0 ? 'visible' : 'hidden';
+      const q = calme ? donne : sort(borne((donne - .42 - g.i * .09) / .34)), k = 2 + this.pas.slice(2).findIndex(p => p.f == g), d = Math.abs(u - k), v = borne(1.5 - d * 3.4); g.m.style.transform = `translate(${this.cx + (g.x - c.x) * c.z}px,${this.cy + (g.y - c.y) * c.z}px) scale(${c.z})`; g.m.style.clipPath = q >= 1 ? 'none' : `inset(${(1 - q) * 100}% -5% 0 -5%)`; g.m.style.visibility = q > 0 ? 'visible' : 'hidden';
       g.phrase.style.visibility = v > 0 ? 'visible' : 'hidden'; g.phrase.style.opacity = v; g.phrase.style.transform = calme ? 'none' : `translateY(${(1 - v) * 26 * (u > k ? -1 : 1)}px)`
     }
     const v = borne(1 - u * 3.2); this.intro.style.visibility = v > 0 ? 'visible' : 'hidden'; this.intro.style.opacity = v; this.intro.style.transform = calme ? 'none' : `translateX(${-(1 - v) * 6}vw)`

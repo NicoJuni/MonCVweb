@@ -170,7 +170,7 @@ const corps = {
     <div class="txt"><p>${o.un('accueil', 'passions-texte')}</p></div>
   </section>
   <section class="coupes" data-f="#ffffff" data-e="#000000"
-    data-k="0|0 0 0 0|kyoto-torii|.18;.2|0 0 0 0|kyoto-torii|.18;.26|0 0 0 0|roland-garros-terre|.18;.45|0 0 0 0|roland-garros-terre|.18;.51|0 0 0 0|#ffc4c0|0;.7|0 0 0 0|#ffc4c0|0;.76|0 0 0 0|regarder|.2;1|0 0 0 0|regarder|.2">
+    data-k="0|0 0 0 0|kyoto-torii|.18;.2|0 0 0 0|kyoto-torii|.18;.26|0 0 0 0|roland-garros-terre|.18|c;.45|0 0 0 0|roland-garros-terre|.18;.51|0 0 0 0|#ffc4c0|0|c;.7|0 0 0 0|#ffc4c0|0;.76|0 0 0 0|regarder|.2|c;1|0 0 0 0|regarder|.2">
     <div class="colle">${mots.map(([mot, texte], i) => lien(o, ['passions/voyage', 'passions/sport', 'passions/journalisme', 'inspirations'][i], `<b>${mot}</b><span>${texte || ''}</span>`)).join('\n      ')}</div>
   </section>
 
@@ -356,7 +356,7 @@ function construire() {
   // une photo sans version réduite est servie telle quelle partout
   for (const f of readdirSync(join(SITE, 'photos')).filter(f => f.endsWith('.webp'))) for (const d of ['petites', 'vignettes']) if (!existsSync(join(SITE, 'photos', d, f))) poser(join(SITE, 'photos', f), join(SORTIE, 'photos', d, f));
   writeFileSync(join(SORTIE, 'style.css'), readFileSync(join(SITE, 'style.css')));
-  writeFileSync(join(SORTIE, 'site.js'), `if (!document.documentElement.classList.contains('js')) throw new Error('Navigateur trop ancien : le site reste en version simple')\n` + ['terre', 'bande', 'tifo', 'table', 'plans', 'site'].map(f => readFileSync(join(SITE, 'js', f + '.js'), 'utf8')).join('\n'));
+  writeFileSync(join(SORTIE, 'site.js'), `if (!document.documentElement.classList.contains('js')) throw new Error('Navigateur trop ancien : le site reste en version simple')\n` + ['terre', 'bande', 'tifo', 'table', 'site'].map(f => readFileSync(join(SITE, 'js', f + '.js'), 'utf8')).join('\n'));
   for (const s of new Set(soucis)) console.log('  À regarder : ' + s);
   console.log(`${pages.length} pages prêtes en ${Date.now() - t0} ms, dans ${APERCU ? 'apercu' : 'dist'}/`)
 }
